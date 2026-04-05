@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhaka Bakehouse - Artisan Bakery &amp; Café in Gulshan &amp; Banani</title>
+<meta name="description" content="Dhaka Bakehouse - freshly baked pastries, artisan sourdough, specialty coffee &amp; brunch in Gulshan-2 and Banani-11. Order cakes online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#E8985E;--color-primary-dark:#D4834A;--color-primary-rgb:232,152,94;
+  --color-secondary:#3B2F2F;--color-accent:#FFF8E7;
+  --bg-page:#FFFBF0;--bg-surface:#FFF8E7;--bg-card:#FFFFFF;--bg-dark:#3B2F2F;
+  --color-text:#2C1810;--color-text-dim:#7A6B5D;--color-border:rgba(232,152,94,.15);
+  --nav-scrolled-bg:#FFFBF0;
+  --font-display:'Dancing Script',cursive;--font-body:'Lato',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1100px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .5s,box-shadow .5s;border-bottom:2px solid transparent}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 16px rgba(44,24,16,.05);border-bottom-color:var(--color-primary)}
+.nav-brand{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--color-primary);display:flex;align-items:center;gap:.4rem}
+.nav-brand svg{width:22px;height:22px}
+.nav-links{display:flex;gap:1.25rem}
+.nav-links a{font-family:var(--font-body);font-size:.8rem;font-weight:700;color:var(--color-text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-loc{font-size:.75rem;color:var(--color-text-dim);display:flex;align-items:center;gap:.25rem}
+.nav-loc svg{width:14px;height:14px;color:var(--color-primary)}
+.nav-cta{padding:.45rem 1.1rem;background:var(--color-primary);color:#fff;font-size:.82rem;font-weight:700;border-radius:20px;transition:background .3s,transform .2s}
+.nav-cta:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:22px;height:2px;background:var(--color-primary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--color-primary)}
+@media(max-width:768px){.nav-links,.nav-loc{display:none}.hamburger{display:flex}.mobile-menu{display:flex}.navbar{padding:0 1.25rem}}
+
+/* ─── HERO - Chalkboard ─── */
+.hero{position:relative;min-height:100vh;padding-top:64px;display:flex;align-items:center;background:var(--bg-dark);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.008) 0% 25%,transparent 0% 50%) 0 0/4px 4px;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;width:min(1100px,92vw);margin:0 auto;padding:3rem 0;position:relative;z-index:2}
+.hero-left h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,3.25rem);color:var(--color-accent);line-height:1.3;margin-bottom:.75rem}
+.hero-left p{font-size:1rem;color:rgba(255,248,231,.65);margin-bottom:1.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-cream{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.3rem;border:2px solid var(--color-accent);color:var(--color-accent);font-size:.85rem;font-weight:700;border-radius:4px;transition:background .3s,color .3s}
+.btn-cream:hover{background:var(--color-accent);color:var(--bg-dark)}
+.btn-peach{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.3rem;background:var(--color-primary);color:#fff;font-size:.85rem;font-weight:700;border-radius:4px;transition:background .3s,transform .2s}
+.btn-peach:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+/* Chalk SVG decoratives */
+.chalk-deco{position:absolute;opacity:.15;pointer-events:none}
+.chalk-deco.steam{top:15%;right:12%;width:60px;height:90px}
+.chalk-deco.wheat{bottom:18%;left:5%;width:80px;height:80px}
+.chalk-deco.croissant{top:25%;left:8%;width:70px;height:50px}
+/* Circular hero photo */
+.hero-right{display:flex;align-items:center;justify-content:center}
+.hero-photo{width:340px;height:340px;border-radius:50%;overflow:hidden;border:6px solid var(--color-primary);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;z-index:3}
+.hero-wave svg{display:block;width:100%}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero-btns{justify-content:center}.hero-photo{width:260px;height:260px}}
+
+/* ─── DAILY MENU ─── */
+.daily-menu{padding:5rem 0;background:var(--bg-page)}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title span{font-size:.75rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:.25rem}
+.section-title h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.75rem);color:var(--color-text)}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.menu-col h3{font-family:var(--font-display);font-size:1.5rem;color:var(--color-primary);text-align:center;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:2px dashed var(--color-border)}
+.menu-row{display:flex;justify-content:space-between;align-items:baseline;padding:.6rem 0;border-bottom:1px dotted var(--color-border)}
+.menu-row .m-name{font-weight:700;font-size:.9rem}
+.menu-row .m-desc{font-size:.75rem;color:var(--color-text-dim);margin-top:.1rem}
+.menu-row .m-price{font-family:var(--font-display);font-size:1.15rem;color:var(--color-primary);font-weight:600;white-space:nowrap}
+@media(max-width:768px){.menu-cols{grid-template-columns:1fr}}
+
+/* ─── SIGNATURE ITEMS ─── */
+.signatures{padding:5rem 0;background:var(--bg-surface);position:relative}
+.signatures::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%)}
+.sig-scroll{display:flex;gap:1.5rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent;scroll-snap-type:x mandatory;padding-top:1rem}
+.sig-scroll::-webkit-scrollbar{height:4px}
+.sig-scroll::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:2px}
+.sig-card{flex-shrink:0;width:200px;text-align:center;scroll-snap-align:start;cursor:pointer;transition:transform .3s}
+.sig-card:hover{transform:translateY(-4px)}
+.sig-card .sig-img{width:140px;height:140px;border-radius:50%;overflow:hidden;margin:0 auto .75rem;border:4px solid var(--color-primary);box-shadow:0 6px 15px rgba(232,152,94,.15)}
+.sig-card .sig-img img{width:100%;height:100%;object-fit:cover}
+.sig-card h4{font-family:var(--font-display);font-size:1.15rem;color:var(--color-text);margin-bottom:.2rem}
+.sig-card .sig-price{font-size:.92rem;font-weight:700;color:var(--color-primary)}
+.sig-card .btn-sm{display:inline-block;margin-top:.5rem;padding:.3rem .8rem;background:var(--color-primary);color:#fff;font-size:.72rem;font-weight:700;border-radius:20px;transition:background .3s}
+.sig-card .btn-sm:hover{background:var(--color-primary-dark)}
+
+/* ─── OUR STORY ─── */
+.story{padding:5rem 0;background:var(--bg-surface)}
+.story-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center}
+.story-photo{border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(44,24,16,.08)}
+.story-photo img{width:100%;height:auto}
+.story-text h2{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);color:var(--color-primary);margin-bottom:1rem}
+.story-text p{font-size:.95rem;color:var(--color-text-dim);line-height:1.9;margin-bottom:1rem}
+.story-sig{font-family:var(--font-display);font-size:1.5rem;color:var(--color-primary);margin-top:1rem}
+@media(max-width:768px){.story-grid{grid-template-columns:1fr}}
+
+/* ─── CATERING ─── */
+.catering{padding:5rem 0;background:var(--bg-page)}
+.cater-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.cater-card{background:var(--bg-card);border-radius:10px;overflow:hidden;border:2px dashed var(--color-border);transition:transform .3s,box-shadow .3s}
+.cater-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(232,152,94,.1)}
+.cater-card img{width:100%;height:220px;object-fit:cover}
+.cater-body{padding:1.5rem;text-align:center}
+.cater-body h3{font-family:var(--font-display);font-size:1.6rem;color:var(--color-primary);margin-bottom:.5rem}
+.cater-body p{font-size:.88rem;color:var(--color-text-dim);margin-bottom:.75rem;line-height:1.7}
+.cater-body .cater-price{font-family:var(--font-display);font-size:1.25rem;color:var(--color-primary);margin-bottom:1rem}
+@media(max-width:768px){.cater-grid{grid-template-columns:1fr}}
+
+/* ─── INSTAGRAM ─── */
+.insta{padding:4rem 0;background:var(--bg-surface)}
+.insta-title{text-align:center;margin-bottom:1.5rem}
+.insta-title h2{font-family:var(--font-display);font-size:1.75rem;color:var(--color-primary)}
+.insta-title p{font-size:.85rem;color:var(--color-text-dim)}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+.insta-card{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:1;cursor:pointer}
+.insta-card img{width:100%;height:100%;object-fit:cover;transition:transform .4s,brightness .4s}
+.insta-card:hover img{transform:scale(1.06);filter:brightness(1.1)}
+@media(max-width:768px){.insta-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.insta-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ─── STATS ─── */
+.stats{padding:3.5rem 0;background:var(--color-primary);color:#fff;text-align:center}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat-item .stat-number{font-family:var(--font-display);font-size:2.75rem}
+.stat-item .stat-label{font-size:.82rem;opacity:.8;margin-top:.2rem}
+@media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr);gap:2rem}}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:3rem 0 1.5rem;background:var(--bg-page);border-top:2px dashed var(--color-border)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem}
+.footer-col h4{font-family:var(--font-display);font-size:1.3rem;color:var(--color-primary);margin-bottom:.75rem}
+.footer-col p,.footer-col a{font-size:.85rem;color:var(--color-text-dim);display:block;line-height:1.9;transition:color .3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-bottom{text-align:center;font-size:.82rem;color:var(--color-text-dim);padding-top:1rem}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;box-shadow:0 4px 15px rgba(232,152,94,.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.back-to-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.15s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.2s}
+.stagger-children.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:.25s}
+.stagger-children.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:.3s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.362-6.386z"/><path d="M12 18a3.75 3.75 0 003.75-3.75A3.75 3.75 0 0012 18z"/></svg>
+    Dhaka Bakehouse
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#signatures">Specialties</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#story">Our Story</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg> Gulshan &amp; Banani</span>
+    <a href="#catering" class="nav-cta">Order Cake <i class="fas fa-cake-candles"></i></a>
+  </div>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#menu">Menu</a><a href="#signatures">Specialties</a><a href="#catering">Catering</a><a href="#story">Our Story</a><a href="#insta">Gallery</a>
+</div>
+
+<!-- HERO - Chalkboard -->
+<section class="hero" id="hero">
+  <!-- Hand-drawn chalk SVG decoratives -->
+  <svg class="chalk-deco steam" viewBox="0 0 60 90" fill="none" stroke="rgba(255,248,231,.3)" stroke-width="1.5"><path d="M30 85c0-15-12-20-12-35S20 20 30 5c10 15 12 30 12 45S30 70 30 85z"/><path d="M22 60c0-8-5-12-5-20s2-15 8-22"/></svg>
+  <svg class="chalk-deco croissant" viewBox="0 0 70 50" fill="none" stroke="rgba(255,248,231,.25)" stroke-width="1.5"><path d="M10 40c8-5 15-25 25-30s22 2 25 10-5 18-15 22-20 2-25-2"/></svg>
+  <svg class="chalk-deco wheat" viewBox="0 0 80 80" fill="none" stroke="rgba(255,248,231,.2)" stroke-width="1.5"><path d="M40 75V20M30 30l10-10 10 10M25 42l15-12 15 12M28 55l12-10 12 10"/></svg>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Baked Fresh Every Morning.</h1>
+      <p>Artisan sourdough, French pastries, and specialty coffee - made from scratch in our Dhaka kitchen since 2019. No preservatives. No shortcuts.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-cream">See Our Menu</a>
+        <a href="#signatures" class="btn-peach">Order Online →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&h=500&fit=crop&auto=format&q=80" alt="Freshly baked pastries at Dhaka Bakehouse" loading="eager" width="500" height="500">
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="var(--bg-page)" d="M0,40 C360,80 720,0 1080,45 S1440,60 1440,30 L1440,80 L0,80 Z"/></svg></div>
+</section>
+
+<!-- DAILY MENU -->
+<section class="daily-menu" id="menu">
+  <div class="container">
+    <div class="section-title reveal"><span>Today's Menu</span><h2>What's Baking?</h2></div>
+    <div class="menu-cols stagger-children reveal">
+      <div class="menu-col">
+        <h3><i class="fas fa-bread-slice"></i> Bakery</h3>
+        <div class="menu-row"><div><div class="m-name">Butter Croissant</div><div class="m-desc">Flaky, golden, pure butter</div></div><span class="m-price">৳120</span></div>
+        <div class="menu-row"><div><div class="m-name">Artisan Sourdough Loaf</div><div class="m-desc">48-hour ferment, crusty</div></div><span class="m-price">৳250</span></div>
+        <div class="menu-row"><div><div class="m-name">Triple Chocolate Brownie</div><div class="m-desc">Fudgy, with sea salt flakes</div></div><span class="m-price">৳180</span></div>
+        <div class="menu-row"><div><div class="m-name">Cinnamon Roll</div><div class="m-desc">Cream cheese glaze</div></div><span class="m-price">৳160</span></div>
+      </div>
+      <div class="menu-col">
+        <h3><i class="fas fa-mug-hot"></i> Coffee</h3>
+        <div class="menu-row"><div><div class="m-name">Espresso</div><div class="m-desc">Double shot, bold</div></div><span class="m-price">৳180</span></div>
+        <div class="menu-row"><div><div class="m-name">Cappuccino</div><div class="m-desc">Velvety foam, latte art</div></div><span class="m-price">৳220</span></div>
+        <div class="menu-row"><div><div class="m-name">Cold Brew</div><div class="m-desc">18-hour steep, smooth</div></div><span class="m-price">৳280</span></div>
+        <div class="menu-row"><div><div class="m-name">Matcha Latte</div><div class="m-desc">Ceremonial grade, oat milk</div></div><span class="m-price">৳280</span></div>
+      </div>
+      <div class="menu-col">
+        <h3><i class="fas fa-egg"></i> Brunch</h3>
+        <div class="menu-row"><div><div class="m-name">Avocado Toast</div><div class="m-desc">Sourdough, poached egg, chili flakes</div></div><span class="m-price">৳380</span></div>
+        <div class="menu-row"><div><div class="m-name">Eggs Benedict</div><div class="m-desc">Hollandaise, smoked salmon</div></div><span class="m-price">৳420</span></div>
+        <div class="menu-row"><div><div class="m-name">French Toast</div><div class="m-desc">Brioche, berries, maple</div></div><span class="m-price">৳350</span></div>
+        <div class="menu-row"><div><div class="m-name">Shakshuka</div><div class="m-desc">Spiced tomato, baked eggs</div></div><span class="m-price">৳360</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE ITEMS -->
+<section class="signatures" id="signatures">
+  <div class="container" style="position:relative;z-index:1;padding-top:2rem">
+    <div class="section-title reveal"><span>Must Try</span><h2>Our Signatures</h2></div>
+    <div class="sig-scroll stagger-children reveal">
+      <div class="sig-card"><div class="sig-img"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=250&h=250&fit=crop&auto=format&q=80" alt="Red Velvet Cake" loading="lazy" width="250" height="250"></div><h4>Red Velvet Cake</h4><span class="sig-price">৳2,500</span><a href="#" class="btn-sm">Order</a></div>
+      <div class="sig-card"><div class="sig-img"><img src="https://images.unsplash.com/photo-1585478259715-876acc5be8eb?w=250&h=250&fit=crop&auto=format&q=80" alt="Sourdough Loaf" loading="lazy" width="250" height="250"></div><h4>Sourdough Loaf</h4><span class="sig-price">৳350</span><a href="#" class="btn-sm">Order</a></div>
+      <div class="sig-card"><div class="sig-img"><img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=250&h=250&fit=crop&auto=format&q=80" alt="Matcha Latte" loading="lazy" width="250" height="250"></div><h4>Matcha Latte</h4><span class="sig-price">৳280</span><a href="#" class="btn-sm">Order</a></div>
+      <div class="sig-card"><div class="sig-img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=250&h=250&fit=crop&auto=format&q=80" alt="Tiramisu Jar" loading="lazy" width="250" height="250"></div><h4>Tiramisu Jar</h4><span class="sig-price">৳320</span><a href="#" class="btn-sm">Order</a></div>
+      <div class="sig-card"><div class="sig-img"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=250&h=250&fit=crop&auto=format&q=80" alt="Custom Wedding Cake" loading="lazy" width="250" height="250"></div><h4>Wedding Cake</h4><span class="sig-price">from ৳8,000</span><a href="#catering" class="btn-sm">Inquire</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="story-grid reveal">
+      <div class="story-photo"><img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=600&h=500&fit=crop&auto=format&q=80" alt="Tahmina, founder of Dhaka Bakehouse" loading="lazy" width="600" height="500"></div>
+      <div class="story-text">
+        <h2>Our Story</h2>
+        <p>Started by Tahmina in her Dhanmondi kitchen in 2019, Dhaka Bakehouse grew from a passion for honest baking. What began with a sourdough starter and a secondhand oven is now two cafés, a team of 18, and a loyal community of bread lovers.</p>
+        <p>No preservatives. No shortcuts. Just flour, butter, love, and 4 AM starts. Every loaf is hand-shaped, every pastry laminated by hand, and every cup of coffee pulled with care.</p>
+        <div class="story-sig"> -  Tahmina <i class="fas fa-mug-hot"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section class="catering" id="catering">
+  <div class="container">
+    <div class="section-title reveal"><span>For Your Events</span><h2>Catering & Custom Cakes</h2></div>
+    <div class="cater-grid stagger-children reveal">
+      <div class="cater-card"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=350&fit=crop&auto=format&q=80" alt="Event catering" loading="lazy" width="600" height="350"><div class="cater-body"><h3>Event Catering</h3><p>Corporate lunches, birthday parties, weddings - freshly baked pastries, sandwiches, and coffee for 50 to 500 guests.</p><div class="cater-price">From ৳15,000</div><a href="#" class="btn-peach">Inquire →</a></div></div>
+      <div class="cater-card"><img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=600&h=350&fit=crop&auto=format&q=80" alt="Custom cakes" loading="lazy" width="600" height="350"><div class="cater-body"><h3>Custom Cakes</h3><p>Wedding cakes, birthday themes, baby showers - hand-decorated with premium ingredients. 48-hour notice required.</p><div class="cater-price">From ৳3,500</div><a href="#" class="btn-peach">Order via WhatsApp →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED -->
+<section class="insta" id="insta">
+  <div class="container">
+    <div class="insta-title"><h2>@dhaka.bakehouse <i class="fas fa-camera"></i></h2><p>Your daily dose of sweet. Follow us for fresh updates.</p></div>
+    <div class="insta-grid stagger-children reveal">
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300&h=300&fit=crop&auto=format&q=80" alt="Café moment" loading="lazy" width="300" height="300"></div>
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=300&h=300&fit=crop&auto=format&q=80" alt="Fresh croissants" loading="lazy" width="300" height="300"></div>
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=300&h=300&fit=crop&auto=format&q=80" alt="Café interior" loading="lazy" width="300" height="300"></div>
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=300&h=300&fit=crop&auto=format&q=80" alt="Chocolate cake slice" loading="lazy" width="300" height="300"></div>
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=300&h=300&fit=crop&auto=format&q=80" alt="Brunch plate" loading="lazy" width="300" height="300"></div>
+      <div class="insta-card"><img src="https://images.unsplash.com/photo-1549931319-a545753467c8?w=300&h=300&fit=crop&auto=format&q=80" alt="Sourdough loaf" loading="lazy" width="300" height="300"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-row stagger-children reveal">
+      <div class="stat-item"><div class="stat-number" data-target="15000">0</div><div class="stat-label">Loaves Baked</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="8500">0</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="2">0</div><div class="stat-label">Café Locations</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="5">0</div><div class="stat-label">Years of Baking</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Gulshan Café</h4>
+        <p>House 4, Road 103, Gulshan-2<br>Dhaka 1212<br>Open: 7 AM - 10 PM (Sat-Thu)<br>Friday: 3 PM - 10 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Banani Café</h4>
+        <p>House 18, Road 11, Banani<br>Dhaka 1213<br>Open: 8 AM - 9 PM (Sat-Thu)<br>Friday: 3 PM - 9 PM</p>
+        <p style="margin-top:.75rem"><a href="tel:+8801XXXXXXXXX"><i class="fas fa-phone"></i> +880 1XXX-XXXXXX</a><br><a href="#"><i class="fas fa-comment"></i> WhatsApp for Cakes</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">Baked with <i class="fas fa-heart"></i> in Dhaka &middot; &copy; 2026 Dhaka Bakehouse</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-64,behavior:'smooth'})}})});
+
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Animated counters */
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(c=>{const t=+c.dataset.target;let s=performance.now();const dur=1800;(function tick(now){const p=Math.min((now-s)/dur,1);const ease=1-Math.pow(1-p,3);c.textContent=Math.round(ease*t).toLocaleString();if(p<1)requestAnimationFrame(tick)})(s)});cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.stats-row').forEach(el=>cObs.observe(el));
+})();
+</script>
+</body>
+</html>

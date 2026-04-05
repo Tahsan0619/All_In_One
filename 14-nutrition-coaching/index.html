@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriLife | Eat Better. Live Better. - Science-Based Nutrition Coaching</title>
+<meta name="description" content="NutriLife - Bangladesh's trusted nutrition coaching. Custom meal plans, dietitian consultations, macro tracking. Take your free nutrition assessment today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#6B9E1F;--color-primary-dark:#5A8518;--color-primary-rgb:107,158,31;
+  --color-secondary:#FFF9E6;--color-accent:#E07C24;--color-accent-dark:#C56A1A;
+  --bg-page:#FDFDFD;--bg-surface:#FFF9E6;--bg-primary:#6B9E1F;--bg-dark:#2D3319;
+  --color-text:#2D3319;--color-text-dim:#6B6B5E;--color-border:rgba(107,158,31,0.12);
+  --nav-scrolled-bg:#FFFFFF;
+  --font-display:'DM Serif Display',serif;--font-body:'Mulish',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1140px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:400;line-height:1.25;margin-bottom:0.75rem}
+.section-subtitle{font-size:1rem;color:var(--color-text-dim);max-width:520px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+.label{font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--color-primary)}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border-radius:2rem;font-family:var(--font-body);font-size:0.92rem;font-weight:700;transition:all 0.3s;cursor:pointer;border:none}
+.btn-primary{background:var(--color-accent);color:#fff}
+.btn-primary:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,124,36,0.25)}
+.btn-green{background:var(--color-primary);color:#fff}
+.btn-green:hover{background:var(--color-primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--color-primary-rgb),0.25)}
+.btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary)}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;background:transparent;transition:background 0.4s,box-shadow 0.4s,padding 0.3s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,0.05);padding:0.75rem 2rem}
+.nav-container{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.25rem;color:var(--color-primary);display:flex;align-items:center;gap:0.4rem}
+.nav-logo svg{width:22px;height:22px;color:var(--color-primary)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.88rem;font-weight:600;color:var(--color-text-dim);transition:color 0.3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-cta{font-size:0.82rem;font-weight:700;color:#fff;background:var(--color-accent);padding:0.6rem 1.4rem;border-radius:2rem;transition:background 0.3s,transform 0.3s}
+.nav-cta:hover{background:var(--color-accent-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-text);border-radius:1px;transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;color:var(--color-text)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO SPLIT */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:70px}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{width:100%;height:100%;object-fit:cover;min-height:100vh}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,var(--bg-page) 100%)}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding:4rem 4rem 4rem 3rem}
+.hero-right .label{margin-bottom:0.75rem;display:block}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.25rem,4vw,3.25rem);font-weight:400;line-height:1.2;margin-bottom:1rem;color:var(--color-text)}
+.hero-headline span{color:var(--color-primary)}
+.hero-sub{font-size:1.05rem;color:var(--color-text-dim);line-height:1.8;margin-bottom:2rem;max-width:420px}
+.quiz-label{font-size:0.85rem;font-weight:700;color:var(--color-text);margin-bottom:0.75rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.quiz-option{background:var(--bg-surface);border:1.5px solid var(--color-border);border-radius:0.75rem;padding:0.9rem 1rem;text-align:center;font-size:0.88rem;font-weight:600;color:var(--color-text);cursor:pointer;transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s}
+.quiz-option:hover{border-color:var(--color-primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(var(--color-primary-rgb),0.12)}
+.quiz-option.selected{border-color:var(--color-primary);background:rgba(var(--color-primary-rgb),0.06)}
+.quiz-option svg{width:24px;height:24px;margin:0 auto 0.35rem;display:block;color:var(--color-primary)}
+@media(max-width:768px){.hero{grid-template-columns:1fr}.hero-photo{height:40vh;min-height:280px}.hero-photo img{min-height:auto}.hero-photo::after{background:linear-gradient(180deg,transparent 50%,var(--bg-page) 100%)}.hero-right{padding:2rem 1.5rem;text-align:center}.quiz-options{max-width:360px;margin:0 auto}}
+
+/* WAVE */
+.section-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem;position:relative}
+.steps::before{content:'';position:absolute;top:32px;left:16%;right:16%;height:2px;border-top:2px dashed var(--color-accent);opacity:0.35}
+.step{text-align:center;position:relative;z-index:1}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--color-primary);color:#fff;font-family:var(--font-display);font-size:1.5rem;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;position:relative}
+.step h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.5rem}
+.step p{font-size:0.9rem;color:var(--color-text-dim);line-height:1.7;max-width:260px;margin:0 auto}
+@media(max-width:768px){.steps{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}.steps::before{display:none}}
+
+/* PLANS */
+.plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+.plan-card{background:var(--bg-surface);border:1px solid var(--color-border);border-top:4px solid var(--color-primary);border-radius:1rem;padding:2.5rem 2rem;transition:transform 0.3s,box-shadow 0.3s}
+.plan-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.06)}
+.plan-card.featured{border-top-color:var(--color-accent);position:relative}
+.plan-badge{position:absolute;top:-12px;right:1.5rem;background:var(--color-accent);color:#fff;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.75rem;border-radius:1rem}
+.plan-name{font-family:var(--font-display);font-size:1.35rem;margin-bottom:0.25rem}
+.plan-price{font-family:var(--font-display);font-size:2.5rem;color:var(--color-primary);margin-bottom:0.25rem}
+.plan-price span{font-family:var(--font-body);font-size:0.85rem;color:var(--color-text-dim);font-weight:400}
+.plan-features{margin:1.25rem 0}
+.plan-features li{padding:0.4rem 0;font-size:0.9rem;color:var(--color-text-dim);display:flex;align-items:center;gap:0.5rem}
+.plan-features li::before{content:'✓';color:var(--color-primary);font-weight:700;flex-shrink:0}
+.plan-card .btn{width:100%;justify-content:center}
+@media(max-width:768px){.plans-grid{grid-template-columns:1fr}}
+
+/* STATS */
+.stats-band{background:var(--bg-surface);padding:3.5rem 0;clip-path:polygon(0 10%,100% 0,100% 90%,0 100%);margin:-1rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-value{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3rem);color:var(--color-accent)}
+.stat-label{font-size:0.82rem;color:var(--color-text-dim);font-weight:600;margin-top:0.25rem}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.team-card{background:var(--bg-page);border:1px solid var(--color-border);border-radius:1rem;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.team-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.team-photo{height:280px;overflow:hidden}
+.team-photo img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.team-card:hover .team-photo img{transform:scale(1.04)}
+.team-body{padding:1.5rem}
+.team-body h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:0.1rem}
+.team-cred{font-size:0.78rem;color:var(--color-primary);font-weight:700;margin-bottom:0.75rem}
+.team-quote{font-family:var(--font-display);font-style:italic;font-size:0.92rem;color:var(--color-text-dim);line-height:1.6}
+@media(max-width:768px){.team-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
+
+/* MEAL PLAN */
+.meal-preview{max-width:800px;margin:2.5rem auto 0;background:var(--bg-surface);border-radius:1rem;overflow:hidden;border:1px solid var(--color-border)}
+.meal-day{font-family:var(--font-display);font-size:1.15rem;color:var(--color-primary);padding:1.25rem 1.5rem;border-bottom:1px solid var(--color-border)}
+.meal-row{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;padding:1rem 1.5rem;align-items:center;border-bottom:1px solid rgba(var(--color-primary-rgb),0.06)}
+.meal-row:last-child{border-bottom:none}
+.meal-time{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);min-width:80px}
+.meal-name{font-size:0.92rem;color:var(--color-text)}
+.meal-macros{font-size:0.78rem;color:var(--color-text-dim);white-space:nowrap}
+@media(max-width:480px){.meal-row{grid-template-columns:1fr;gap:0.25rem}.meal-time{min-width:auto}}
+
+/* FOOTER */
+.footer{background:var(--bg-surface);border-top:2px solid var(--color-border);padding-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+.footer-brand h3{font-family:var(--font-display);font-size:1.15rem;color:var(--color-primary);margin-bottom:0.5rem}
+.footer-brand p{font-size:0.88rem;color:var(--color-text-dim);line-height:1.8}
+.footer-col h4{font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text);margin-bottom:0.75rem}
+.footer-col ul li{margin-bottom:0.4rem}
+.footer-col a{font-size:0.85rem;color:var(--color-text-dim);transition:color 0.3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-newsletter{margin-top:1.5rem}
+.footer-newsletter p{font-size:0.85rem;color:var(--color-text-dim);margin-bottom:0.5rem}
+.newsletter-form{display:flex;gap:0.5rem}
+.newsletter-form input{flex:1;padding:0.6rem 1rem;border:1.5px solid var(--color-border);border-radius:2rem;font-family:inherit;font-size:0.85rem;outline:none;transition:border-color 0.3s}
+.newsletter-form input:focus{border-color:var(--color-primary)}
+.newsletter-form button{background:var(--color-primary);color:#fff;border:none;padding:0.6rem 1.25rem;border-radius:2rem;font-size:0.82rem;font-weight:700;cursor:pointer;transition:background 0.3s}
+.newsletter-form button:hover{background:var(--color-primary-dark)}
+.footer-bottom{margin-top:2rem;border-top:1px solid var(--color-border);padding:1rem 0;display:flex;justify-content:space-between;font-size:0.75rem;color:var(--color-text-dim)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}.newsletter-form{flex-direction:column}}
+
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none;border:none;cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.12s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.24s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.36s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="NutriLife - Home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+      NutriLife
+    </a>
+    <ul class="nav-links">
+      <li><a href="#plans">Plans</a></li>
+      <li><a href="#team">About</a></li>
+      <li><a href="#meal">Meal Plans</a></li>
+    </ul>
+    <a href="#hero" class="nav-cta">Start Assessment</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#plans">Plans</a><a href="#team">About</a><a href="#meal">Meal Plans</a>
+  <a href="#hero" class="nav-cta" style="margin-top:1rem">Start Assessment</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&h=1200&fit=crop&auto=format&q=80" alt="" loading="eager" width="900" height="1200">
+  </div>
+  <div class="hero-right">
+    <span class="label">Science-Based Nutrition · Bangladesh</span>
+    <h1 class="hero-headline">Eat Better.<br><span>Live Better.</span></h1>
+    <p class="hero-sub">Personalized meal plans. Certified nutritionists. Real results you can taste - and feel.</p>
+    <p class="quiz-label">What's your #1 nutrition goal?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-goal="weight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>Weight Loss</button>
+      <button class="quiz-option" data-goal="muscle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>Muscle Gain</button>
+      <button class="quiz-option" data-goal="diabetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>Manage Diabetes</button>
+      <button class="quiz-option" data-goal="wellness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>General Wellness</button>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+  <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60Z" fill="var(--bg-surface)"/>
+</svg>
+
+<!-- HOW IT WORKS -->
+<section class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">The Process</span>
+      <h2 class="section-title">How NutriLife Works</h2>
+      <p class="section-subtitle">Three simple steps to a healthier you.</p>
+    </div>
+    <div class="steps reveal-stagger reveal">
+      <div class="step"><div class="step-num">1</div><h3>Take Our Free Assessment</h3><p>A 3-minute quiz about your goals, lifestyle, dietary preferences, and any medical conditions.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Get Your Custom Plan</h3><p>Our certified nutritionists design a meal plan tailored to your body, budget, and local food availability.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Transform with Support</h3><p>Follow your plan with weekly check-ins, recipe ideas, and adjustments as your body changes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div><span class="stat-value counter" data-target="2500">0</span><div class="stat-label">Clients Served</div></div>
+      <div><span class="stat-value">12 kg</span><div class="stat-label">Avg. Weight Lost in 3 Months</div></div>
+      <div><span class="stat-value counter" data-target="95">0</span><div class="stat-label">Plan Adherence Rate (%)</div></div>
+      <div><span class="stat-value counter" data-target="42">0</span><div class="stat-label">Certified Nutritionists</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANS & PRICING -->
+<section id="plans" class="section-lg" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Plans &amp; Pricing</span>
+      <h2 class="section-title">Invest in Your Health</h2>
+      <p class="section-subtitle">Both plans include a personalized meal plan designed for your goals and local Bangladeshi food options.</p>
+    </div>
+    <div class="plans-grid reveal-stagger reveal">
+      <div class="plan-card">
+        <div class="plan-name">Self-Guided Plan</div>
+        <div class="plan-price">৳3,000 <span>/month</span></div>
+        <ul class="plan-features">
+          <li>Custom meal plan (28 days)</li>
+          <li>Weekly recipes - all local ingredients</li>
+          <li>Shopping list for your local bazaar</li>
+          <li>Calorie &amp; macro calculations</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#" class="btn btn-outline">Choose Self-Guided</a>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-badge">Recommended</span>
+        <div class="plan-name">Coached Plan</div>
+        <div class="plan-price">৳8,000 <span>/month</span></div>
+        <ul class="plan-features">
+          <li>Everything in Self-Guided</li>
+          <li>Weekly 30-min video check-in</li>
+          <li>Real-time WhatsApp support</li>
+          <li>Bi-weekly plan adjustments</li>
+          <li>Blood report analysis</li>
+          <li>Supplement guidance</li>
+        </ul>
+        <a href="#" class="btn btn-primary">Choose Coached</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Our Team</span>
+      <h2 class="section-title">Meet Your Nutritionists</h2>
+      <p class="section-subtitle">Certified professionals who understand Bangladeshi food culture inside-out.</p>
+    </div>
+    <div class="team-grid reveal-stagger reveal">
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop&auto=format&q=80" alt="Tahsina Akhter" loading="lazy" width="400" height="400"></div>
+        <div class="team-body">
+          <h3>Tahsina Akhter</h3>
+          <div class="team-cred">RDN · M.Sc Nutrition, DU · 9 years</div>
+          <p class="team-quote">"Nutrition isn't about sacrifice - it's about discovering what your body truly needs."</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=400&fit=crop&auto=format&q=80" alt="Habibur Rahman" loading="lazy" width="400" height="400"></div>
+        <div class="team-body">
+          <h3>Habibur Rahman</h3>
+          <div class="team-cred">CDE · Sports Nutrition · 7 years</div>
+          <p class="team-quote">"Managing diabetes through food is possible. I've seen it transform lives across Bangladesh."</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&h=400&fit=crop&auto=format&q=80" alt="Taslima Begum" loading="lazy" width="400" height="400"></div>
+        <div class="team-body">
+          <h3>Taslima Begum</h3>
+          <div class="team-cred">M.Sc Public Health · Maternal Nutrition · 6 years</div>
+          <p class="team-quote">"A mother's nutrition shapes the next generation. I help families eat well from day one."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE MEAL PLAN -->
+<section id="meal" class="section-lg" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Sneak Peek</span>
+      <h2 class="section-title">Sample Day: Weight Loss Plan</h2>
+      <p class="section-subtitle">All meals use ingredients you can find at your local bazaar.</p>
+    </div>
+    <div class="meal-preview reveal">
+      <div class="meal-day">Monday - 1,450 kcal</div>
+      <div class="meal-row"><span class="meal-time">Breakfast</span><span class="meal-name">Lal shak bhaji + 1 cup brown rice + boiled egg</span><span class="meal-macros">380 kcal · 18g protein</span></div>
+      <div class="meal-row"><span class="meal-time">Snack</span><span class="meal-name">Mixed fruit bowl (guava, papaya, pomegranate)</span><span class="meal-macros">120 kcal · 2g protein</span></div>
+      <div class="meal-row"><span class="meal-time">Lunch</span><span class="meal-name">Grilled tilapia + mixed sabji + dal + 1 roti</span><span class="meal-macros">480 kcal · 32g protein</span></div>
+      <div class="meal-row"><span class="meal-time">Snack</span><span class="meal-name">Muri + roasted chickpeas + green tea</span><span class="meal-macros">110 kcal · 5g protein</span></div>
+      <div class="meal-row"><span class="meal-time">Dinner</span><span class="meal-name">Chicken curry (skinless) + cauliflower bhaji + 1 roti</span><span class="meal-macros">360 kcal · 28g protein</span></div>
+    </div>
+    <div class="text-center" style="margin-top:2rem">
+      <a href="#" class="btn btn-green reveal">Get Your Custom Plan</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-md" style="background:var(--bg-dark);color:#fff">
+  <div class="container text-center reveal">
+    <h2 class="section-title" style="color:#fff">Your Healthier Life Starts with One Quiz</h2>
+    <p style="font-size:1rem;color:rgba(255,255,255,0.7);max-width:440px;margin:0 auto 2rem">Take the free 3-minute nutrition assessment. No payment required. No spam. Just clarity.</p>
+    <a href="#hero" class="btn btn-primary">Start Free Assessment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>NutriLife</h3>
+        <p>Sector 7, Uttara<br>Dhaka 1230, Bangladesh</p>
+        <div class="footer-newsletter">
+          <p>Weekly Nutrition Tips - Join 8,000+ subscribers</p>
+          <form class="newsletter-form" onsubmit="return false"><input type="email" placeholder="Your email" aria-label="Email for newsletter"><button type="submit">Subscribe</button></form>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="#plans">Plans &amp; Pricing</a></li><li><a href="#team">Our Team</a></li><li><a href="#meal">Sample Meal Plan</a></li><li><a href="#">Blog</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul><li><a href="#">hello@nutrilife.com.bd</a></li><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">WhatsApp</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 NutriLife Nutrition. All rights reserved.</span>
+      <span>Registered Dietitian Association of Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Quiz options
+  document.querySelectorAll('.quiz-option').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.quiz-option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const plans=document.getElementById('plans');if(plans)setTimeout(()=>window.scrollTo({top:plans.offsetTop-80,behavior:'smooth'}),400)})});
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Counters
+  function animateCounter(el){const t=+el.getAttribute('data-target');if(!t)return;let c=0;const step=Math.ceil(t/50);const iv=setInterval(()=>{c+=step;if(c>=t){el.textContent=t.toLocaleString()+'+';clearInterval(iv)}else{el.textContent=c.toLocaleString()}},40)}
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+})();
+</script>
+</body>
+</html>

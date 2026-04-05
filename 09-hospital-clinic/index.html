@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhaka Central Hospital | World-Class Care, Right Here in Dhaka</title>
+<meta name="description" content="Dhaka Central Hospital - JCI-accredited multi-specialty hospital in Dhanmondi. 500+ beds, 24/7 emergency, and 200+ specialist doctors. Book your appointment online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0077B6;
+  --secondary:#90E0EF;
+  --accent:#00B4D8;
+  --bg:#F8FDFF;
+  --text:#023E58;
+  --text-dim:#4A7A8F;
+  --card-bg:#FFFFFF;
+  --card-border:rgba(0,119,182,.08);
+  --blue-light:rgba(0,119,182,.04);
+  --emergency:#DC2626;
+  --font-display:'Lora',serif;
+  --font-body:'Open Sans',sans-serif;
+  --nav-height:76px;
+  --section-pad:clamp(60px,10vw,110px);
+  --container:min(1200px,90vw);
+  --bg-alt:#EFF8FB;
+  --surface:#FFFFFF;
+  --shadow-sm:0 1px 3px rgba(0,119,182,.06);
+  --shadow-md:0 4px 12px rgba(0,119,182,.08);
+  --shadow-lg:0 12px 32px rgba(0,119,182,.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}input,select{font-family:inherit}
+.container{width:var(--container);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-height);display:flex;align-items:center;background:#fff;box-shadow:0 2px 16px rgba(0,119,182,.06);transition:box-shadow .4s}
+.navbar.scrolled{box-shadow:0 4px 24px rgba(0,119,182,.1)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-logo svg{width:32px;height:32px;flex-shrink:0}
+.nav-logo-text{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text);line-height:1.15}
+.nav-logo-text span{font-size:.68rem;font-weight:400;color:var(--text-dim);display:block}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.nav-emergency{font-size:.78rem;font-weight:600;color:var(--emergency);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.nav-emergency svg{width:14px;height:14px}
+.nav-cta{font-size:.78rem;font-weight:600;letter-spacing:.5px;color:#fff;background:var(--accent);padding:9px 18px;border-radius:8px;transition:background .3s,transform .3s;white-space:nowrap}
+.nav-cta:hover{background:#009BBF;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;z-index:1001;padding:4px}
+.hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:1px;transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(248,253,255,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.6rem;color:var(--primary)}
+@media(max-width:768px){.nav-links,.nav-cta,.nav-emergency{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+@media(max-width:1024px){.nav-emergency{display:none}}
+
+/* HERO - split with appointment form */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:var(--nav-height);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(180deg,rgba(144,224,239,.15) 0%,rgba(0,180,216,.08) 50%,rgba(0,119,182,.04) 100%);z-index:0}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:55% 45%;gap:40px;align-items:center}
+.hero-left h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--text);line-height:1.2;margin-bottom:16px}
+.hero-left h1 span{color:var(--primary)}
+.hero-left .hero-sub{font-size:.95rem;color:var(--text-dim);max-width:440px;margin-bottom:24px}
+.trust-badges{display:flex;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.trust-badge{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--primary);background:rgba(0,119,182,.06);padding:6px 12px;border-radius:8px}
+.trust-badge svg{width:16px;height:16px;flex-shrink:0}
+/* Appointment form */
+.apt-form{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:28px 24px;box-shadow:0 8px 32px rgba(0,119,182,.08)}
+.apt-form h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:16px}
+.apt-form .form-group{margin-bottom:12px}
+.apt-form label{font-size:.75rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:4px}
+.apt-form select,.apt-form input{width:100%;padding:10px 12px;font-size:.88rem;border:1.5px solid rgba(0,119,182,.12);border-radius:8px;background:#fff;color:var(--text);transition:border-color .3s,box-shadow .3s;outline:none}
+.apt-form select:focus,.apt-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,180,216,.1)}
+.apt-form .btn-book{width:100%;font-size:.85rem;font-weight:600;color:#fff;background:var(--accent);padding:12px;border-radius:8px;border:none;cursor:pointer;transition:background .3s,transform .3s;margin-top:4px}
+.apt-form .btn-book:hover{background:#009BBF;transform:translateY(-1px)}
+.apt-form .btn-book:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+/* Hero right - doctor illustration */
+.hero-right{display:flex;align-items:center;justify-content:center}
+.hero-img{width:100%;max-width:400px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:1024px){.hero .container{grid-template-columns:1fr}.hero-right{display:none}}
+@media(max-width:480px){.trust-badges{flex-direction:column}}
+
+/* SECTIONS */
+section{padding:var(--section-pad) 0}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--text);line-height:1.25;margin-bottom:14px}
+.section-sub{font-size:.92rem;color:var(--text-dim);max-width:520px;line-height:1.8}
+.text-center{text-align:center}.text-center .section-sub{margin:0 auto}
+
+/* DEPARTMENTS */
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.dept-card{background:var(--card-bg);border:1px solid var(--card-border);border-left:3px solid var(--primary);border-radius:10px;padding:20px;display:flex;align-items:flex-start;gap:14px;transition:transform .3s,box-shadow .3s}
+.dept-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,119,182,.08)}
+.dept-icon{width:40px;height:40px;border-radius:10px;background:rgba(0,119,182,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--primary)}
+.dept-icon svg{width:20px;height:20px}
+.dept-card h3{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.dept-card p{font-size:.75rem;color:var(--text-dim)}
+@media(max-width:1024px){.dept-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.dept-grid{grid-template-columns:1fr}}
+
+/* DOCTORS */
+.doctors-scroll{display:flex;gap:20px;overflow-x:auto;padding:24px 0 36px;margin-top:32px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--primary) var(--card-border)}
+.doctors-scroll::-webkit-scrollbar{height:4px}
+.doctors-scroll::-webkit-scrollbar-thumb{background:var(--primary);border-radius:2px}
+.doctor-card{flex:0 0 240px;scroll-snap-align:start;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.doctor-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,119,182,.1)}
+.doctor-photo{height:160px;display:flex;align-items:center;justify-content:center}
+.doctor-avatar{width:72px;height:72px;border-radius:50%;overflow:hidden}
+.doctor-avatar img{width:100%;height:100%;object-fit:cover}
+.doctor-body{padding:16px 18px}
+.doctor-body h3{font-family:var(--font-display);font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.doctor-specialty{font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:4px}
+.doctor-degrees{font-size:.72rem;color:var(--text-dim);margin-bottom:6px}
+.doctor-days{font-size:.72rem;color:var(--text-dim)}
+.doctor-days span{color:var(--primary);font-weight:600}
+.doctor-link{display:inline-block;font-size:.75rem;color:var(--accent);font-weight:600;margin-top:8px;transition:opacity .3s}
+.doctor-link:hover{opacity:.7}
+
+/* HEALTH PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.pkg-card{background:var(--card-bg);border:1px solid var(--card-border);border-top:3px solid var(--accent);border-radius:12px;padding:28px 22px;text-align:center;transition:transform .3s,box-shadow .3s}
+.pkg-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,180,216,.1)}
+.pkg-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.pkg-price{font-size:1.8rem;font-weight:700;color:var(--primary);margin-bottom:10px}
+.pkg-price span{font-size:.8rem;font-weight:400;color:var(--text-dim)}
+.pkg-features{text-align:left;margin-bottom:20px}
+.pkg-features li{font-size:.82rem;color:var(--text);padding:6px 0;border-bottom:1px solid var(--card-border);display:flex;align-items:center;gap:8px}
+.pkg-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.pkg-btn{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.5px;color:#fff;background:var(--accent);padding:10px 24px;border-radius:8px;transition:background .3s,transform .3s}
+.pkg-btn:hover{background:#009BBF;transform:translateY(-1px)}
+@media(max-width:768px){.packages-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
+
+/* WHY CHOOSE US */
+.why-section{background:linear-gradient(180deg,rgba(144,224,239,.08),transparent)}
+.why-strip{display:flex;gap:0;margin-top:40px;flex-wrap:wrap}
+.why-item{flex:1;min-width:200px;text-align:center;padding:28px 20px;transition:background .3s}
+.why-item:nth-child(odd){background:rgba(0,119,182,.03)}
+.why-item:hover{background:rgba(0,180,216,.06)}
+.why-icon{width:44px;height:44px;border-radius:50%;background:rgba(0,119,182,.06);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:var(--primary)}
+.why-icon svg{width:22px;height:22px}
+.why-item h3{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.why-item p{font-size:.78rem;color:var(--text-dim)}
+
+/* PATIENT STORIES */
+.stories-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.story-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:28px;transition:transform .3s}
+.story-card:hover{transform:translateY(-4px)}
+.story-card blockquote{font-family:var(--font-display);font-size:1.05rem;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:16px}
+.story-author{display:flex;align-items:center;gap:10px}
+.story-avatar{width:40px;height:40px;border-radius:50%;overflow:hidden}
+.story-avatar img{width:100%;height:100%;object-fit:cover}
+.story-name{font-weight:600;font-size:.85rem;color:var(--text)}
+.story-detail{font-size:.75rem;color:var(--text-dim)}
+@media(max-width:768px){.stories-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{background:linear-gradient(180deg,#EBF5FA,#E3F0F6);padding:60px 0 0}
+.footer .container{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px}
+.footer-brand h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.footer-brand p{font-size:.85rem;color:var(--text-dim);line-height:1.8}
+.footer-col h4{font-size:.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+.footer-col ul li{margin-bottom:6px}
+.footer-col ul a,.footer-col p{font-size:.82rem;color:var(--text-dim);transition:color .3s}
+.footer-col ul a:hover{color:var(--primary)}
+.footer-col p{line-height:1.8}
+.footer-emergency{font-size:.95rem;font-weight:700;color:var(--emergency)}
+.footer-bottom{margin-top:36px;border-top:1px solid rgba(0,119,182,.08);padding:16px 0;display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-dim)}
+@media(max-width:768px){.footer .container{grid-template-columns:1fr;gap:24px}.footer-bottom{flex-direction:column;gap:6px;text-align:center}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:10px;z-index:997;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s,background .3s;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:#009BBF}
+.back-to-top:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.back-to-top svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Dhaka Central Hospital - Home">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="6" stroke="#0077B6" stroke-width="2"/><path d="M16 10v12M10 16h12" stroke="#0077B6" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div class="nav-logo-text">Dhaka Central Hospital<span>Est. 2004</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#packages">Packages</a>
+      <a href="#stories">About</a>
+    </div>
+    <div class="nav-emergency">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Emergency: 10666
+    </div>
+    <a href="#hero" class="nav-cta">Book Appointment</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#departments">Departments</a><a href="#doctors">Doctors</a><a href="#packages">Packages</a><a href="#stories">About</a>
+  <a href="#hero" class="nav-cta" style="display:inline-block;margin-top:8px;font-family:var(--font-body)">Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-left">
+      <h1>World-Class Care, <span>Right Here in Dhaka</span></h1>
+      <p class="hero-sub">Trusted by thousands of families across Bangladesh. Advanced diagnostics, compassionate specialists, and 24/7 emergency care - all under one roof.</p>
+      <div class="trust-badges">
+        <div class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1l2 4 4.5.5-3.3 3 .8 4.5L8 11l-4 2 .8-4.5L1.5 5.5 6 5z"/></svg> JCI Accredited</div>
+        <div class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="12" height="8" rx="1"/><path d="M5 5V3.5A3 3 0 0111 3.5V5"/></svg> 500+ Beds</div>
+        <div class="trust-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2.5 1.5"/></svg> 24/7 Emergency</div>
+      </div>
+      <div class="apt-form">
+        <h3>Book an Appointment</h3>
+        <div class="form-group">
+          <label for="dept">Department</label>
+          <select id="dept"><option value="">Select Department</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Oncology</option><option>Gynecology</option><option>Pediatrics</option><option>Gastroenterology</option><option>ENT</option></select>
+        </div>
+        <div class="form-group">
+          <label for="aptDate">Preferred Date</label>
+          <input type="date" id="aptDate">
+        </div>
+        <div class="form-group">
+          <label for="aptName">Full Name</label>
+          <input type="text" id="aptName" placeholder="e.g. Rashida Begum" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="aptPhone">Phone Number</label>
+          <input type="tel" id="aptPhone" placeholder="01XXX-XXXXXX" autocomplete="tel">
+        </div>
+        <button class="btn-book" type="button">Book Now</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=600&q=80" alt="Medical team at Dhaka Central Hospital" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Specialties</p>
+      <h2 class="section-title reveal rd1">Our Departments</h2>
+      <p class="section-sub reveal rd2">Eight specialized departments staffed by the finest specialists in Bangladesh, equipped with world-class diagnostic technology.</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card reveal rd1"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.42 4.58a5.4 5.4 0 00-7.65 0L12 5.36l-.77-.78a5.4 5.4 0 00-7.65 7.65l.77.78L12 20.66l7.65-7.65.77-.78a5.4 5.4 0 000-7.65z"/></svg></div><div><h3>Cardiology</h3><p>18 specialists · Cath Lab</p></div></div>
+      <div class="dept-card reveal rd2"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M7 13c-2 2-3 5-3 8h16c0-3-1-6-3-8"/></svg></div><div><h3>Neurology</h3><p>12 specialists · MRI Suite</p></div></div>
+      <div class="dept-card reveal rd3"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8M12 17v4M17 4H7L5 9h14l-2-5zM5 9l1 8h12l1-8"/></svg></div><div><h3>Orthopedics</h3><p>15 specialists · Joint Centre</p></div></div>
+      <div class="dept-card reveal rd4"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2m15.07-5.07l-2.83 2.83M9.76 14.24l-2.83 2.83m11.14 0l-2.83-2.83M9.76 9.76L6.93 6.93"/></svg></div><div><h3>Oncology</h3><p>10 specialists · Chemo Unit</p></div></div>
+      <div class="dept-card reveal rd1"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M12 8v8M8 12h8"/></svg></div><div><h3>Gynecology</h3><p>14 specialists · Maternity Wing</p></div></div>
+      <div class="dept-card reveal rd2"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h.01M15 12h.01M10 16.5c.83.5 2.17.5 3 0M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg></div><div><h3>Pediatrics</h3><p>16 specialists · NICU</p></div></div>
+      <div class="dept-card reveal rd3"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8 2 4 6 4 12c0 4 3.5 8 8 10 4.5-2 8-6 8-10 0-6-4-10-8-10z"/><path d="M12 8v6"/></svg></div><div><h3>Gastroenterology</h3><p>8 specialists · Endoscopy</p></div></div>
+      <div class="dept-card reveal rd4"><div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a3 3 0 00-3 3v4a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1M12 18v4M8 22h8"/></svg></div><div><h3>ENT</h3><p>6 specialists · Audiology Lab</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DOCTORS -->
+<svg viewBox="0 0 1440 60" style="display:block;margin-top:-1px;background:var(--bg-alt)" preserveAspectRatio="none"><path d="M0,20 C480,70 960,0 1440,40 L1440,60 L0,60Z" fill="var(--bg)"/></svg>
+<section id="doctors" style="background:linear-gradient(180deg,rgba(144,224,239,.06),transparent)">
+  <div class="container">
+    <p class="section-label reveal">Our Team</p>
+    <h2 class="section-title reveal rd1">Featured Doctors</h2>
+    <div class="doctors-scroll">
+      <div class="doctor-card reveal">
+        <div class="doctor-photo" style="background:linear-gradient(135deg,rgba(0,119,182,.08),rgba(144,224,239,.15))"><div class="doctor-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=MahbubUlAlam" alt="Dr. Mahbub Ul Alam"></div></div>
+        <div class="doctor-body"><h3>Prof. Dr. Mahbub Ul Alam</h3><div class="doctor-specialty">Cardiology</div><div class="doctor-degrees">MBBS, FCPS, FRCP (London)</div><div class="doctor-days">Available: <span>Sat, Mon, Wed</span></div><a href="#hero" class="doctor-link">View Profile &rarr;</a></div>
+      </div>
+      <div class="doctor-card reveal rd1">
+        <div class="doctor-photo" style="background:linear-gradient(135deg,rgba(0,180,216,.08),rgba(144,224,239,.12))"><div class="doctor-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=ShahanaKhatun" alt="Dr. Shahana Khatun"></div></div>
+        <div class="doctor-body"><h3>Dr. Shahana Khatun</h3><div class="doctor-specialty">Gynecology & Obstetrics</div><div class="doctor-degrees">MBBS, MS, FACS</div><div class="doctor-days">Available: <span>Sun, Tue, Thu</span></div><a href="#hero" class="doctor-link">View Profile &rarr;</a></div>
+      </div>
+      <div class="doctor-card reveal rd2">
+        <div class="doctor-photo" style="background:linear-gradient(135deg,rgba(0,119,182,.06),rgba(0,180,216,.1))"><div class="doctor-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=RafiqulHasan" alt="Dr. Rafiqul Hasan"></div></div>
+        <div class="doctor-body"><h3>Dr. Rafiqul Hasan</h3><div class="doctor-specialty">Neurology</div><div class="doctor-degrees">MBBS, MD, MRCP (UK)</div><div class="doctor-days">Available: <span>Sat, Mon, Thu</span></div><a href="#hero" class="doctor-link">View Profile &rarr;</a></div>
+      </div>
+      <div class="doctor-card reveal rd3">
+        <div class="doctor-photo" style="background:linear-gradient(135deg,rgba(0,119,182,.1),rgba(144,224,239,.08))"><div class="doctor-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=NasreenAkter" alt="Dr. Nasreen Akter"></div></div>
+        <div class="doctor-body"><h3>Dr. Nasreen Akter</h3><div class="doctor-specialty">Pediatrics</div><div class="doctor-degrees">MBBS, DCH, MD (Pediatrics)</div><div class="doctor-days">Available: <span>Sat-Thu</span></div><a href="#hero" class="doctor-link">View Profile &rarr;</a></div>
+      </div>
+      <div class="doctor-card reveal rd4">
+        <div class="doctor-photo" style="background:linear-gradient(135deg,rgba(0,180,216,.06),rgba(0,119,182,.08))"><div class="doctor-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=TariqIslam" alt="Dr. Tariq Islam"></div></div>
+        <div class="doctor-body"><h3>Prof. Dr. Tariq Islam</h3><div class="doctor-specialty">Orthopedics</div><div class="doctor-degrees">MBBS, FCPS, FRCS (Edin)</div><div class="doctor-days">Available: <span>Sun, Tue, Wed</span></div><a href="#hero" class="doctor-link">View Profile &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Preventive Care</p>
+      <h2 class="section-title reveal rd1">Health Packages</h2>
+      <p class="section-sub reveal rd2">Early detection saves lives. Choose a package that fits your needs - all include consultation with a senior physician.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="pkg-card reveal rd1">
+        <h3>Basic Checkup</h3>
+        <div class="pkg-price">৳3,500<span>/person</span></div>
+        <ul class="pkg-features">
+          <li>Complete Blood Count (CBC)</li>
+          <li>Blood Sugar (Fasting)</li>
+          <li>Lipid Profile</li>
+          <li>Urine Routine</li>
+          <li>ECG</li>
+          <li>Physician Consultation</li>
+        </ul>
+        <a href="#hero" class="pkg-btn">Book This Package</a>
+      </div>
+      <div class="pkg-card reveal rd2">
+        <h3>Comprehensive</h3>
+        <div class="pkg-price">৳8,000<span>/person</span></div>
+        <ul class="pkg-features">
+          <li>Everything in Basic</li>
+          <li>Thyroid Function (TSH)</li>
+          <li>Liver Function Test</li>
+          <li>Kidney Function Test</li>
+          <li>Chest X-Ray</li>
+          <li>Ultrasound Abdomen</li>
+          <li>Eye Examination</li>
+        </ul>
+        <a href="#hero" class="pkg-btn">Book This Package</a>
+      </div>
+      <div class="pkg-card reveal rd3">
+        <h3>Executive</h3>
+        <div class="pkg-price">৳15,000<span>/person</span></div>
+        <ul class="pkg-features">
+          <li>Everything in Comprehensive</li>
+          <li>Cardiac Stress Test</li>
+          <li>CT Scan (selected area)</li>
+          <li>Bone Density Scan</li>
+          <li>Cancer Markers Panel</li>
+          <li>Dietitian Consultation</li>
+          <li>Executive Lounge Access</li>
+        </ul>
+        <a href="#hero" class="pkg-btn">Book This Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Why Us</p>
+      <h2 class="section-title reveal rd1">Why Families Choose Dhaka Central</h2>
+    </div>
+    <div class="why-strip">
+      <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"/></svg></div><h3>State-of-art Lab</h3><p>CAP-accredited diagnostics</p></div>
+      <div class="why-item reveal rd2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg></div><h3>International Specialists</h3><p>UK, US, and Singapore trained</p></div>
+      <div class="why-item reveal rd3"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Cashless Insurance</h3><p>45+ insurance partners</p></div>
+      <div class="why-item reveal rd1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Online Reports Portal</h3><p>Results in 24 hours or less</p></div>
+      <div class="why-item reveal rd2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div><h3>Free Follow-up</h3><p>7-day post-visit follow-up</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT STORIES -->
+<section id="stories" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Patient Stories</p>
+      <h2 class="section-title reveal rd1">Healing, In Their Words</h2>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card reveal rd1">
+        <blockquote>"After my heart surgery here, I walked my daughter down the aisle six months later. The cardiology team didn't just save my life - they gave me the moments that matter most."</blockquote>
+        <div class="story-author"><div class="story-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=AbdulKarim" alt="Abdul Karim"></div><div><div class="story-name">Abdul Karim, 62</div><div class="story-detail">Cardiac Surgery Patient · Mirpur</div></div></div>
+      </div>
+      <div class="story-card reveal rd2">
+        <blockquote>"When my son was born premature at 28 weeks, the NICU team became our family. They fought for him every single day. Today he's a healthy, active 3-year-old. We owe everything to Dhaka Central."</blockquote>
+        <div class="story-author"><div class="story-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=FatemaAkhter" alt="Fatema Akhter"></div><div><div class="story-name">Fatema Akhter, 34</div><div class="story-detail">NICU & Pediatrics · Uttara</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">
+      <h3>Dhaka Central Hospital</h3>
+      <p>House 12, Road 27<br>Dhanmondi, Dhaka 1205<br>Bangladesh</p>
+      <p style="margin-top:6px"><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;font-size:.82rem">View on Map &rarr;</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Departments</h4>
+      <ul>
+        <li><a href="#departments">Cardiology</a></li>
+        <li><a href="#departments">Neurology</a></li>
+        <li><a href="#departments">Orthopedics</a></li>
+        <li><a href="#departments">Gynecology</a></li>
+        <li><a href="#departments">Pediatrics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Emergency</h4>
+      <p class="footer-emergency">10666</p>
+      <p style="margin-top:6px">Ambulance: +880-1911-345678</p>
+      <p>Helpline: +880-2-9876543</p>
+      <p style="margin-top:8px">Open 24 hours, 7 days a week</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="mailto:info@dhakacentral.com">info@dhakacentral.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Dhaka Central Hospital. All rights reserved.</span>
+      <span>Dhanmondi &middot; Dhaka &middot; Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  const nb=document.querySelector('.navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+  const nObs=new IntersectionObserver(([e])=>{nb.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:.1});
+  nObs.observe(hero);
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+  const hb=document.querySelector('.hamburger'),mm=document.querySelector('.mobile-menu');
+  hb.addEventListener('click',()=>{const o=mm.classList.toggle('open');hb.classList.toggle('active');hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hb.classList.remove('active');hb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+})();
+</script>
+</body>
+</html>

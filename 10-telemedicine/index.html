@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedEase | Your Doctor, One Tap Away - Telemedicine Bangladesh</title>
+<meta name="description" content="MedEase - Bangladesh's leading telemedicine app. Video consultations with BMDC-verified doctors, digital prescriptions, and pharmacy delivery. Available 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#00B4D8;
+  --secondary:#CAF0F8;
+  --accent:#FF6B6B;
+  --bg:#FFFFFF;
+  --text:#1B2631;
+  --text-dim:#5D6D7E;
+  --card-bg:#FFFFFF;
+  --card-border:rgba(0,180,216,.1);
+  --cyan-light:rgba(0,180,216,.04);
+  --font-display:'Nunito',sans-serif;
+  --font-body:'Atkinson Hyperlegible',sans-serif;
+  --nav-height:72px;
+  --section-pad:clamp(60px,10vw,110px);
+  --container:min(1140px,90vw);
+  --bg-alt:#F4FBFD;
+  --surface:#FFFFFF;
+  --shadow-sm:0 1px 3px rgba(0,180,216,.06);
+  --shadow-md:0 4px 12px rgba(0,180,216,.08);
+  --shadow-lg:0 12px 32px rgba(0,180,216,.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}
+.container{width:var(--container);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-height);display:flex;align-items:center;background:#fff;border-bottom:1px solid rgba(0,180,216,.08);transition:box-shadow .4s}
+.navbar.scrolled{box-shadow:0 2px 20px rgba(0,180,216,.08)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--primary)}
+.nav-logo svg{width:24px;height:24px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.nav-cta{font-size:.8rem;font-weight:700;color:#fff;background:var(--accent);padding:10px 22px;border-radius:24px;transition:background .3s,transform .3s}
+.nav-cta:hover{background:#E85555;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;z-index:1001;padding:4px}
+.hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:1px;transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--primary)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO - Centered phone with orbiting icons */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav-height) + 40px) 20px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(180deg,transparent,var(--secondary));opacity:.4}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;color:var(--text);line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--primary)}
+.hero-sub{font-size:1rem;color:var(--text-dim);max-width:460px;margin:0 auto 32px}
+/* Phone mockup */
+.phone-orbit{position:relative;width:280px;height:380px;margin:0 auto 32px}
+.phone{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:320px;background:#fff;border:3px solid var(--text);border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(0,180,216,.15);z-index:2}
+.phone-notch{width:80px;height:20px;background:var(--text);border-radius:0 0 12px 12px;margin:0 auto}
+.phone-screen{padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.call-indicator{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,.4)}50%{box-shadow:0 0 0 8px rgba(255,107,107,0)}}
+.call-doc{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:.9rem;color:#fff}
+.call-name{font-family:var(--font-display);font-size:.72rem;font-weight:700;color:var(--text)}
+.call-specialty{font-size:.6rem;color:var(--text-dim)}
+.call-timer{font-family:var(--font-display);font-size:.65rem;color:var(--accent);font-weight:700;margin-top:4px}
+.call-actions{display:flex;gap:12px;margin-top:10px}
+.call-action{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.call-action svg{width:14px;height:14px}
+.call-action.end{background:var(--accent);color:#fff}
+.call-action.mic{background:rgba(0,180,216,.1);color:var(--primary)}
+/* Orbiting icons */
+.orbit-ring{position:absolute;inset:-20px;border:1.5px dashed rgba(0,180,216,.15);border-radius:50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-icon{position:absolute;width:48px;height:48px;border-radius:50%;background:#fff;border:1.5px solid var(--card-border);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.06);animation:counter-spin 30s linear infinite}
+@keyframes counter-spin{to{transform:rotate(-360deg)}}
+.orbit-icon svg{width:20px;height:20px;color:var(--primary)}
+.orbit-icon:nth-child(2){top:0;left:50%;transform:translateX(-50%)}
+.orbit-icon:nth-child(3){top:15%;right:0}
+.orbit-icon:nth-child(4){bottom:15%;right:0}
+.orbit-icon:nth-child(5){bottom:0;left:50%;transform:translateX(-50%)}
+.orbit-icon:nth-child(6){bottom:15%;left:0}
+.orbit-icon:nth-child(7){top:15%;left:0}
+.hero-visual-img{width:280px;height:380px;margin:0 auto 32px;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,180,216,.15)}
+.hero-visual-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-red{font-size:.85rem;font-weight:700;color:#fff;background:var(--accent);padding:13px 28px;border-radius:24px;transition:background .3s,transform .3s}
+.btn-red:hover{background:#E85555;transform:translateY(-2px)}
+.btn-red:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.btn-outline{font-size:.85rem;font-weight:700;color:var(--primary);border:1.5px solid var(--primary);padding:13px 28px;border-radius:24px;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--primary);color:#fff}
+@media(max-width:768px){.phone-orbit{width:220px;height:300px}.phone{width:150px;height:270px}.orbit-icon{width:38px;height:38px}.orbit-icon svg{width:16px;height:16px}}
+
+/* SECTIONS */
+section{padding:var(--section-pad) 0}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--text);line-height:1.25;margin-bottom:14px}
+.section-sub{font-size:.92rem;color:var(--text-dim);max-width:520px;line-height:1.8}
+.text-center{text-align:center}.text-center .section-sub{margin:0 auto}
+
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:flex-start;margin-top:48px}
+.step{text-align:center;padding:0 20px}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.3rem;font-weight:800;margin:0 auto 14px}
+.step h3{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:6px}
+.step p{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+.step-arrow{display:flex;align-items:center;padding-top:20px;color:rgba(0,180,216,.3)}
+.step-arrow svg{width:32px;height:32px}
+@media(max-width:768px){.steps-grid{grid-template-columns:1fr;gap:24px}.step-arrow{display:none}}
+
+/* SPECIALTIES */
+.specs-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
+.spec-chip{display:flex;align-items:center;gap:8px;padding:10px 18px;border:1.5px solid rgba(0,180,216,.2);border-radius:24px;font-size:.85rem;font-weight:500;color:var(--text);transition:background .3s,color .3s,border-color .3s;cursor:default}
+.spec-chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.spec-chip svg{width:18px;height:18px;flex-shrink:0}
+.spec-chip .doc-count{font-size:.72rem;color:var(--text-dim);transition:color .3s}
+.spec-chip:hover .doc-count{color:rgba(255,255,255,.8)}
+
+/* APP FEATURES */
+.feature-block{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.feature-block+.feature-block{margin-top:56px}
+.feature-block:nth-child(even){direction:rtl}
+.feature-block:nth-child(even) *{direction:ltr}
+.feature-visual{border-radius:16px;overflow:hidden;height:320px;display:flex;align-items:center;justify-content:center}
+.feature-text h3{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:10px}
+.feature-text p{font-size:.92rem;color:var(--text-dim);line-height:1.8;margin-bottom:16px}
+.feature-tag{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;color:var(--primary);background:rgba(0,180,216,.06);padding:4px 12px;border-radius:12px}
+@media(max-width:768px){.feature-block,.feature-block:nth-child(even){grid-template-columns:1fr;direction:ltr}.feature-visual{height:240px}}
+
+/* TRUST BAR */
+.trust-bar{background:var(--secondary);padding:40px 0}
+.trust-items{display:flex;justify-content:center;flex-wrap:wrap;gap:32px}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500;color:var(--text)}
+.trust-icon{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+.trust-icon svg{width:20px;height:20px}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:680px;margin:48px auto 0}
+.price-card{background:var(--card-bg);border:1.5px solid var(--card-border);border-radius:16px;padding:32px 28px;text-align:center;transition:transform .3s,box-shadow .3s}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,180,216,.1)}
+.price-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.price-amount{font-size:2.2rem;font-weight:800;color:var(--primary);margin-bottom:4px}
+.price-amount span{font-size:.85rem;font-weight:400;color:var(--text-dim)}
+.price-desc{font-size:.82rem;color:var(--text-dim);margin-bottom:16px}
+.price-features{text-align:left;margin-bottom:20px}
+.price-features li{font-size:.82rem;padding:6px 0;border-bottom:1px solid rgba(0,180,216,.06);display:flex;align-items:center;gap:8px}
+.price-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);flex-shrink:0}
+.price-btn{display:inline-block;font-size:.82rem;font-weight:700;color:#fff;background:var(--accent);padding:11px 24px;border-radius:24px;transition:background .3s,transform .3s}
+.price-btn:hover{background:#E85555;transform:translateY(-1px)}
+@media(max-width:480px){.pricing-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{border-top:2px solid var(--primary);padding:60px 0 0}
+.footer .container{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px}
+.footer-brand h3{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:8px}
+.footer-brand p{font-size:.85rem;color:var(--text-dim);line-height:1.8}
+.footer-col h4{font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:12px}
+.footer-col ul li{margin-bottom:6px}
+.footer-col ul a{font-size:.85rem;color:var(--text-dim);transition:color .3s}
+.footer-col ul a:hover{color:var(--primary)}
+.footer-bottom{margin-top:36px;border-top:1px solid var(--card-border);padding:16px 0;display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-dim)}
+@media(max-width:768px){.footer .container{grid-template-columns:1fr;gap:24px}.footer-bottom{flex-direction:column;gap:6px;text-align:center}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:997;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s,background .3s;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:#E85555}
+.back-to-top:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.back-to-top svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="MedEase - Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+      MedEase
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#trust">For Doctors</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Consult Now</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#how">How It Works</a><a href="#specialties">Specialties</a><a href="#pricing">Pricing</a><a href="#trust">For Doctors</a>
+  <a href="#pricing" class="nav-cta" style="display:inline-block;margin-top:8px;font-family:var(--font-body)">Consult Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1>Your Doctor, <span>One Tap Away.</span></h1>
+    <p class="hero-sub">Video consultations with BMDC-verified doctors, digital prescriptions, and pharmacy delivery - all from your phone. Healthcare that fits your life.</p>
+    <div class="hero-visual-img">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=80" alt="Telemedicine consultation" loading="lazy">
+    </div>
+    <div class="hero-cta-row">
+      <a href="#pricing" class="btn-red">Book Consultation</a>
+      <a href="#how" class="btn-outline">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Simple</p>
+      <h2 class="section-title reveal rd1">How It Works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal rd1">
+        <div class="step-num">1</div>
+        <h3>Choose a Doctor</h3>
+        <p>Browse by specialty, read reviews, and pick a doctor that fits your needs. Filter by language, gender, or availability.</p>
+      </div>
+      <div class="step-arrow reveal rd2"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16h20M20 10l6 6-6 6"/></svg></div>
+      <div class="step reveal rd2">
+        <div class="step-num">2</div>
+        <h3>Video Call</h3>
+        <p>Start an instant consultation or schedule for later. HD video with screen-sharing for reports. Average wait: under 3 minutes.</p>
+      </div>
+      <div class="step-arrow reveal rd3"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16h20M20 10l6 6-6 6"/></svg></div>
+      <div class="step reveal rd3">
+        <div class="step-num">3</div>
+        <h3>Get Prescription</h3>
+        <p>Receive a digital prescription instantly. Order medicines through our pharmacy partner - delivered to your door within hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section id="specialties" style="background:var(--secondary)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Specialties</p>
+      <h2 class="section-title reveal rd1">Find The Right Doctor</h2>
+      <p class="section-sub reveal rd2">Access specialists across 10+ medical categories - all BMDC-verified and ready to consult.</p>
+    </div>
+    <div class="specs-grid" style="margin-top:36px">
+      <div class="spec-chip reveal rd1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zM12 8v8M8 12h8"/></svg> General Medicine <span class="doc-count">(45 doctors)</span></div>
+      <div class="spec-chip reveal rd1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h.01M15 12h.01M10 16.5c.83.5 2.17.5 3 0M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg> Pediatrics <span class="doc-count">(23 doctors)</span></div>
+      <div class="spec-chip reveal rd2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.42 4.58a5.4 5.4 0 00-7.65 0L12 5.36l-.77-.78a5.4 5.4 0 00-7.65 7.65l.77.78L12 20.66l7.65-7.65.77-.78a5.4 5.4 0 000-7.65z"/></svg> Gynecology <span class="doc-count">(18 doctors)</span></div>
+      <div class="spec-chip reveal rd2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> Dermatology <span class="doc-count">(16 doctors)</span></div>
+      <div class="spec-chip reveal rd3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M7 13c-2 2-3 5-3 8h16c0-3-1-6-3-8"/></svg> Mental Health <span class="doc-count">(14 doctors)</span></div>
+      <div class="spec-chip reveal rd3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8M12 17v4M17 4H7L5 9h14l-2-5zM5 9l1 8h12l1-8"/></svg> Orthopedics <span class="doc-count">(12 doctors)</span></div>
+      <div class="spec-chip reveal rd4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.42 4.58a5.4 5.4 0 00-7.65 0L12 5.36l-.77-.78a5.4 5.4 0 00-7.65 7.65l.77.78L12 20.66"/></svg> Cardiology <span class="doc-count">(10 doctors)</span></div>
+      <div class="spec-chip reveal rd4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a3 3 0 00-3 3v4a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v1a7 7 0 01-14 0v-1"/></svg> ENT <span class="doc-count">(9 doctors)</span></div>
+      <div class="spec-chip reveal rd1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"/></svg> Diabetes <span class="doc-count">(15 doctors)</span></div>
+      <div class="spec-chip reveal rd1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg> Nutrition <span class="doc-count">(8 doctors)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP FEATURES -->
+<svg viewBox="0 0 1440 60" style="display:block;margin-top:-1px;background:var(--secondary)" preserveAspectRatio="none"><path d="M0,20 C480,70 960,0 1440,40 L1440,60 L0,60Z" fill="var(--bg)"/></svg>
+<section id="features">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Features</p>
+      <h2 class="section-title reveal rd1">Built For Your Health</h2>
+    </div>
+    <div class="feature-block reveal">
+      <div class="feature-visual" style="background:linear-gradient(135deg,rgba(0,180,216,.06),rgba(202,240,248,.4))">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Video consultation with doctor" style="width:100%;height:100%;object-fit:cover;border-radius:16px">
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">Core Feature</div>
+        <h3>Video Consultation in HD</h3>
+        <p>Crystal-clear video calls optimized for low-bandwidth connections. Works on 3G - because rural Bangladesh deserves quality healthcare too. Average consultation: 12 minutes.</p>
+      </div>
+    </div>
+    <div class="feature-block reveal">
+      <div class="feature-visual" style="background:linear-gradient(135deg,rgba(255,107,107,.04),rgba(202,240,248,.3))">
+        <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=500&q=80" alt="Digital prescription and medicine delivery" style="width:100%;height:100%;object-fit:cover;border-radius:16px">
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">Convenience</div>
+        <h3>Digital Prescriptions</h3>
+        <p>Legally valid digital prescriptions sent directly to your phone. Share with any pharmacy or order through our partner - medicines delivered within 2 hours in Dhaka.</p>
+      </div>
+    </div>
+    <div class="feature-block reveal">
+      <div class="feature-visual" style="background:linear-gradient(135deg,rgba(0,180,216,.04),rgba(202,240,248,.3))">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=80" alt="Complete health records on tablet" style="width:100%;height:100%;object-fit:cover;border-radius:16px">
+      </div>
+      <div class="feature-text">
+        <div class="feature-tag">Records</div>
+        <h3>Complete Health Timeline</h3>
+        <p>Every consultation, prescription, lab result, and follow-up - organized in one timeline. Share with any doctor instantly. Your health story, always accessible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar" id="trust">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item"><div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div> BMDC Verified Doctors</div>
+      <div class="trust-item"><div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div> End-to-End Encrypted</div>
+      <div class="trust-item"><div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg></div> 100% Refund Policy</div>
+      <div class="trust-item"><div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div> 4.8 Stars (4,200+ reviews)</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Pricing</p>
+      <h2 class="section-title reveal rd1">Simple, Honest Pricing</h2>
+      <p class="section-sub reveal rd2">No hidden fees. No surprise charges. Pay per consultation or save with a monthly plan.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal rd1">
+        <h3>Single Consultation</h3>
+        <div class="price-amount">৳500<span>/visit</span></div>
+        <div class="price-desc">Pay as you go - perfect for occasional needs.</div>
+        <ul class="price-features">
+          <li>Up to 20 min video consultation</li>
+          <li>Digital prescription</li>
+          <li>7-day follow-up chat</li>
+          <li>Pharmacy delivery option</li>
+        </ul>
+        <a href="#" class="price-btn">Consult Now</a>
+      </div>
+      <div class="price-card reveal rd2">
+        <h3>Monthly Unlimited</h3>
+        <div class="price-amount">৳1,200<span>/month</span></div>
+        <div class="price-desc">Unlimited consultations - best for families.</div>
+        <ul class="price-features">
+          <li>Unlimited video consultations</li>
+          <li>Priority booking (no wait)</li>
+          <li>Digital prescriptions</li>
+          <li>Health records access</li>
+          <li>Family members (up to 4)</li>
+          <li>10% off lab tests</li>
+        </ul>
+        <a href="#" class="price-btn">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">
+      <h3>MedEase</h3>
+      <p>MedEase Health Technologies Ltd.<br>Level 8, Shanta Western Tower<br>Bir Uttam Mir Shawkat Road<br>Tejgaon, Dhaka 1208</p>
+      <p style="margin-top:8px;font-size:.75rem;color:var(--text-dim)">BTRC Telehealth License: THL-2024-0847</p>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="mailto:support@medease.com.bd">support@medease.com.bd</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Download</h4>
+      <ul>
+        <li><a href="#">Google Play Store</a></li>
+        <li><a href="#">Apple App Store</a></li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--text-dim);margin-top:12px">Helpline: <strong style="color:var(--text)">16789</strong></p>
+      <p style="font-size:.82rem;color:var(--text-dim)">Available 24/7</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2026 MedEase Health Technologies Ltd. All rights reserved.</span>
+      <span>Dhaka &middot; Chittagong &middot; Sylhet &middot; Rajshahi</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  const nb=document.querySelector('.navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+  const nObs=new IntersectionObserver(([e])=>{nb.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:.1});
+  nObs.observe(hero);
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+  const hb=document.querySelector('.hamburger'),mm=document.querySelector('.mobile-menu');
+  hb.addEventListener('click',()=>{const o=mm.classList.toggle('open');hb.classList.toggle('active');hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hb.classList.remove('active');hb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+})();
+</script>
+</body>
+</html>

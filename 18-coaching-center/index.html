@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcadeMind - Dhaka's Most Trusted Coaching Center | SSC &amp; HSC Preparation</title>
+<meta name="description" content="AcadeMind coaching center - 312 GPA-5 students in HSC 2025, 97.8% pass rate. SSC, HSC, university admission &amp; BCS prep in Dhanmondi, Uttara, Mirpur &amp; Chittagong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#264653;--color-primary-dark:#1B3540;--color-primary-rgb:38,70,83;
+  --color-secondary:#E9F5F2;--color-accent:#E9C46A;--color-accent-dark:#D4AF50;
+  --bg-page:#FFFFFF;--bg-surface:#E9F5F2;--bg-dark:#1D3557;
+  --color-text:#1D3557;--color-text-dim:#5A6E80;--color-text-light:#98AFC4;
+  --color-border:rgba(38,70,83,0.1);--nav-scrolled-bg:#FFFFFF;
+  --font-display:'Sora',sans-serif;--font-body:'Poppins',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1140px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;line-height:1.2;margin-bottom:0.5rem}
+.section-subtitle{font-size:0.92rem;color:var(--color-text-dim);max-width:520px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+.label{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--color-accent-dark)}
+
+.btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.75rem 1.75rem;font-family:var(--font-body);font-size:0.82rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;border-radius:6px;transition:all 0.3s;cursor:pointer;border:none}
+.btn-gold{background:var(--color-accent);color:#1D3557}.btn-gold:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(233,196,106,0.35)}
+.btn-primary{background:var(--color-primary);color:#fff}.btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary);border-radius:6px}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.btn:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+
+/* TOP BANNER */
+.top-banner{background:var(--color-primary);text-align:center;padding:0.4rem;color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:500}
+.top-banner strong{color:var(--color-accent)}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:1000;background:var(--bg-page);padding:0.6rem 2rem;border-bottom:1px solid var(--color-border);transition:background 0.4s,box-shadow 0.4s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,0.05)}
+.nav-container{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--color-primary)}
+.nav-shield{width:32px;height:36px;display:flex;align-items:center;justify-content:center}
+.nav-shield svg{width:100%;height:100%}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:0.82rem;font-weight:500;color:var(--color-text-dim);transition:color 0.3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-cta{font-size:0.78rem;font-weight:700;color:#1D3557;background:var(--color-accent);padding:0.5rem 1.25rem;border-radius:6px;letter-spacing:0.05em;text-transform:uppercase;transition:background 0.3s}
+.nav-cta:hover{background:var(--color-accent-dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-text);transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.25rem;color:var(--color-text)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO */
+.hero{position:relative;padding:5rem 0;overflow:hidden;background:var(--bg-page)}
+.hero-graph{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-graph svg{position:absolute;bottom:0;left:0;width:100%;height:80%;opacity:0.12}
+.hero-graph svg path{stroke:var(--color-primary);stroke-width:2;fill:none;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawLine 2.5s ease forwards 0.5s}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.hero-inner{position:relative;z-index:1;text-align:center}
+.hero-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2.5rem}
+.hero-counter{padding:1.5rem}
+.hero-counter-num{font-family:var(--font-display);font-size:clamp(3rem,6vw,4.5rem);font-weight:800;color:var(--color-primary);line-height:1}
+.hero-counter-label{font-size:0.92rem;color:var(--color-text-dim);margin-top:0.25rem}
+.hero-counter-num .gold{color:var(--color-accent-dark)}
+.hero-sub{font-family:var(--font-display);font-size:clamp(1.15rem,2vw,1.5rem);font-weight:700;color:var(--color-text);margin-bottom:0.5rem}
+.hero-desc{font-size:0.95rem;color:var(--color-text-dim);max-width:440px;margin:0 auto 2rem}
+.hero-actions{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+@media(max-width:768px){.hero-counters{grid-template-columns:1fr;gap:1rem}.hero{padding:3rem 0}}
+
+/* PROGRAMS TABS */
+.program-tabs{display:flex;gap:0.25rem;flex-wrap:wrap;margin:2rem 0 1.5rem;border-bottom:2px solid var(--color-border)}
+.program-tab{padding:0.65rem 1.25rem;font-size:0.82rem;font-weight:600;color:var(--color-text-dim);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color 0.3s,border-color 0.3s;background:none;border-top:none;border-left:none;border-right:none}
+.program-tab.active{color:var(--color-primary);border-bottom-color:var(--color-primary)}
+.program-tab:hover{color:var(--color-primary)}
+.program-panel{display:none;animation:fadeTab 0.4s ease}
+.program-panel.active{display:block}
+@keyframes fadeTab{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
+.program-info{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;padding:1.5rem 0}
+.program-subjects h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.75rem}
+.program-subjects ul{list-style:none}
+.program-subjects li{font-size:0.88rem;color:var(--color-text-dim);padding:0.35rem 0;border-bottom:1px solid var(--color-border);padding-left:1.25rem;position:relative}
+.program-subjects li::before{content:'';position:absolute;left:0;top:50%;width:6px;height:6px;border-radius:50%;background:var(--color-primary);transform:translateY(-50%)}
+.program-meta{background:var(--bg-surface);border-radius:8px;padding:1.5rem}
+.meta-item{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid rgba(38,70,83,0.08);font-size:0.85rem}
+.meta-item:last-child{border:none}
+.meta-key{color:var(--color-text-dim);font-weight:500}
+.meta-val{font-weight:700;color:var(--color-text)}
+@media(max-width:768px){.program-info{grid-template-columns:1fr}.program-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.program-tabs::-webkit-scrollbar{display:none}}
+
+/* RESULTS */
+.results-chart{display:flex;align-items:flex-end;justify-content:center;gap:1.5rem;height:220px;margin:2.5rem auto 1rem;max-width:600px}
+.chart-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:0.5rem;flex:1}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;background:var(--color-primary);position:relative;height:0;transition:height 1.2s ease}
+.chart-bar.animated{height:var(--h)}
+.chart-bar-val{font-family:var(--font-display);font-size:0.82rem;font-weight:700;color:var(--color-primary)}
+.chart-bar-year{font-size:0.75rem;color:var(--color-text-dim)}
+.notable-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.notable-card{background:var(--bg-page);border:1px solid var(--color-border);border-radius:8px;padding:1.25rem;text-align:center;transition:transform 0.3s,box-shadow 0.3s}
+.notable-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.notable-num{font-family:var(--font-display);font-size:1.75rem;font-weight:800;color:var(--color-accent-dark);margin-bottom:0.15rem}
+.notable-label{font-size:0.82rem;color:var(--color-text-dim)}
+@media(max-width:768px){.notable-grid{grid-template-columns:1fr}.results-chart{gap:0.75rem;height:160px}}
+
+/* FACULTY */
+.faculty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.fac-card{background:var(--bg-page);border:1px solid var(--color-border);border-left:4px solid var(--color-primary);border-radius:0 8px 8px 0;padding:1.5rem;transition:transform 0.3s,box-shadow 0.3s}
+.fac-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.fac-top{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.fac-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.fac-name{font-family:var(--font-display);font-size:0.95rem;font-weight:700}
+.fac-subject{font-size:0.78rem;color:var(--color-primary);font-weight:600}
+.fac-cred{font-size:0.78rem;color:var(--color-text-dim);margin-bottom:0.6rem}
+.fac-rating{display:flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:700;color:var(--color-accent-dark);margin-bottom:0.4rem}
+.fac-rating svg{width:14px;height:14px;fill:var(--color-accent)}
+.fac-quote{font-size:0.82rem;font-style:italic;color:var(--color-text-dim);border-top:1px solid var(--color-border);padding-top:0.6rem;line-height:1.6}
+@media(max-width:1024px){.faculty-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.faculty-grid{grid-template-columns:1fr}}
+
+/* COMPARISON */
+.compare-table{width:100%;margin-top:2.5rem;border-collapse:collapse}
+.compare-table th{font-family:var(--font-display);font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:0.75rem 1rem;text-align:left;border-bottom:2px solid var(--color-primary)}
+.compare-table th:nth-child(2){color:var(--color-primary)}
+.compare-table th:nth-child(3){color:var(--color-text-dim)}
+.compare-table td{padding:0.7rem 1rem;font-size:0.88rem;border-bottom:1px solid var(--color-border)}
+.compare-table tr:hover{background:var(--bg-surface)}
+.check{color:#2A9D8F;font-weight:700;font-size:1.1rem}
+.cross{color:#B0B8C1;font-size:1.1rem}
+@media(max-width:768px){.compare-table{display:block;overflow-x:auto;white-space:nowrap}}
+
+/* BRANCHES */
+.branch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.branch-card{background:var(--bg-page);border:1px solid var(--color-border);border-radius:8px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.branch-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(38,70,83,0.1)}
+.branch-img{height:140px;overflow:hidden}
+.branch-img img{width:100%;height:100%;object-fit:cover}
+.branch-body{padding:1.25rem}
+.branch-body h3{font-family:var(--font-display);font-size:0.95rem;font-weight:700;margin-bottom:0.35rem}
+.branch-body p{font-size:0.82rem;color:var(--color-text-dim);margin-bottom:0.15rem}
+.branch-hours{font-size:0.78rem;color:var(--color-primary);font-weight:600;margin-top:0.5rem}
+@media(max-width:1024px){.branch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.branch-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{background:var(--bg-page);border-top:3px solid var(--color-primary);padding:3rem 0 0}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.5rem}
+.footer-brand{font-size:0.85rem;color:var(--color-text-dim);line-height:1.8}
+.footer-brand strong{color:var(--color-text);font-family:var(--font-display)}
+.footer-helpline{display:flex;align-items:center;gap:0.5rem;margin-top:0.75rem;font-size:0.88rem;font-weight:700;color:var(--color-primary)}
+.footer-helpline svg{width:18px;height:18px}
+.footer-col h4{font-family:var(--font-display);font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-primary);margin-bottom:0.75rem}
+.footer-col a{display:block;font-size:0.82rem;color:var(--color-text-dim);padding:0.2rem 0;transition:color 0.3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-bottom{text-align:center;font-size:0.72rem;color:var(--color-text-light);padding:1.25rem 0;margin-top:2rem;border-top:1px solid var(--color-border)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}}
+
+.back-to-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none;border:none;cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.1s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.2s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.3s}
+.reveal-stagger.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:0.4s}
+.reveal-stagger.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:0.5s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}
+  .chart-bar{height:var(--h)!important}
+  .hero-graph svg path{stroke-dashoffset:0!important}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<div class="top-banner"><i class="fas fa-champagne-glasses"></i> HSC 2025 Results: <strong>312 students scored GPA-5!</strong></div>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="AcadeMind - Home">
+      <span class="nav-shield"><svg viewBox="0 0 32 36" fill="none"><path d="M16 2L2 10v12c0 7 14 12 14 12s14-5 14-12V10L16 2z" fill="#264653" opacity="0.08" stroke="#264653" stroke-width="1.5"/><path d="M12 18l8-6v12l-8-6z" fill="#264653" opacity="0.5"/><path d="M10 16h12" stroke="#E9C46A" stroke-width="2"/></svg></span>
+      AcadeMind
+    </a>
+    <ul class="nav-links">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#faculty">Faculty</a></li>
+      <li><a href="#branches">Branches</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Enroll Now</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#programs">Programs</a><a href="#results">Results</a><a href="#faculty">Faculty</a><a href="#branches">Branches</a><a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-graph"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path d="M0,350 C150,340 200,320 300,280 S450,200 600,170 S800,120 900,80 S1050,30 1200,10" stroke-linecap="round"/></svg></div>
+  <div class="container hero-inner">
+    <div class="hero-counters reveal">
+      <div class="hero-counter"><div class="hero-counter-num"><span class="counter" data-target="312">0</span></div><div class="hero-counter-label"><span class="gold" style="color:var(--color-accent-dark);font-weight:700">GPA-5</span> Students in 2025</div></div>
+      <div class="hero-counter"><div class="hero-counter-num">97.8<span style="font-size:0.6em">%</span></div><div class="hero-counter-label">Overall Pass Rate</div></div>
+      <div class="hero-counter"><div class="hero-counter-num"><span class="counter" data-target="18">0</span></div><div class="hero-counter-label">Years of Excellence</div></div>
+    </div>
+    <h1 class="hero-sub reveal">Dhaka's Most Trusted Coaching Center</h1>
+    <p class="hero-desc reveal">Structured preparation for SSC, HSC, university admission &amp; BCS - with results that speak for themselves.</p>
+    <div class="hero-actions reveal">
+      <a href="#contact" class="btn btn-gold">Enroll for 2027 Batch</a>
+      <a href="#contact" class="btn btn-outline">Book Free Demo Class</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="reveal"><span class="label">Programs</span><h2 class="section-title">Structured Pathways to Top Results</h2></div>
+    <div class="program-tabs reveal" role="tablist">
+      <button class="program-tab active" role="tab" data-panel="ssc">SSC Prep</button>
+      <button class="program-tab" role="tab" data-panel="hsc-sci">HSC Science</button>
+      <button class="program-tab" role="tab" data-panel="hsc-com">HSC Commerce</button>
+      <button class="program-tab" role="tab" data-panel="hsc-arts">HSC Arts</button>
+      <button class="program-tab" role="tab" data-panel="univ">University Admission</button>
+      <button class="program-tab" role="tab" data-panel="bcs">BCS Preliminary</button>
+    </div>
+    <!-- SSC -->
+    <div class="program-panel active" id="panel-ssc" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>SSC Preparation - All Boards</h3>
+          <ul><li>Mathematics</li><li>Physics</li><li>Chemistry</li><li>Biology / Higher Math</li><li>English 1st &amp; 2nd Paper</li><li>Bangla 1st &amp; 2nd Paper</li><li>ICT</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 25 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Sat-Thu, 4 PM - 7 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">12 Months</span></div>
+          <div class="meta-item"><span class="meta-key">Monthly Fee</span><span class="meta-val">৳3,500</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">1 March 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- HSC Science -->
+    <div class="program-panel" id="panel-hsc-sci" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>HSC Science - Dhaka &amp; Chittagong Board</h3>
+          <ul><li>Physics</li><li>Chemistry</li><li>Higher Mathematics</li><li>Biology</li><li>English</li><li>ICT</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 25 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Sat-Wed, 5 PM - 8 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">18 Months</span></div>
+          <div class="meta-item"><span class="meta-key">Monthly Fee</span><span class="meta-val">৳5,000</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">15 March 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- HSC Commerce -->
+    <div class="program-panel" id="panel-hsc-com" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>HSC Commerce</h3>
+          <ul><li>Accounting</li><li>Business Studies</li><li>Finance &amp; Banking</li><li>Economics</li><li>English</li><li>ICT</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 25 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Sat-Wed, 4 PM - 6:30 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">18 Months</span></div>
+          <div class="meta-item"><span class="meta-key">Monthly Fee</span><span class="meta-val">৳4,500</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">1 April 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- HSC Arts -->
+    <div class="program-panel" id="panel-hsc-arts" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>HSC Arts / Humanities</h3>
+          <ul><li>Bangla</li><li>English</li><li>History</li><li>Geography</li><li>Civics</li><li>Social Work</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 25 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Fri-Wed, 3 PM - 5:30 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">18 Months</span></div>
+          <div class="meta-item"><span class="meta-key">Monthly Fee</span><span class="meta-val">৳3,000</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">1 April 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- University -->
+    <div class="program-panel" id="panel-univ" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>University Admission - DU, BUET, Medical</h3>
+          <ul><li>Bangla</li><li>English</li><li>Physics</li><li>Chemistry</li><li>Math / Biology</li><li>GK &amp; Mental Ability</li><li>Model Tests (Weekly)</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 20 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Daily, 6 PM - 9 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">6 Months Intensive</span></div>
+          <div class="meta-item"><span class="meta-key">Fee</span><span class="meta-val">৳8,000/month</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">1 February 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- BCS -->
+    <div class="program-panel" id="panel-bcs" role="tabpanel">
+      <div class="program-info">
+        <div class="program-subjects">
+          <h3>BCS Preliminary - Full Syllabus</h3>
+          <ul><li>Bangla Language &amp; Literature</li><li>English Language &amp; Literature</li><li>Bangladesh Affairs</li><li>International Affairs</li><li>Mathematical Reasoning &amp; Mental Ability</li><li>Science &amp; Technology</li><li>Ethics, Values &amp; Good Governance</li></ul>
+        </div>
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Batch Size</span><span class="meta-val">Max 25 Students</span></div>
+          <div class="meta-item"><span class="meta-key">Schedule</span><span class="meta-val">Fri-Mon, 7 PM - 9:30 PM</span></div>
+          <div class="meta-item"><span class="meta-key">Duration</span><span class="meta-val">8 Months</span></div>
+          <div class="meta-item"><span class="meta-key">Fee</span><span class="meta-val">৳6,000/month</span></div>
+          <div class="meta-item"><span class="meta-key">Next Batch</span><span class="meta-val">15 January 2027</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Results</span><h2 class="section-title">Numbers That Prove the Difference</h2></div>
+    <div class="results-chart reveal" id="barChart">
+      <div class="chart-bar-wrap"><div class="chart-bar-val">198</div><div class="chart-bar" style="--h:90px" data-bar></div><div class="chart-bar-year">2021</div></div>
+      <div class="chart-bar-wrap"><div class="chart-bar-val">224</div><div class="chart-bar" style="--h:110px" data-bar></div><div class="chart-bar-year">2022</div></div>
+      <div class="chart-bar-wrap"><div class="chart-bar-val">261</div><div class="chart-bar" style="--h:140px" data-bar></div><div class="chart-bar-year">2023</div></div>
+      <div class="chart-bar-wrap"><div class="chart-bar-val">289</div><div class="chart-bar" style="--h:170px" data-bar></div><div class="chart-bar-year">2024</div></div>
+      <div class="chart-bar-wrap"><div class="chart-bar-val" style="color:var(--color-accent-dark);font-weight:800">312</div><div class="chart-bar" style="--h:200px;background:var(--color-accent-dark)" data-bar></div><div class="chart-bar-year" style="font-weight:700;color:var(--color-text)">2025</div></div>
+    </div>
+    <p class="text-center" style="font-size:0.82rem;color:var(--color-text-dim)">GPA-5 students per year - consistent growth</p>
+    <div class="notable-grid reveal-stagger reveal">
+      <div class="notable-card"><div class="notable-num">3rd</div><div class="notable-label">Rafiq Islam - HSC 2025<br>Dhaka Board 3rd Position</div></div>
+      <div class="notable-card"><div class="notable-num">45</div><div class="notable-label">Students admitted to<br>Dhaka University in 2025</div></div>
+      <div class="notable-card"><div class="notable-num">18</div><div class="notable-label">BUET admissions<br>in a single year</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Faculty</span><h2 class="section-title">Learn from the Best</h2></div>
+    <div class="faculty-grid reveal-stagger reveal">
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=MasudRahman" alt="Masud Rahman" width="48" height="48"><div><div class="fac-name">Masud Rahman Sir</div><div class="fac-subject">Physics</div></div></div>
+        <p class="fac-cred">M.Sc Physics, DU - 15 years experience</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.9 / 5.0</div>
+        <p class="fac-quote">"Masud Sir makes quantum mechanics feel intuitive." - Rafiq, HSC '25</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=NaziaBegum" alt="Nazia Begum" width="48" height="48"><div><div class="fac-name">Nazia Begum Ma'am</div><div class="fac-subject">Chemistry</div></div></div>
+        <p class="fac-cred">M.Sc Chemistry, BUET - 12 years experience</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.8 / 5.0</div>
+        <p class="fac-quote">"Organic chemistry finally clicked after her classes." - Tasnia, HSC '24</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=RahmanHossain" alt="Rahman Hossain" width="48" height="48"><div><div class="fac-name">Rahman Hossain Sir</div><div class="fac-subject">Mathematics</div></div></div>
+        <p class="fac-cred">M.Sc Mathematics, DU - 18 years experience</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>5.0 / 5.0</div>
+        <p class="fac-quote">"The best math teacher in Dhaka. Period." - Imran, DU Admission '25</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=SalmaAkhter" alt="Salma Akhter" width="48" height="48"><div><div class="fac-name">Salma Akhter Ma'am</div><div class="fac-subject">English</div></div></div>
+        <p class="fac-cred">M.A English, Jahangirnagar - 10 years experience</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.9 / 5.0</div>
+        <p class="fac-quote">"My English 2nd paper score jumped from B to A+." - Mim, SSC '25</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=KamalUddin" alt="Kamal Uddin" width="48" height="48"><div><div class="fac-name">Kamal Uddin Sir</div><div class="fac-subject">Biology</div></div></div>
+        <p class="fac-cred">MBBS, DMC - 8 years teaching</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.7 / 5.0</div>
+        <p class="fac-quote">"He explains diagrams so well I barely need to memorize." - Ferdousi, Medical '25</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-top"><img class="fac-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=ShifaBanu" alt="Shifa Banu" width="48" height="48"><div><div class="fac-name">Shifa Banu Ma'am</div><div class="fac-subject">Accounting</div></div></div>
+        <p class="fac-cred">MBA, IBA - 9 years experience</p>
+        <div class="fac-rating"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>4.8 / 5.0</div>
+        <p class="fac-quote">"Commerce feels manageable now. She's incredible." - Nayeem, HSC Commerce '25</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ACADEMIND -->
+<section class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Why AcadeMind</span><h2 class="section-title">The AcadeMind Difference</h2></div>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="compare-table">
+        <thead><tr><th>Feature</th><th>AcadeMind</th><th>Other Centers</th></tr></thead>
+        <tbody>
+          <tr><td>Batch size</td><td><span class="check">✓</span> Max 25 students</td><td><span class="cross">✗</span> 60+ students</td></tr>
+          <tr><td>Practice exams</td><td><span class="check">✓</span> Daily practice tests</td><td><span class="cross">✗</span> Occasional tests</td></tr>
+          <tr><td>Doubt clearing</td><td><span class="check">✓</span> 1-on-1 sessions</td><td><span class="cross">✗</span> No support</td></tr>
+          <tr><td>Parent reports</td><td><span class="check">✓</span> Monthly progress reports</td><td><span class="cross">✗</span> None</td></tr>
+          <tr><td>Class recordings</td><td><span class="check">✓</span> Digital recordings</td><td><span class="cross">✗</span> None</td></tr>
+          <tr><td>Guarantee</td><td><span class="check">✓</span> Money-back guarantee</td><td><span class="cross">✗</span> None</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Branches</span><h2 class="section-title">Find Us Near You</h2></div>
+    <div class="branch-grid reveal-stagger reveal">
+      <div class="branch-card">
+        <div class="branch-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&h=280&fit=crop&auto=format&q=80" alt="Dhanmondi branch" loading="lazy" width="400" height="280"></div>
+        <div class="branch-body"><h3>Dhanmondi (Main)</h3><p>House 12, Road 4, Dhanmondi R/A</p><p>Dhaka 1205</p><div class="branch-hours">Open: 8 AM - 9 PM (Sat - Thu)</div></div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-img"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=280&fit=crop&auto=format&q=80" alt="Uttara branch" loading="lazy" width="400" height="280"></div>
+        <div class="branch-body"><h3>Uttara</h3><p>Plot 7, Sector 3, Uttara</p><p>Dhaka 1230</p><div class="branch-hours">Open: 9 AM - 9 PM (Sat - Thu)</div></div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-img"><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=280&fit=crop&auto=format&q=80" alt="Mirpur branch" loading="lazy" width="400" height="280"></div>
+        <div class="branch-body"><h3>Mirpur</h3><p>Section 10, Main Road, Mirpur</p><p>Dhaka 1216</p><div class="branch-hours">Open: 9 AM - 9 PM (Sat - Thu)</div></div>
+      </div>
+      <div class="branch-card">
+        <div class="branch-img"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=280&fit=crop&auto=format&q=80" alt="Chittagong branch" loading="lazy" width="400" height="280"></div>
+        <div class="branch-body"><h3>Chittagong</h3><p>138, Jamal Khan Road</p><p>Chittagong 4000</p><div class="branch-hours">Open: 9 AM - 9 PM (Sat - Thu)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact" class="section-md" style="background:var(--color-primary);color:#fff;text-align:center">
+  <div class="container">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:0.5rem">Ready to Secure Your Future?</h2>
+    <p style="color:rgba(255,255,255,0.7);max-width:440px;margin:0 auto 1.5rem;font-size:0.92rem">Book a free demo class or enroll in the upcoming batch. Call us or visit any branch.</p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="tel:+8801XXXXXXXXX" class="btn btn-gold">Call: 01XXX-XXXXXX</a>
+      <a href="#branches" class="btn btn-outline-white" style="border:1.5px solid rgba(255,255,255,0.4);color:#fff;border-radius:6px">Visit a Branch</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AcadeMind</strong><br>
+        Dhaka's most trusted coaching center since 2009. Preparing SSC, HSC, university admission and BCS candidates with proven results.<br>
+        <div class="footer-helpline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>01XXX-XXXXXX (9 AM - 9 PM)</div>
+      </div>
+      <div class="footer-col"><h4>Programs</h4><a href="#">SSC Preparation</a><a href="#">HSC Science</a><a href="#">HSC Commerce</a><a href="#">University Admission</a><a href="#">BCS Preliminary</a></div>
+      <div class="footer-col"><h4>Connect</h4><a href="#">Facebook</a><a href="#">YouTube (Class Recordings)</a><a href="#">Instagram</a><a href="mailto:info@academind.com.bd">info@academind.com.bd</a></div>
+    </div>
+    <div class="footer-bottom">Registered with the Ministry of Education, Government of Bangladesh &middot; &copy; 2026 AcadeMind</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Tabs
+  document.querySelectorAll('.program-tab').forEach(tab=>{
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('.program-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.program-panel').forEach(p=>p.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('panel-'+this.dataset.panel).classList.add('active');
+    });
+  });
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Counters
+  function animateCounter(el){const t=+el.getAttribute('data-target');if(!t)return;let c=0;const step=Math.max(1,Math.ceil(t/60));const iv=setInterval(()=>{c+=step;if(c>=t){el.textContent=t.toLocaleString();clearInterval(iv)}else{el.textContent=c.toLocaleString()}},35)}
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+
+  // Bar chart
+  const chartObs=new IntersectionObserver(([e])=>{if(e.isIntersecting){document.querySelectorAll('[data-bar]').forEach(b=>b.classList.add('animated'));chartObs.unobserve(e.target)}},{threshold:0.3});
+  const chart=document.getElementById('barChart');
+  if(chart)chartObs.observe(chart);
+})();
+</script>
+</body>
+</html>

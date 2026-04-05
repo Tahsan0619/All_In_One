@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudBite Kitchen - Delivery-Only Restaurant, Dhaka</title>
+<meta name="description" content="CloudBite Kitchen - Dhaka's premium cloud kitchen. Smash burgers, biryanis, bowls &amp; more delivered in 30 min. Order direct on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#2B2D42;--color-primary-rgb:43,45,66;
+  --color-secondary:#8D99AE;--color-accent:#EF233C;--color-accent-dark:#D01C33;--color-accent-rgb:239,35,60;
+  --bg-page:#0D1117;--bg-surface:#161B22;--bg-card:#1C2128;--bg-dark:#080B10;
+  --color-text:#EDF2F4;--color-text-dim:#8D99AE;--color-border:rgba(141,153,174,.12);
+  --nav-scrolled-bg:rgba(13,17,23,.95);
+  --font-display:'Saira',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:15px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1100px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .5s,backdrop-filter .5s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-brand{font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--color-accent);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:.4rem}
+.nav-brand svg{width:20px;height:20px}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-family:var(--font-display);font-size:.78rem;font-weight:600;color:var(--color-text-dim);text-transform:uppercase;letter-spacing:.08em;transition:color .3s}
+.nav-links a:hover{color:var(--color-text)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-time{font-family:var(--font-display);font-size:.72rem;font-weight:600;color:var(--color-secondary);background:rgba(141,153,174,.1);padding:.3rem .7rem;border-radius:4px}
+.btn-wa{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem 1rem;background:var(--color-accent);color:#fff;font-family:var(--font-display);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;transition:background .3s,transform .2s}
+.btn-wa:hover{background:var(--color-accent-dark);transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:22px;height:2px;background:var(--color-accent);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--color-accent);text-transform:uppercase}
+@media(max-width:768px){.nav-links,.nav-time{display:none}.hamburger{display:flex}.mobile-menu{display:flex}.navbar{padding:0 1.25rem}}
+
+/* ─── HERO - Category Switcher ─── */
+.hero{position:relative;min-height:100vh;padding-top:60px;display:flex;flex-direction:column;justify-content:center;background:var(--bg-page);overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:brightness(.4)}
+.hero-bg img.active{opacity:1}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 2rem}
+.cat-strip{display:flex;justify-content:center;gap:.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.cat-btn{font-family:var(--font-display);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-dim);background:rgba(141,153,174,.1);border:1px solid rgba(141,153,174,.15);padding:.55rem 1.25rem;border-radius:4px;cursor:pointer;transition:all .3s}
+.cat-btn:hover,.cat-btn.active{color:#fff;background:var(--color-accent);border-color:var(--color-accent)}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.5rem}
+.hero-sub{font-size:1rem;color:var(--color-text-dim);margin-bottom:2rem}
+.hero-cta-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-accent{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.75rem;background:var(--color-accent);color:#fff;font-family:var(--font-display);font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:4px;transition:background .3s,transform .2s,box-shadow .3s}
+.btn-accent:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 6px 25px rgba(239,35,60,.35)}
+.hero-est{font-family:var(--font-display);font-size:.82rem;color:var(--color-secondary)}
+@media(max-width:768px){.cat-strip{gap:.35rem}.cat-btn{font-size:.72rem;padding:.4rem .8rem}}
+
+/* ─── BEST SELLERS ─── */
+.bestsellers{padding:5rem 0;background:var(--bg-page)}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title span{font-size:.72rem;font-weight:700;color:var(--color-accent);text-transform:uppercase;letter-spacing:.15em;display:block;margin-bottom:.3rem}
+.section-title h2{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.bs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.bs-card{background:var(--bg-card);border-radius:8px;overflow:hidden;border:1px solid var(--color-border);transition:transform .3s,box-shadow .3s}
+.bs-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(239,35,60,.12)}
+.bs-card img{width:100%;height:200px;object-fit:cover}
+.bs-card-body{padding:1.25rem}
+.bs-card-body .badge-pop{display:inline-block;font-family:var(--font-display);font-size:.65rem;font-weight:700;color:var(--color-accent);background:rgba(239,35,60,.1);padding:.15rem .5rem;border-radius:3px;margin-bottom:.5rem}
+.bs-card-body h4{font-family:var(--font-display);font-size:1.05rem;font-weight:700;margin-bottom:.2rem}
+.bs-card-body .bs-desc{font-size:.82rem;color:var(--color-text-dim);margin-bottom:.5rem;line-height:1.6}
+.bs-card-btm{display:flex;justify-content:space-between;align-items:center}
+.bs-card-btm .bs-price{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--color-accent)}
+.btn-add{padding:.35rem .8rem;background:var(--color-accent);color:#fff;font-family:var(--font-display);font-size:.72rem;font-weight:700;border-radius:4px;transition:background .3s}
+.btn-add:hover{background:var(--color-accent-dark)}
+@media(max-width:768px){.bs-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.bs-grid{grid-template-columns:1fr}}
+
+/* ─── COMBO DEALS ─── */
+.combos{padding:5rem 0;background:var(--bg-surface)}
+.combo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.combo-card{background:var(--bg-card);border-radius:8px;overflow:hidden;border:1px solid var(--color-border);transition:transform .3s}
+.combo-card:hover{transform:translateY(-4px)}
+.combo-card img{width:100%;height:180px;object-fit:cover}
+.combo-body{padding:1.25rem;text-align:center}
+.combo-body h4{font-family:var(--font-display);font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.combo-body p{font-size:.82rem;color:var(--color-text-dim);margin-bottom:.75rem}
+.combo-body .combo-price{font-family:var(--font-display);font-size:1.15rem;font-weight:800;color:var(--color-accent);margin-bottom:.15rem}
+.combo-body .combo-save{font-size:.72rem;color:#22c55e;font-weight:600;margin-bottom:.75rem}
+@media(max-width:768px){.combo-grid{grid-template-columns:1fr}}
+
+/* ─── KITCHEN ─── */
+.kitchen{padding:5rem 0;background:var(--bg-page)}
+.kitchen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.kitchen-grid img{width:100%;height:240px;object-fit:cover;border-radius:6px;filter:brightness(.7);transition:filter .5s}
+.kitchen-grid img:hover{filter:brightness(.9)}
+.kitchen-text{text-align:center;max-width:640px;margin:0 auto;font-size:.95rem;color:var(--color-text-dim);line-height:1.9}
+@media(max-width:768px){.kitchen-grid{grid-template-columns:1fr}}
+
+/* ─── REVIEWS ─── */
+.reviews{padding:4rem 0;background:var(--bg-surface)}
+.reviews-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.review-card{background:var(--bg-card);border-radius:8px;padding:1.5rem;border:1px solid var(--color-border)}
+.review-card .stars{color:var(--color-accent);font-size:.85rem;margin-bottom:.5rem}
+.review-card p{font-size:.88rem;font-style:italic;color:var(--color-text);margin-bottom:.75rem;line-height:1.7}
+.review-card .reviewer{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:.78rem;font-weight:600;color:var(--color-text-dim)}
+.review-card .reviewer img{width:36px;height:36px;border-radius:50%;border:2px solid var(--color-accent);flex-shrink:0}
+.review-card .rev-time{font-size:.7rem;color:var(--color-secondary);margin-top:.15rem;margin-left:2.85rem}
+.section-divider-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+@media(max-width:768px){.reviews-row{grid-template-columns:1fr}}
+
+/* ─── STATS ─── */
+.stats{padding:3.5rem 0;background:var(--color-accent);color:#fff;text-align:center}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.stat-item .stat-number{font-family:var(--font-display);font-size:2.5rem;font-weight:800}
+.stat-item .stat-label{font-size:.82rem;opacity:.85;margin-top:.2rem}
+@media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr);gap:2rem}}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:3.5rem 0 1.5rem;background:var(--bg-dark);text-align:center}
+.footer-brand{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--color-accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem}
+.footer-areas{font-size:.85rem;color:var(--color-text-dim);margin-bottom:1rem;line-height:1.9}
+.footer-hours{font-family:var(--font-display);font-size:.82rem;color:var(--color-secondary);margin-bottom:1.5rem}
+.footer-wa{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.5rem;background:var(--color-accent);color:#fff;font-family:var(--font-display);font-size:.82rem;font-weight:700;border-radius:4px;transition:background .3s}
+.footer-wa:hover{background:var(--color-accent-dark)}
+.footer-tag{font-size:.72rem;color:rgba(237,242,244,.2);margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(141,153,174,.06)}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;box-shadow:0 4px 15px rgba(239,35,60,.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent-dark);transform:translateY(-2px)}
+.back-to-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.08s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.14s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.2s}
+.stagger-children.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:.26s}
+.stagger-children.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:.32s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+  .hero-bg img.active{opacity:1}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.362-6.386z"/></svg>
+    CloudBite
+  </a>
+  <ul class="nav-links">
+    <li><a href="#bestsellers">Menu</a></li>
+    <li><a href="#combos">Deals</a></li>
+    <li><a href="#kitchen">Our Kitchen</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-time"><i class="fas fa-bolt"></i> ~30 min delivery</span>
+    <a href="#" class="btn-wa">Order on WhatsApp</a>
+  </div>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#bestsellers">Menu</a><a href="#combos">Deals</a><a href="#kitchen">Kitchen</a><a href="#reviews">Reviews</a>
+</div>
+
+<!-- HERO - Category Photo Switcher -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg">
+    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f4?w=1600&h=900&fit=crop&auto=format&q=80" alt="" class="active" data-cat="biryanis" loading="eager">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1600&h=900&fit=crop&auto=format&q=80" alt="" data-cat="burgers" loading="eager">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1600&h=900&fit=crop&auto=format&q=80" alt="" data-cat="bowls" loading="eager">
+    <img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?w=1600&h=900&fit=crop&auto=format&q=80" alt="" data-cat="wraps" loading="eager">
+    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1600&h=900&fit=crop&auto=format&q=80" alt="" data-cat="desserts" loading="eager">
+  </div>
+  <div class="hero-content">
+    <div class="cat-strip" id="catStrip">
+      <button class="cat-btn" data-cat="burgers">Burgers</button>
+      <button class="cat-btn active" data-cat="biryanis">Biryanis</button>
+      <button class="cat-btn" data-cat="bowls">Bowls</button>
+      <button class="cat-btn" data-cat="wraps">Wraps</button>
+      <button class="cat-btn" data-cat="desserts">Desserts</button>
+    </div>
+    <h1 class="hero-headline">Restaurant-Quality.<br>Delivery Speed.</h1>
+    <p class="hero-sub">No dine-in. No overhead. Just obsessively good food, delivered hot to your door in Dhaka.</p>
+    <div class="hero-cta-row">
+      <a href="#bestsellers" class="btn-accent">Order Now <i class="fas fa-fire"></i></a>
+      <span class="hero-est"><i class="fas fa-bolt"></i> Est. delivery: 25-40 min</span>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section class="bestsellers" id="bestsellers">
+  <div class="container">
+    <div class="section-title reveal"><span>Most Ordered</span><h2>Best Sellers</h2></div>
+    <div class="bs-grid stagger-children reveal">
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&h=300&fit=crop&auto=format&q=80" alt="Smash Burger Combo" loading="lazy" width="500" height="300"><div class="bs-card-body"><span class="badge-pop"><i class="fas fa-fire"></i> Popular</span><h4>Smash Burger Combo</h4><p class="bs-desc">Double patty, American cheese, fries, drink</p><div class="bs-card-btm"><span class="bs-price">৳350</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500&h=300&fit=crop&auto=format&q=80" alt="Kacchi Biryani" loading="lazy" width="500" height="300"><div class="bs-card-body"><span class="badge-pop"><i class="fas fa-fire"></i> Popular</span><h4>Kacchi Biryani (Full)</h4><p class="bs-desc">Slow-cooked mutton, aged basmati, borhani</p><div class="bs-card-btm"><span class="bs-price">৳450</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1527477396000-e27163b60a39?w=500&h=300&fit=crop&auto=format&q=80" alt="Fire Wings" loading="lazy" width="500" height="300"><div class="bs-card-body"><h4>Fire Wings (8 pcs)</h4><p class="bs-desc">Naga chili glaze, ranch dip, coleslaw</p><div class="bs-card-btm"><span class="bs-price">৳380</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&h=300&fit=crop&auto=format&q=80" alt="Protein Bowl" loading="lazy" width="500" height="300"><div class="bs-card-body"><h4>Protein Power Bowl</h4><p class="bs-desc">Grilled chicken, quinoa, avocado, tahini</p><div class="bs-card-btm"><span class="bs-price">৳420</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1561651823-34feb02250e4?w=500&h=300&fit=crop&auto=format&q=80" alt="Loaded Shawarma" loading="lazy" width="500" height="300"><div class="bs-card-body"><span class="badge-pop"><i class="fas fa-fire"></i> Popular</span><h4>Loaded Shawarma Wrap</h4><p class="bs-desc">Grilled beef, garlic sauce, pickles, fries inside</p><div class="bs-card-btm"><span class="bs-price">৳320</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+      <div class="bs-card"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&h=300&fit=crop&auto=format&q=80" alt="Lava Cake" loading="lazy" width="500" height="300"><div class="bs-card-body"><h4>Molten Lava Cake</h4><p class="bs-desc">70% dark chocolate, vanilla ice cream</p><div class="bs-card-btm"><span class="bs-price">৳280</span><a href="#" class="btn-add">Add to Order</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBO DEALS -->
+<section class="combos" id="combos">
+  <div class="container">
+    <div class="section-title reveal"><span>Save More</span><h2>Combo Deals <i class="fas fa-bullseye"></i></h2></div>
+    <div class="combo-grid stagger-children reveal">
+      <div class="combo-card"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=500&h=280&fit=crop&auto=format&q=80" alt="Burger Combo" loading="lazy" width="500" height="280"><div class="combo-body"><h4>Burger + Fries + Drink</h4><p>Smash burger, loaded fries, and a cold drink.</p><div class="combo-price">৳450</div><div class="combo-save">Save ৳100!</div><a href="#" class="btn-accent">Order This Deal</a></div></div>
+      <div class="combo-card"><img src="https://images.unsplash.com/photo-1567121938596-cf1e530a4c90?w=500&h=280&fit=crop&auto=format&q=80" alt="Biryani for 4" loading="lazy" width="500" height="280"><div class="combo-body"><h4>Biryani for 4</h4><p>4 full plates of kacchi biryani with borhani &amp; salad.</p><div class="combo-price">৳1,200</div><div class="combo-save">Save ৳300!</div><a href="#" class="btn-accent">Order This Deal</a></div></div>
+      <div class="combo-card"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=280&fit=crop&auto=format&q=80" alt="Date Night" loading="lazy" width="500" height="280"><div class="combo-body"><h4>Date Night Combo</h4><p>2 mains, 2 sides, dessert for 2, and drinks.</p><div class="combo-price">৳900</div><div class="combo-save">Save ৳250!</div><a href="#" class="btn-accent">Order This Deal</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE KITCHEN -->
+<section class="kitchen" id="kitchen">
+  <div class="container">
+    <div class="section-title reveal"><span>Behind the Flames</span><h2>Our Kitchen</h2></div>
+    <div class="kitchen-grid stagger-children reveal">
+      <img src="https://images.unsplash.com/photo-1485575982850-e70d41e900cc?w=500&h=350&fit=crop&auto=format&q=80" alt="Grill in action" loading="lazy" width="500" height="350">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&h=350&fit=crop&auto=format&q=80" alt="Chef plating" loading="lazy" width="500" height="350">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=350&fit=crop&auto=format&q=80" alt="Fresh ingredients" loading="lazy" width="500" height="350">
+    </div>
+    <p class="kitchen-text reveal">No dining hall. No overhead. Just obsessive focus on flavor. Our kitchen runs 14 hours a day - from prep at 9 AM to the last delivery at 2 AM - to bring you restaurant-quality food without the restaurant price tag.</p>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<svg class="section-divider-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,55 720,5 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="var(--bg-surface)"/></svg>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="section-title reveal"><span>Word on the Street</span><h2>Customer Reviews</h2></div>
+    <div class="reviews-row stagger-children reveal">
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Best biryani in Dhaka, no cap. The mutton was falling-off-the-bone tender."</p><div class="reviewer"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Rafiq" alt="Rafiq" width="36" height="36"> Rafiq, Uttara</div><div class="rev-time">Delivered in 28 min</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"The smash burger combo is insane for ৳350. I order it twice a week."</p><div class="reviewer"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Tisha" alt="Tisha" width="36" height="36"> Tisha, Dhanmondi</div><div class="rev-time">Delivered in 22 min</div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p>"Protein bowls are fresh and actually filling. Great for office lunch."</p><div class="reviewer"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Imran" alt="Imran" width="36" height="36"> Imran, Gulshan</div><div class="rev-time">Delivered in 35 min</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-row stagger-children reveal">
+      <div class="stat-item"><div class="stat-number" data-target="45000">0</div><div class="stat-label">Orders Delivered</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="30">0</div><div class="stat-label">Avg. Delivery Mins</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="6">0</div><div class="stat-label">Delivery Zones</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="48">0</div><div class="stat-label">Menu Items</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-brand"><i class="fas fa-fire"></i> CloudBite Kitchen</div>
+    <div class="footer-areas">Delivering to: Dhanmondi &middot; Gulshan &middot; Banani &middot; Uttara &middot; Mirpur &middot; Mohammadpur</div>
+    <div class="footer-hours">Open Daily: 11 AM - 2 AM</div>
+    <a href="#" class="footer-wa"><i class="fas fa-mobile-screen-button"></i> Order on WhatsApp</a>
+    <div class="footer-tag">Built for delivery. Obsessed with flavor. &copy; 2026 CloudBite Kitchen, Dhaka.</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-60,behavior:'smooth'})}})});
+
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Animated counters */
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(c=>{const t=+c.dataset.target;let s=performance.now();const dur=1600;(function tick(now){const p=Math.min((now-s)/dur,1);const ease=1-Math.pow(1-p,3);c.textContent=Math.round(ease*t).toLocaleString();if(p<1)requestAnimationFrame(tick)})(s)});cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.stats-row').forEach(el=>cObs.observe(el));
+
+  /* Category photo switcher */
+  (function(){
+    const strip=document.getElementById('catStrip');
+    const imgs=document.querySelectorAll('#heroBg img');
+    strip.addEventListener('click',function(e){
+      const btn=e.target.closest('.cat-btn');
+      if(!btn) return;
+      const cat=btn.dataset.cat;
+      strip.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      imgs.forEach(img=>{img.classList.toggle('active',img.dataset.cat===cat)});
+    });
+    /* Also add hover support */
+    strip.querySelectorAll('.cat-btn').forEach(btn=>{
+      btn.addEventListener('mouseenter',function(){
+        const cat=this.dataset.cat;
+        strip.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+        this.classList.add('active');
+        imgs.forEach(img=>{img.classList.toggle('active',img.dataset.cat===cat)});
+      });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawab's Table - Fine Dining, Gulshan, Dhaka</title>
+<meta name="description" content="Nawab's Table - Dhaka's premier fine dining experience. Bengali haute cuisine in an intimate setting. Reserve your table in Gulshan-2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#8B0A1A;--color-primary-rgb:139,10,26;
+  --color-secondary:#1A1110;--color-accent:#D4AF37;--color-accent-rgb:212,175,55;
+  --bg-page:#0E0B0B;--bg-surface:#1A1110;--bg-card:#1E1614;--bg-dark:#080606;
+  --color-text:#F0E6D8;--color-text-dim:#9A8E7F;--color-border:rgba(212,175,55,.12);
+  --nav-scrolled-bg:rgba(14,11,11,.92);
+  --font-display:'Cinzel',serif;--font-body:'Cormorant',serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:17px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1000px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .6s,backdrop-filter .6s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-brand{font-family:var(--font-display);font-size:1.1rem;color:var(--color-accent);letter-spacing:.12em;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-family:var(--font-display);font-size:.7rem;color:var(--color-accent);text-transform:uppercase;letter-spacing:.18em;position:relative;transition:opacity .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:50%;right:50%;height:1px;background:var(--color-accent);transition:left .4s,right .4s}
+.nav-links a:hover::after{left:0;right:0}
+.nav-links a:hover{opacity:.8}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:22px;height:1px;background:var(--color-accent);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;pointer-events:none;transition:opacity .5s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1rem;color:var(--color-accent);text-transform:uppercase;letter-spacing:.2em}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 3rem;position:relative}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.2rem,5.5vw,3.75rem);color:var(--color-accent);letter-spacing:.08em;margin-bottom:1rem;overflow:hidden}
+.hero-title .letter{display:inline-block;opacity:0;transform:translateY(20px);animation:letterIn .5s forwards}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.hero-tagline{font-family:var(--font-display);font-size:.78rem;text-transform:uppercase;letter-spacing:.35em;color:var(--color-text-dim);opacity:0;animation:fadeUp 1s 2.5s forwards}
+@keyframes fadeUp{to{opacity:1}}
+.hero-dish{margin-top:3rem;max-width:680px;width:100%;opacity:0;animation:dishReveal 3s 3.5s forwards}
+.hero-dish img{width:100%;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@keyframes dishReveal{to{opacity:1}}
+.hero-cta{margin-top:2.5rem;opacity:0;animation:fadeUp 1s 5s forwards}
+.btn-gold{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 2rem;border:1px solid var(--color-accent);color:var(--color-accent);font-family:var(--font-display);font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;transition:background .4s,color .4s,box-shadow .4s}
+.btn-gold:hover{background:var(--color-accent);color:var(--bg-page);box-shadow:0 0 30px rgba(212,175,55,.25)}
+@media(max-width:768px){.hero{padding:80px 1.5rem 2rem}.hero-title{letter-spacing:.04em}}
+
+/* ─── MENU ─── */
+.menu-section{padding:6rem 0;background:var(--bg-page)}
+.menu-cat{margin-bottom:3rem;text-align:center}
+.menu-cat:last-child{margin-bottom:0}
+.menu-cat h3{font-family:var(--font-display);font-size:1rem;text-transform:uppercase;letter-spacing:.25em;color:var(--color-accent);margin-bottom:2rem;position:relative;display:inline-block}
+.menu-cat h3::after{content:'';display:block;margin:8px auto 0;width:40px;height:1px;background:var(--color-accent)}
+.menu-item{max-width:620px;margin:0 auto 1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(212,175,55,.08);text-align:center}
+.menu-item:last-child{border-bottom:none}
+.menu-item h4{font-family:var(--font-display);font-size:1.1rem;font-weight:400;color:var(--color-text);margin-bottom:.25rem;letter-spacing:.04em;transition:color .3s}
+.menu-item:hover h4{color:var(--color-accent)}
+.menu-item .desc{font-family:var(--font-body);font-size:.92rem;font-style:italic;color:var(--color-text-dim);margin-bottom:.4rem;line-height:1.7}
+.menu-item .price{font-family:var(--font-display);font-size:.88rem;color:var(--color-accent)}
+
+/* ─── SECTION DIVIDERS ─── */
+.chef,.private{position:relative}
+.chef::before,.private::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%);z-index:2}
+.section-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+
+/* ─── STATS STRIP ─── */
+.stats-strip{padding:4rem 0;background:var(--bg-dark);text-align:center;position:relative}
+.stats-strip::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%);z-index:2}
+.stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:3rem}
+.stat-item{min-width:120px}
+.stat-number{font-family:var(--font-display);font-size:clamp(2rem,4vw,2.8rem);color:var(--color-accent);letter-spacing:.04em}
+.stat-label{font-family:var(--font-display);font-size:.68rem;text-transform:uppercase;letter-spacing:.2em;color:var(--color-text-dim);margin-top:.35rem}
+
+/* ─── CHEF ─── */
+.chef{padding:6rem 0;background:var(--bg-surface)}
+.chef-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center}
+.chef-photo{position:relative;border-radius:4px;overflow:hidden;height:480px}
+.chef-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8);transition:filter .5s}
+.chef-photo:hover img{filter:grayscale(.4)}
+.chef-info h2{font-family:var(--font-display);font-size:clamp(1.3rem,2.5vw,1.8rem);color:var(--color-accent);margin-bottom:1rem;letter-spacing:.06em}
+.chef-info blockquote{font-family:var(--font-body);font-size:1.15rem;font-style:italic;color:var(--color-text);line-height:1.8;margin-bottom:1.5rem;border-left:2px solid var(--color-accent);padding-left:1.25rem}
+.chef-info p{font-size:.95rem;color:var(--color-text-dim);line-height:1.9}
+.gold-line{width:50px;height:1px;background:var(--color-accent);margin:1.5rem 0}
+@media(max-width:768px){.chef-grid{grid-template-columns:1fr}.chef-photo{height:320px}}
+
+/* ─── THE SPACE ─── */
+.the-space{padding:6rem 0;background:var(--bg-page)}
+.space-title{text-align:center;margin-bottom:2.5rem}
+.space-title h2{font-family:var(--font-display);font-size:clamp(1.3rem,2.5vw,1.6rem);text-transform:uppercase;letter-spacing:.2em;color:var(--color-accent)}
+.space-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.space-card{position:relative;overflow:hidden;border-radius:4px;height:340px}
+.space-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.75);transition:filter .5s,transform .5s}
+.space-card:hover img{filter:brightness(.9);transform:scale(1.03)}
+.space-label{position:absolute;bottom:0;left:0;right:0;padding:1.25rem;text-align:center;z-index:2}
+.space-label span{font-family:var(--font-display);font-size:.85rem;text-transform:uppercase;letter-spacing:.25em;color:var(--color-accent)}
+@media(max-width:768px){.space-grid{grid-template-columns:1fr}.space-card{height:260px}}
+
+/* ─── PRIVATE DINING ─── */
+.private{padding:6rem 0;background:var(--bg-surface);text-align:center}
+.private h2{font-family:var(--font-display);font-size:clamp(1.3rem,2.5vw,1.8rem);color:var(--color-accent);letter-spacing:.08em;margin-bottom:1rem}
+.private p{font-family:var(--font-body);font-size:1rem;color:var(--color-text-dim);max-width:560px;margin:0 auto 1.25rem;line-height:1.9}
+.private .detail{font-family:var(--font-display);font-size:.82rem;text-transform:uppercase;letter-spacing:.15em;color:var(--color-text-dim);margin-bottom:.25rem}
+.private .btn-gold{margin-top:1.5rem}
+
+/* ─── PRESS ─── */
+.press{padding:4rem 0;background:var(--bg-page);text-align:center;border-top:1px solid rgba(212,175,55,.06)}
+.press-row{display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem}
+.press-item{display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:200px}
+.press-item .trophy{font-size:1.5rem;color:var(--color-accent)}
+.press-item span{font-family:var(--font-display);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-dim);line-height:1.5;text-align:center}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:4rem 0 2rem;background:var(--bg-dark);text-align:center}
+.footer-name{font-family:var(--font-display);font-size:1.5rem;color:var(--color-accent);letter-spacing:.12em;margin-bottom:1.25rem}
+.footer-info{font-family:var(--font-body);font-size:.9rem;color:var(--color-text-dim);line-height:2}
+.footer-info a{color:var(--color-accent);transition:opacity .3s}
+.footer-info a:hover{opacity:.7}
+.footer-note{font-family:var(--font-body);font-size:.78rem;font-style:italic;color:rgba(240,230,216,.3);margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(212,175,55,.06)}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border:1px solid var(--color-accent);color:var(--color-accent);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;background:transparent}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent);color:var(--bg-page)}
+.back-to-top svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .9s,transform .9s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.15s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.25s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.35s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+  .hero-title .letter,.hero-tagline,.hero-dish,.hero-cta{opacity:1;animation:none}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">Nawab's Table</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+    <li><a href="#private">Private Dining</a></li>
+  </ul>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#private">Private Dining</a><a href="#chef">The Chef</a><a href="#space">The Space</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <h1 class="hero-title" id="heroTitle" aria-label="Nawab's Table"></h1>
+  <p class="hero-tagline">An Experience for the Senses</p>
+  <div class="hero-dish">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=480&fit=crop&auto=format&q=80" alt="Signature dish - Slow-braised lamb with saffron jus" loading="eager" width="800" height="480">
+  </div>
+  <div class="hero-cta" id="reserve">
+    <a href="#reserve-section" class="btn-gold">Reserve Your Table</a>
+  </div>
+</section>
+
+<!-- MENU HIGHLIGHTS -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-cat reveal">
+      <h3>Starters</h3>
+      <div class="menu-item"><h4>Hilsa Carpaccio</h4><p class="desc">Thinly sliced ilish, yuzu vinaigrette, shiso leaf, pickled mustard seeds</p><span class="price">৳1,800</span></div>
+      <div class="menu-item"><h4>Smoked Eggplant Tartare</h4><p class="desc">Begun bharta reimagined - charred aubergine, quail egg, sourdough crisp</p><span class="price">৳1,200</span></div>
+      <div class="menu-item"><h4>Prawn Dim Sum</h4><p class="desc">Chittagong tiger prawn, ginger broth, chili oil, lotus root chip</p><span class="price">৳1,500</span></div>
+    </div>
+    <div class="menu-cat reveal">
+      <h3>Mains</h3>
+      <div class="menu-item"><h4>Slow-Braised Lamb Nalli</h4><p class="desc">12-hour lamb shank, saffron jus, root vegetable puree, crispy shallot</p><span class="price">৳3,200</span></div>
+      <div class="menu-item"><h4>Pan-Seared Ruhu</h4><p class="desc">Mustard-crusted river rohu, kaashi pumpkin risotto, curry leaf butter</p><span class="price">৳2,800</span></div>
+      <div class="menu-item"><h4>Nawabi Biryani</h4><p class="desc">Our signature - aged basmati, free-range chicken, edible gold leaf, raita trio</p><span class="price">৳2,500</span></div>
+      <div class="menu-item"><h4>Duck Breast Kalo Jira</h4><p class="desc">Khulna duck, black cumin crust, date-tamarind chutney, parsnip crisps</p><span class="price">৳3,500</span></div>
+    </div>
+    <div class="menu-cat reveal">
+      <h3>Desserts</h3>
+      <div class="menu-item"><h4>Nolen Gur Crème Brûlée</h4><p class="desc">Date palm jaggery custard, torched sugar, cardamom shortbread</p><span class="price">৳1,100</span></div>
+      <div class="menu-item"><h4>Roshmalai Panna Cotta</h4><p class="desc">Rose-water cream, pistachio crumble, saffron threads</p><span class="price">৳1,000</span></div>
+      <div class="menu-item"><h4>Dark Chocolate Lava</h4><p class="desc">70% Belgian chocolate, salted caramel core, vanilla bean ice cream</p><span class="price">৳1,300</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEF -->
+<section class="chef" id="chef">
+  <div class="container">
+    <div class="chef-grid reveal">
+      <div class="chef-photo"><img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=700&fit=crop&auto=format&q=80" alt="Chef Kawsar Ahmed" loading="lazy" width="600" height="700"></div>
+      <div class="chef-info">
+        <h2>Chef Kawsar Ahmed</h2>
+        <blockquote>"The land feeds the art. Every ingredient in Bangladesh has a story - my job is to tell it on a plate."</blockquote>
+        <div class="gold-line"></div>
+        <p>Trained at Le Cordon Bleu, Paris, Chef Kawsar returned to Dhaka in 2016 with a singular vision: to elevate Bengali ingredients to fine-dining standards without losing their soul. His menu bridges French technique with the flavors of the Padma delta - ilish meets carpaccio, nolen gur meets crème brûlée. Under his leadership, Nawab's Table has become Dhaka's most acclaimed culinary destination.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SPACE -->
+<section class="the-space" id="space">
+  <div class="container">
+    <div class="space-title"><h2>The Space</h2></div>
+    <div class="space-grid stagger-children reveal">
+      <div class="space-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&h=450&fit=crop&auto=format&q=80" alt="Main dining room" loading="lazy" width="500" height="450"><div class="space-label"><span>Ambiance</span></div></div>
+      <div class="space-card"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&h=450&fit=crop&auto=format&q=80" alt="Private dining room" loading="lazy" width="500" height="450"><div class="space-label"><span>Privacy</span></div></div>
+      <div class="space-card"><img src="https://images.unsplash.com/photo-1543007630-9710484de18a?w=500&h=450&fit=crop&auto=format&q=80" alt="The bar" loading="lazy" width="500" height="450"><div class="space-label"><span>Spirit</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-row stagger-children reveal">
+      <div class="stat-item"><div class="stat-number" data-target="8">0</div><div class="stat-label">Years of Excellence</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="15000">0</div><div class="stat-label">Guests Served</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="3">0</div><div class="stat-label">Culinary Awards</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="42">0</div><div class="stat-label">Signature Recipes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE DINING -->
+<section class="private" id="private">
+  <div class="container reveal">
+    <h2>Host Your Next Occasion</h2>
+    <p>From corporate dinners and milestone celebrations to intimate proposals - our private dining room offers an exclusive experience curated to your occasion. A dedicated team, a bespoke menu, and an unforgettable evening.</p>
+    <div class="detail">Capacity: 8 - 24 Guests</div>
+    <div class="detail">Starting from ৳50,000</div>
+    <a href="#" class="btn-gold">Inquire About Private Dining</a>
+  </div>
+</section>
+
+<!-- PRESS & AWARDS -->
+<section class="press">
+  <div class="container">
+    <div class="press-row stagger-children reveal">
+      <div class="press-item"><span class="trophy"><i class="fas fa-trophy"></i></span><span>Best Fine Dining<br>Dhaka Food Awards 2025</span></div>
+      <div class="press-item"><span class="trophy"><i class="fas fa-trophy"></i></span><span>Top 10 Restaurants<br>Bangladesh Times</span></div>
+      <div class="press-item"><span class="trophy"><i class="fas fa-trophy"></i></span><span>Certificate of Excellence<br>TripAdvisor 2024</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="reserve-section">
+  <div class="container">
+    <div class="footer-name">Nawab's Table</div>
+    <div class="footer-info">
+      House 18, Road 45, Gulshan-2, Dhaka 1212<br>
+      Reservations: <a href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a><br>
+      Tuesday - Sunday, 6:30 PM - 11:00 PM<br>
+      Closed Mondays<br><br>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-note">Jacket suggested for gentlemen. &copy; 2026 Nawab's Table, Dhaka.</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  /* Navbar scroll */
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  /* Mobile menu */
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  /* Back to top + smooth scroll */
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-64,behavior:'smooth'})}})});
+
+  /* Reveal */
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Animated counters */
+  const counters=document.querySelectorAll('[data-target]');
+  if(counters.length){
+    const motionOk=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cObs.unobserve(e.target)}})},{threshold:.4});
+    counters.forEach(c=>cObs.observe(c));
+    function animateCount(el){
+      const target=+el.dataset.target;
+      if(!motionOk){el.textContent=target>=1000?target.toLocaleString('en-BD'):target;return}
+      const dur=1800;let start=null;
+      function step(ts){
+        if(!start)start=ts;
+        const p=Math.min((ts-start)/dur,1);
+        const ease=1-Math.pow(1-p,3);
+        const val=Math.floor(ease*target);
+        el.textContent=val>=1000?val.toLocaleString('en-BD'):val;
+        if(p<1)requestAnimationFrame(step);
+        else el.textContent=target>=1000?target.toLocaleString('en-BD'):target;
+      }
+      requestAnimationFrame(step);
+    }
+  }
+
+  /* Letter-by-letter hero title */
+  (function(){
+    const el=document.getElementById('heroTitle');
+    const text="Nawab's Table";
+    const motionOk=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    text.split('').forEach((ch,i)=>{
+      const span=document.createElement('span');
+      span.className='letter';
+      span.textContent=ch===''?' ':ch;
+      if(ch===' ') span.innerHTML='&nbsp;';
+      if(motionOk) span.style.animationDelay=(0.3+i*0.15)+'s';
+      else{span.style.opacity='1';span.style.transform='none'}
+      el.appendChild(span);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

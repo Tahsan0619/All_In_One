@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Leadership Institute | LEAD. TRANSFORM. DOMINATE. - Dhaka</title>
+<meta name="description" content="Apex Leadership Institute - Bangladesh's premier corporate training and leadership development firm. Executive workshops, strategic masterclasses, and team transformation programs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#B5171A;
+  --secondary:#FFFFFF;
+  --accent:#F0C808;
+  --bg:#0A0A0A;
+  --text:#F5F5F5;
+  --text-dim:rgba(245,245,245,.55);
+  --card-bg:rgba(255,255,255,.04);
+  --card-border:rgba(255,255,255,.08);
+  --red-glow:rgba(181,23,26,.3);
+  --bg-alt:#111111;
+  --surface:rgba(255,255,255,.06);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.5);
+  --font-display:'Oswald',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --nav-height:72px;
+  --section-pad:clamp(60px,10vw,120px);
+  --container:min(1200px,90vw);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}
+.container{width:var(--container);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-height);display:flex;align-items:center;background:transparent;transition:background .4s,box-shadow .4s}
+.navbar.scrolled{background:rgba(10,10,10,.95);box-shadow:0 2px 20px rgba(0,0,0,.5)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;font-weight:700;letter-spacing:3px;color:var(--primary);text-transform:uppercase}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.nav-cta{font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--primary);padding:10px 22px;border-radius:4px;transition:box-shadow .3s,transform .3s}
+.nav-cta:hover{box-shadow:0 0 20px var(--red-glow);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;z-index:1001;padding:4px}
+.hamburger span{display:block;width:100%;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(10,10,10,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:2rem;letter-spacing:3px;color:var(--primary)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO - Keynote spotlight */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1600&q=80') center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 40%,rgba(181,23,26,.15) 0%,rgba(181,23,26,.04) 40%,transparent 70%);z-index:1}
+.hero::after{content:'';position:absolute;inset:0;background:rgba(10,10,10,.82);z-index:0}
+.hero-content{position:relative;z-index:2;max-width:800px;padding:var(--nav-height) 20px 0}
+.hero h1{font-family:var(--font-display);font-size:clamp(3rem,8vw,5.5rem);font-weight:700;letter-spacing:6px;text-transform:uppercase;line-height:1;margin-bottom:20px;color:#fff}
+.hero h1 .dot{color:var(--primary)}
+.hero-sub{font-size:1rem;color:var(--text-dim);max-width:480px;margin:0 auto 32px}
+/* Countdown */
+.countdown{display:flex;gap:16px;justify-content:center;margin-bottom:32px}
+.cd-unit{display:flex;flex-direction:column;align-items:center}
+.cd-num{font-family:var(--font-display);font-size:2.4rem;font-weight:700;color:var(--accent);line-height:1;min-width:60px;text-align:center}
+.cd-label{font-size:.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+.cd-sep{font-family:var(--font-display);font-size:2rem;color:rgba(255,255,255,.2);align-self:flex-start;padding-top:2px}
+.hero-cta{display:inline-block;font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--primary);padding:16px 36px;border-radius:4px;transition:box-shadow .3s,transform .3s}
+.hero-cta:hover{box-shadow:0 0 30px var(--red-glow),0 0 60px rgba(240,200,8,.1);transform:translateY(-2px)}
+.hero-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero-next{font-size:.78rem;color:var(--text-dim);margin-top:16px}
+.hero-next span{color:var(--accent);font-weight:600}
+@media(max-width:480px){.countdown{flex-wrap:wrap;gap:12px}.cd-num{font-size:1.8rem}}
+
+/* SECTIONS */
+section{padding:var(--section-pad) 0}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;line-height:1.05;margin-bottom:14px}
+.section-sub{font-size:.92rem;color:var(--text-dim);max-width:520px;line-height:1.8}
+.text-center{text-align:center}.text-center .section-sub{margin:0 auto}
+
+/* PROGRAMS */
+.program-cards{display:flex;flex-direction:column;gap:20px;margin-top:48px}
+.program-card{display:grid;grid-template-columns:6px 1fr auto;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;overflow:hidden;transition:box-shadow .4s,transform .3s}
+.program-card:hover{box-shadow:0 0 40px var(--red-glow);transform:translateX(4px)}
+.program-stripe{background:var(--primary)}
+.program-body{padding:28px 28px;display:flex;flex-direction:column;gap:6px}
+.program-title{font-family:var(--font-display);font-size:1.3rem;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.program-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:.82rem;color:var(--text-dim)}
+.program-meta span{display:flex;align-items:center;gap:4px}
+.program-meta svg{width:14px;height:14px;flex-shrink:0}
+.program-desc{font-size:.85rem;color:var(--text-dim);margin-top:4px}
+.program-action{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:28px;gap:8px}
+.program-price{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--accent)}
+.program-price span{font-size:.75rem;font-weight:400;color:var(--text-dim)}
+.btn-red{font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--primary);padding:10px 22px;border-radius:4px;transition:box-shadow .3s}
+.btn-red:hover{box-shadow:0 0 20px var(--red-glow)}
+@media(max-width:768px){.program-card{grid-template-columns:4px 1fr}.program-action{flex-direction:row;align-items:center;padding:0 28px 20px;justify-content:space-between;width:100%}}
+
+/* METHODOLOGY */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:48px;background:var(--primary)}
+.method-quad{background:var(--bg);padding:36px 28px;transition:background .3s}
+.method-quad:hover{background:rgba(181,23,26,.06)}
+.method-num{font-family:var(--font-display);font-size:2.8rem;font-weight:700;color:var(--primary);line-height:1}
+.method-quad h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin:8px 0 8px}
+.method-quad p{font-size:.85rem;color:var(--text-dim);line-height:1.7}
+@media(max-width:480px){.method-grid{grid-template-columns:1fr}}
+
+/* IMPACT NUMBERS */
+.impact{background:var(--primary);position:relative;overflow:hidden}
+.impact::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.2) 0%,transparent 50%,rgba(0,0,0,.1) 100%)}
+.impact .container{position:relative}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.impact-stat .stat-num{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;color:var(--accent);line-height:1}
+.impact-stat .stat-label{font-size:.85rem;color:rgba(255,255,255,.8);margin-top:4px}
+@media(max-width:768px){.impact-grid{grid-template-columns:repeat(2,1fr);gap:24px}}
+
+/* TRAINERS */
+.trainers-scroll{display:flex;gap:20px;overflow-x:auto;padding:24px 0 40px;margin-top:32px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--primary) var(--card-border)}
+.trainers-scroll::-webkit-scrollbar{height:4px}
+.trainers-scroll::-webkit-scrollbar-thumb{background:var(--primary);border-radius:2px}
+.trainer-card{flex:0 0 260px;scroll-snap-align:start;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;overflow:hidden;transition:box-shadow .4s}
+.trainer-card:hover{box-shadow:0 0 30px var(--red-glow)}
+.trainer-photo{height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:filter .4s}
+.trainer-card:hover .trainer-photo{filter:sepia(1) saturate(2) hue-rotate(-30deg) brightness(.8)}
+.trainer-initials{width:72px;height:72px;border-radius:50%;overflow:hidden;border:2px solid var(--primary)}
+.trainer-initials img{width:100%;height:100%;object-fit:cover}
+.trainer-body{padding:16px 20px}
+.trainer-body h3{font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.trainer-body .trainer-role{font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:6px}
+.trainer-body p{font-size:.78rem;color:var(--text-dim);line-height:1.6}
+
+/* CLIENTS */
+.clients-section{border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border)}
+.client-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:36px;align-items:center}
+.client-logo{font-family:var(--font-display);font-size:1.1rem;letter-spacing:3px;color:rgba(255,255,255,.2);text-transform:uppercase;transition:color .3s}
+.client-logo:hover{color:rgba(255,255,255,.5)}
+
+/* FOOTER */
+.footer{background:var(--bg);border-top:2px solid var(--primary);padding:60px 0 0}
+.footer .container{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px}
+.footer-brand h3{font-family:var(--font-display);font-size:1.4rem;font-weight:700;letter-spacing:3px;color:var(--primary);text-transform:uppercase;margin-bottom:10px}
+.footer-brand p{font-size:.85rem;color:var(--text-dim);line-height:1.8}
+.footer-col h4{font-family:var(--font-display);font-size:.9rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul a,.footer-col p{font-size:.85rem;color:var(--text-dim);transition:color .3s}
+.footer-col ul a:hover{color:#fff}
+.footer-col p{line-height:1.8}
+.footer-bottom{margin-top:40px;border-top:1px solid var(--card-border);padding:18px 0;display:flex;justify-content:space-between;font-size:.75rem;color:var(--text-dim)}
+@media(max-width:768px){.footer .container{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;gap:6px;text-align:center}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:4px;z-index:997;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s,box-shadow .3s;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{box-shadow:0 0 20px var(--red-glow)}
+.back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.back-to-top svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Apex Leadership Institute - Home">APEX</a>
+    <div class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#method">Methodology</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#clients">Clients</a>
+    </div>
+    <a href="#register" class="nav-cta">Register Now</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#programs">Programs</a><a href="#method">Methodology</a><a href="#trainers">Trainers</a><a href="#clients">Clients</a>
+  <a href="#register" class="nav-cta" style="display:inline-block;margin-top:8px;font-family:var(--font-body)">Register Now</a>
+</div>
+
+<!-- HERO - Keynote Stage -->
+<section class="hero" id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-content">
+    <h1>LEAD<span class="dot">.</span> TRANSFORM<span class="dot">.</span> DOMINATE<span class="dot">.</span></h1>
+    <p class="hero-sub">Bangladesh's most impactful leadership and corporate training programs. Forge the skills that separate managers from leaders.</p>
+    <div class="countdown" id="countdown">
+      <div class="cd-unit"><div class="cd-num" id="cdDays">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Minutes</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Seconds</div></div>
+    </div>
+    <a href="#register" class="hero-cta">Register For Next Workshop</a>
+    <p class="hero-next">Next: <span>Strategic Leadership Masterclass - March 15, 2026</span></p>
+  </div>
+</section>
+
+<!-- UPCOMING PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <p class="section-label reveal">Upcoming</p>
+    <h2 class="section-title reveal rd1">Programs</h2>
+    <div class="program-cards">
+      <div class="program-card reveal rd1">
+        <div class="program-stripe"></div>
+        <div class="program-body">
+          <div class="program-title">Strategic Leadership Masterclass</div>
+          <div class="program-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> March 15-17, 2026</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 3 Days</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Radisson Blu, Dhaka</span>
+          </div>
+          <p class="program-desc">A 3-day intensive for senior managers and directors. Covers strategic thinking, decision-making under uncertainty, and building high-performance teams.</p>
+        </div>
+        <div class="program-action">
+          <div class="program-price">৳25,000<span>/person</span></div>
+          <a href="#register" class="btn-red">Reserve Seat</a>
+        </div>
+      </div>
+      <div class="program-card reveal rd2">
+        <div class="program-stripe"></div>
+        <div class="program-body">
+          <div class="program-title">Executive Communication Bootcamp</div>
+          <div class="program-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> April 5-6, 2026</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 2 Days</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Le Méridien, Dhaka</span>
+          </div>
+          <p class="program-desc">Master executive presence, boardroom storytelling, and crisis communication. Designed for C-suite and senior leadership.</p>
+        </div>
+        <div class="program-action">
+          <div class="program-price">৳18,000<span>/person</span></div>
+          <a href="#register" class="btn-red">Reserve Seat</a>
+        </div>
+      </div>
+      <div class="program-card reveal rd3">
+        <div class="program-stripe"></div>
+        <div class="program-body">
+          <div class="program-title">Sales Acceleration Workshop</div>
+          <div class="program-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> April 22, 2026</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 1 Day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Westin Dhaka</span>
+          </div>
+          <p class="program-desc">High-energy, one-day sprint for sales teams. Covers consultative selling, objection handling, and closing strategies for the Bangladeshi market.</p>
+        </div>
+        <div class="program-action">
+          <div class="program-price">৳8,500<span>/person</span></div>
+          <a href="#register" class="btn-red">Reserve Seat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="method" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">How We Train</p>
+      <h2 class="section-title reveal rd1">Methodology</h2>
+    </div>
+    <div class="method-grid">
+      <div class="method-quad reveal rd1"><div class="method-num">01</div><h3>Case-Study Driven</h3><p>Every session uses real business cases from Bangladeshi and global companies. No abstract theory - only practical, applicable scenarios you'll face on Monday.</p></div>
+      <div class="method-quad reveal rd2"><div class="method-num">02</div><h3>Action Learning</h3><p>Participants work on live organizational challenges during the program. You leave with solutions, not just slides. Direct impact from day one.</p></div>
+      <div class="method-quad reveal rd3"><div class="method-num">03</div><h3>Executive Coaching</h3><p>Each program includes 1-on-1 coaching sessions with certified executive coaches. Personalized feedback that accelerates your growth exponentially.</p></div>
+      <div class="method-quad reveal rd4"><div class="method-num">04</div><h3>Peer Accountability</h3><p>Post-program peer groups keep momentum going for 90 days. Monthly check-ins ensure application of skills. No training wasted.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="impact" id="impact">
+  <div class="container">
+    <div class="impact-grid">
+      <div class="impact-stat reveal rd1"><div class="stat-num" data-target="15000">0</div><div class="stat-label">Professionals Trained</div></div>
+      <div class="impact-stat reveal rd2"><div class="stat-num" data-target="200">0</div><div class="stat-label">Corporate Clients</div></div>
+      <div class="impact-stat reveal rd3"><div class="stat-num" data-target="97">0</div><div class="stat-label">% Satisfaction Rate</div></div>
+      <div class="impact-stat reveal rd4"><div class="stat-num" data-target="45">0</div><div class="stat-label">Industry-Expert Trainers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="container">
+    <p class="section-label reveal">Our Experts</p>
+    <h2 class="section-title reveal rd1">Meet The Trainers</h2>
+    <div class="trainers-scroll">
+      <div class="trainer-card reveal">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,rgba(181,23,26,.06),rgba(10,10,10,.8))"><div class="trainer-initials"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Anwar" alt="Dr. Anwar Hossain"></div></div>
+        <div class="trainer-body"><h3>Dr. Anwar Hossain</h3><div class="trainer-role">Strategic Leadership</div><p>Former Dean, IBA DU. 25+ years in executive education. Trained leadership teams at 50+ Bangladeshi corporations.</p></div>
+      </div>
+      <div class="trainer-card reveal rd1">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,rgba(240,200,8,.06),rgba(10,10,10,.8))"><div class="trainer-initials"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Farhana" alt="Farhana Rahman"></div></div>
+        <div class="trainer-body"><h3>Farhana Rahman</h3><div class="trainer-role">Communication & Influence</div><p>TEDx speaker. Former VP Communications at Grameenphone. Specialist in executive presence and corporate storytelling.</p></div>
+      </div>
+      <div class="trainer-card reveal rd2">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,rgba(181,23,26,.08),rgba(10,10,10,.8))"><div class="trainer-initials"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Monir" alt="Monir Kamal"></div></div>
+        <div class="trainer-body"><h3>Monir Kamal</h3><div class="trainer-role">Sales & Negotiation</div><p>Built and scaled sales teams at 3 unicorns in SE Asia. Certified Master Negotiator. 18 years in B2B sales strategy.</p></div>
+      </div>
+      <div class="trainer-card reveal rd3">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,rgba(240,200,8,.08),rgba(10,10,10,.8))"><div class="trainer-initials"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Sabrina2" alt="Dr. Sabrina Akter"></div></div>
+        <div class="trainer-body"><h3>Dr. Sabrina Akter</h3><div class="trainer-role">Organizational Behavior</div><p>PhD from LSE. Published researcher in change management. Advisor to Bangladesh Bank and BIDA on organizational transformation.</p></div>
+      </div>
+      <div class="trainer-card reveal rd4">
+        <div class="trainer-photo" style="background:linear-gradient(135deg,rgba(181,23,26,.06),rgba(10,10,10,.8))"><div class="trainer-initials"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Rafiq" alt="Rafiq Islam"></div></div>
+        <div class="trainer-body"><h3>Rafiq Islam</h3><div class="trainer-role">Financial Strategy</div><p>Former CFO, Summit Group. CFA charterholder with 20+ years in corporate finance and M&A advisory.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE CLIENTS -->
+<section class="clients-section" id="clients" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Trusted By</p>
+      <h2 class="section-title reveal rd1">Corporate Clients</h2>
+    </div>
+    <div class="client-logos reveal rd2">
+      <div class="client-logo">Bengal Group</div>
+      <div class="client-logo">Grameenphone</div>
+      <div class="client-logo">bKash</div>
+      <div class="client-logo">BRAC</div>
+      <div class="client-logo">Square Group</div>
+      <div class="client-logo">Walton</div>
+      <div class="client-logo">City Bank</div>
+      <div class="client-logo">Robi</div>
+      <div class="client-logo">Akij Group</div>
+      <div class="client-logo">Summit</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="register">
+  <div class="container">
+    <div class="footer-brand">
+      <h3>APEX</h3>
+      <p>Apex Leadership Institute<br>House 42, Road 11<br>Dhanmondi, Dhaka 1205<br>Bangladesh</p>
+    </div>
+    <div class="footer-col">
+      <h4>Upcoming Dates</h4>
+      <ul>
+        <li><a href="#programs">Mar 15-17 - Strategic Leadership</a></li>
+        <li><a href="#programs">Apr 5-6 - Executive Communication</a></li>
+        <li><a href="#programs">Apr 22 - Sales Acceleration</a></li>
+        <li><a href="#programs">May 10-12 - Change Management</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Corporate Training</h4>
+      <p>Need a custom program for your team? Let's design one together.</p>
+      <p style="margin-top:8px"><strong style="color:var(--accent)">Phone:</strong> +880-1812-345678</p>
+      <p><strong style="color:var(--accent)">Email:</strong> corporate@apexbd.com</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Apex Leadership Institute. All rights reserved.</span>
+      <span>Dhaka &middot; Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  const nb=document.querySelector('.navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+  const nObs=new IntersectionObserver(([e])=>{nb.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:.1});
+  nObs.observe(hero);
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Hamburger */
+  const hb=document.querySelector('.hamburger'),mm=document.querySelector('.mobile-menu');
+  hb.addEventListener('click',()=>{const o=mm.classList.toggle('open');hb.classList.toggle('active');hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hb.classList.remove('active');hb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  /* Smooth scroll */
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  /* Countdown - target March 15, 2026 9AM BST */
+  const target=new Date('2026-03-15T09:00:00+06:00').getTime();
+  function updateCD(){
+    const now=Date.now(),d=Math.max(0,target-now);
+    document.getElementById('cdDays').textContent=String(Math.floor(d/864e5)).padStart(2,'0');
+    document.getElementById('cdHours').textContent=String(Math.floor((d%864e5)/36e5)).padStart(2,'0');
+    document.getElementById('cdMins').textContent=String(Math.floor((d%36e5)/6e4)).padStart(2,'0');
+    document.getElementById('cdSecs').textContent=String(Math.floor((d%6e4)/1e3)).padStart(2,'0');
+  }
+  updateCD();setInterval(updateCD,1000);
+
+  /* Counter animation */
+  function animateCounter(el){
+    const t=+el.dataset.target;if(!t)return;
+    const dur=1500,start=performance.now();
+    const suffix=t>=1000?'+':t===97?'%':'+';
+    function step(ts){
+      const p=Math.min((ts-start)/dur,1),ease=1-Math.pow(1-p,3);
+      let v=Math.round(ease*t);
+      if(t>=1000)el.textContent=v.toLocaleString('en-IN')+'+';
+      else if(t===97)el.textContent=v+'%';
+      else el.textContent=v+'+';
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:.3});
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>cObs.observe(el));
+})();
+</script>
+</body>
+</html>

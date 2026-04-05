@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediRun BD | Your Medicines, Delivered in 30 Minutes</title>
+<meta name="description" content="MediRun BD - Bangladesh's trusted online pharmacy. Upload prescriptions or search medicines. Licensed pharmacists, 30-minute delivery across Dhaka, Chattogram &amp; Sylhet. Just ৳49 delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --color-primary: #38B000;
+  --color-primary-dark: #2D8C00;
+  --color-primary-rgb: 56, 176, 0;
+  --color-secondary: #F0FFF0;
+  --color-accent: #FF6700;
+  --color-accent-dark: #E05D00;
+  --bg-page: #FFFFFF;
+  --bg-surface: #F5FFF0;
+  --bg-primary: #38B000;
+  --bg-dark: #0C1F08;
+  --color-text: #1C2833;
+  --color-text-dim: #5D6D7E;
+  --color-text-light: #E8E8E8;
+  --color-border: rgba(56, 176, 0, 0.12);
+  --nav-scrolled-bg: #FFFFFF;
+  --font-display: 'Quicksand', sans-serif;
+  --font-body: 'Karla', sans-serif;
+}
+
+/* ===== BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg-page); color: var(--color-text); line-height: 1.75; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1200px, 90vw); margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.text-center { text-align: center; }
+
+/* ===== TYPOGRAPHY ===== */
+.hero-headline { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.1; color: #fff; margin: 0.75rem 0; }
+.hero-headline span { color: var(--color-accent); }
+.hero-label { font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.8; color: #fff; font-weight: 600; }
+.hero-subtext { font-size: 1.125rem; line-height: 1.7; opacity: 0.9; max-width: 520px; color: #fff; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 700; line-height: 1.2; color: var(--color-text); margin-bottom: 0.75rem; }
+.section-subtitle { font-size: 1.125rem; color: var(--color-text-dim); max-width: 560px; }
+.text-center .section-subtitle { margin: 0 auto; }
+.label { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--color-primary); }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 2rem; border-radius: 0.75rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; transition: all 0.3s ease; cursor: pointer; border: none; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(var(--color-primary-rgb), 0.3); }
+.btn-accent { background: var(--color-accent); color: #fff; }
+.btn-accent:hover { background: var(--color-accent-dark); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
+.btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+
+/* ===== SECTIONS ===== */
+.section-sm { padding: 3rem 0; }
+.section-md { padding: 5rem 0; }
+.section-lg { padding: 8rem 0; }
+
+/* ===== NAVBAR ===== */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.25rem 2rem; transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease; background: transparent; }
+.navbar.scrolled { background: var(--nav-scrolled-bg); box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 0.875rem 2rem; }
+.navbar.scrolled .nav-logo { color: var(--color-primary); }
+.navbar.scrolled .nav-links a { color: var(--color-text-dim); }
+.navbar.scrolled .nav-links a:hover { color: var(--color-primary); }
+.navbar.scrolled .hamburger span { background: var(--color-text); }
+.nav-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.nav-logo { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem; }
+.nav-logo svg { width: 28px; height: 28px; }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85); transition: color 0.3s; }
+.nav-links a:hover { color: #fff; }
+.nav-links a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.nav-cta { font-size: 0.82rem; font-weight: 700; color: #fff; background: var(--color-accent); padding: 0.6rem 1.4rem; border-radius: 0.5rem; transition: background 0.3s, transform 0.3s; letter-spacing: 0.02em; }
+.nav-cta:hover { background: var(--color-accent-dark); transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; z-index: 1001; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 1px; transition: transform 0.3s, opacity 0.3s; }
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu { position: fixed; inset: 0; z-index: 999; background: var(--color-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #fff; transition: opacity 0.3s; }
+.mobile-menu a:hover { opacity: 0.8; }
+.mobile-menu .nav-cta { font-size: 1rem; padding: 0.9rem 2rem; border-radius: 0.75rem; margin-top: 1rem; background: var(--color-accent); }
+@media (max-width: 768px) { .nav-links, .nav-cta { display: none; } .hamburger { display: flex; } }
+
+/* ===== HERO ===== */
+.hero { min-height: 100vh; padding-top: 80px; position: relative; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(12, 31, 8, 0.82) 0%, rgba(28, 40, 51, 0.6) 100%); }
+.hero-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; padding: 3rem 0; }
+.hero-actions { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+@media (max-width: 768px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-subtext { margin: 0 auto; }
+  .hero-actions { justify-content: center; }
+}
+
+/* ===== SCOOTER ANIMATION ===== */
+.scooter-wrapper { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+.scooter-illustration { width: 100%; height: auto; }
+.scooter-body-group { animation: scooterBob 2.5s ease-in-out infinite; }
+.scooter-wheel-back { animation: wheelSpin 1.2s linear infinite; transform-origin: 65px 120px; }
+.scooter-wheel-front { animation: wheelSpin 1.2s linear infinite; transform-origin: 215px 120px; }
+@keyframes wheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes scooterBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.speed-lines { opacity: 0.3; animation: speedPulse 1.5s ease-in-out infinite; }
+@keyframes speedPulse { 0%, 100% { opacity: 0.3; transform: translateX(0); } 50% { opacity: 0.1; transform: translateX(-6px); } }
+
+/* ===== WAVE DIVIDER ===== */
+.section-wave { display: block; width: 100%; line-height: 0; margin-top: -1px; }
+
+/* ===== HOW IT WORKS ===== */
+.steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3rem; position: relative; }
+.steps-row::before { content: ''; position: absolute; top: 40px; left: 12%; right: 12%; height: 2px; background: repeating-linear-gradient(90deg, var(--color-primary) 0, var(--color-primary) 8px, transparent 8px, transparent 16px); opacity: 0.3; }
+.step-card { text-align: center; position: relative; z-index: 1; }
+.step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; margin: 0 auto 1rem; box-shadow: 0 4px 16px rgba(var(--color-primary-rgb), 0.25); }
+.step-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.step-card p { font-size: 0.88rem; color: var(--color-text-dim); line-height: 1.6; }
+@media (max-width: 768px) { .steps-row { grid-template-columns: 1fr 1fr; } .steps-row::before { display: none; } }
+@media (max-width: 480px) { .steps-row { grid-template-columns: 1fr; } }
+
+/* ===== CATEGORIES ===== */
+.categories-scroll { display: flex; gap: 0.75rem; overflow-x: auto; padding: 2rem 0 1rem; scrollbar-width: none; -ms-overflow-style: none; }
+.categories-scroll::-webkit-scrollbar { display: none; }
+.category-chip { flex-shrink: 0; display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; border-radius: 2rem; border: 1.5px solid var(--color-border); background: var(--bg-page); font-size: 0.88rem; font-weight: 500; cursor: default; transition: all 0.3s ease; white-space: nowrap; }
+.category-chip:hover { border-color: var(--color-primary); background: rgba(var(--color-primary-rgb), 0.06); color: var(--color-primary); transform: translateY(-2px); }
+.category-chip svg { width: 20px; height: 20px; color: var(--color-primary); flex-shrink: 0; }
+.category-count { font-size: 0.72rem; color: var(--color-text-dim); }
+
+/* ===== MEDICINES ===== */
+.med-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.med-card { background: var(--bg-page); border: 1px solid var(--color-border); border-radius: 1rem; padding: 1.5rem; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.med-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px; background: var(--color-primary); transform: scaleY(0); transform-origin: top; transition: transform 0.3s ease; }
+.med-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.med-card:hover::before { transform: scaleY(1); }
+.med-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.25rem; }
+.med-company { font-size: 0.78rem; color: var(--color-text-dim); margin-bottom: 0.5rem; }
+.med-details { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.med-pack { font-size: 0.82rem; color: var(--color-text-dim); }
+.med-price { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--color-primary); }
+.med-delivery { font-size: 0.72rem; color: var(--color-accent); font-weight: 600; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.35rem; }
+.med-delivery svg { width: 14px; height: 14px; }
+.btn-cart { width: 100%; padding: 0.65rem; border-radius: 0.5rem; border: none; background: var(--color-primary); color: #fff; font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.3s, transform 0.3s; }
+.btn-cart:hover { background: var(--color-primary-dark); transform: translateY(-1px); }
+@media (max-width: 1024px) { .med-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .med-grid { grid-template-columns: 1fr; } }
+
+/* ===== TRUST ===== */
+.trust-section { background: var(--bg-primary); color: #fff; clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%); margin-top: -2rem; padding: 6rem 0; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.trust-item { text-align: center; }
+.trust-icon { width: 60px; height: 60px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.trust-icon svg { width: 28px; height: 28px; color: #fff; }
+.trust-item h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+.trust-item p { font-size: 0.85rem; opacity: 0.85; }
+.trust-section .section-title { color: #fff; }
+.trust-section .section-subtitle { color: rgba(255,255,255,0.85); }
+@media (max-width: 768px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } .trust-section { clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%); } }
+@media (max-width: 480px) { .trust-grid { grid-template-columns: 1fr; } }
+
+/* ===== STATS ===== */
+.stats-section { background: var(--bg-dark); color: #fff; }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.stat-card { text-align: center; padding: 1.5rem 1rem; border-top: 3px solid var(--color-primary); }
+.stat-number { font-family: var(--font-display); font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 800; color: var(--color-primary); line-height: 1; }
+.stat-label { font-size: 0.9rem; opacity: 0.7; margin-top: 0.5rem; color: var(--color-text-light); }
+@media (max-width: 768px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== REVIEWS ===== */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.testimonial-card { padding: 2rem; border-radius: 1.25rem; background: white; box-shadow: 0 4px 24px rgba(0,0,0,0.06); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+.testimonial-card::before { content: '\201C'; position: absolute; top: 0.75rem; left: 1.25rem; font-size: 4.5rem; line-height: 1; color: var(--color-primary); opacity: 0.12; font-family: Georgia, serif; }
+.testimonial-text { font-size: 0.95rem; line-height: 1.75; color: var(--color-text); margin-bottom: 1.25rem; position: relative; z-index: 1; }
+.testimonial-stars { display: flex; gap: 2px; margin-bottom: 1rem; }
+.testimonial-stars svg { width: 16px; height: 16px; color: var(--color-accent); fill: var(--color-accent); }
+.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid var(--color-primary); object-fit: cover; }
+.testimonial-name { font-family: var(--font-display); font-weight: 700; font-size: 0.92rem; }
+.testimonial-detail { font-size: 0.78rem; color: var(--color-text-dim); }
+@media (max-width: 768px) { .reviews-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; } }
+
+/* ===== CTA SECTION ===== */
+.cta-section { background: var(--bg-surface); }
+.cta-box { max-width: 680px; margin: 0 auto; text-align: center; }
+.cta-box .section-title span { color: var(--color-primary); }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--bg-page); border-top: 3px solid var(--color-primary); padding-top: 3.5rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; }
+.footer-brand h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem; }
+.footer-brand p { font-size: 0.85rem; color: var(--color-text-dim); line-height: 1.8; }
+.footer-col h4 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text); margin-bottom: 0.75rem; }
+.footer-col ul li { margin-bottom: 0.4rem; }
+.footer-col ul a { font-size: 0.85rem; color: var(--color-text-dim); transition: color 0.3s; }
+.footer-col ul a:hover { color: var(--color-primary); }
+.footer-bottom { margin-top: 2.5rem; border-top: 1px solid var(--color-border); padding: 1rem 0; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-text-dim); }
+.footer-license { font-size: 0.72rem; color: var(--color-text-dim); margin-top: 0.75rem; line-height: 1.6; }
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top { position: fixed; bottom: 28px; right: 24px; width: 44px; height: 44px; background: var(--color-primary); color: #fff; display: flex; align-items: center; justify-content: center; border-radius: 50%; z-index: 997; opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s, background 0.3s; pointer-events: none; border: none; cursor: pointer; }
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-to-top:hover { background: var(--color-primary-dark); }
+.back-to-top svg { width: 20px; height: 20px; }
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+.reveal-stagger > * { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal-stagger.revealed > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+.reveal-stagger.revealed > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+.reveal-stagger.revealed > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.15s; }
+.reveal-stagger.revealed > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.2s; }
+.reveal-stagger.revealed > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.25s; }
+.reveal-stagger.revealed > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.3s; }
+.reveal-stagger.revealed > *:nth-child(7) { opacity: 1; transform: none; transition-delay: 0.35s; }
+.reveal-stagger.revealed > *:nth-child(8) { opacity: 1; transform: none; transition-delay: 0.4s; }
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .reveal-stagger > * { opacity: 1; transform: none; }
+  .animate-in { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="MediRun BD - Home">
+      <svg viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="6" stroke="currentColor" stroke-width="2"/><path d="M14 8v12M8 14h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      MediRun BD
+    </a>
+    <ul class="nav-links">
+      <li><a href="#medicines">Medicines</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#trust">Why Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a href="#medicines" class="nav-cta">Order Now</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <a href="#medicines">Medicines</a>
+  <a href="#how">How It Works</a>
+  <a href="#trust">Why Us</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#medicines" class="nav-cta">Order Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=1600&h=900&fit=crop&auto=format&q=80" alt="" loading="eager" width="1600" height="900">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="hero-label animate-in">Medicine Delivery · Bangladesh</span>
+      <h1 class="hero-headline animate-in" style="animation-delay:0.1s">Your Medicines, Delivered in <span>30 Minutes</span></h1>
+      <p class="hero-subtext animate-in" style="animation-delay:0.2s">Upload your prescription or search any medicine. Licensed pharmacists verify every order. Delivery across Dhaka, Chattogram &amp; Sylhet - just ৳49.</p>
+      <div class="hero-actions animate-in" style="animation-delay:0.3s">
+        <a href="#medicines" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Prescription
+        </a>
+        <a href="#how" class="btn btn-ghost">How It Works →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="scooter-wrapper">
+        <svg class="scooter-illustration" viewBox="0 0 280 160" fill="none">
+          <!-- Speed lines -->
+          <g class="speed-lines">
+            <line x1="0" y1="80" x2="18" y2="80" stroke="#38B000" stroke-width="2" stroke-linecap="round"/>
+            <line x1="4" y1="100" x2="16" y2="100" stroke="#38B000" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="2" y1="65" x2="12" y2="65" stroke="#38B000" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <g class="scooter-body-group">
+            <!-- Delivery box -->
+            <rect x="18" y="48" width="50" height="38" rx="5" fill="#FF6700"/>
+            <path d="M43 56v18M33 66h19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <!-- Frame -->
+            <path d="M68 86 C72 62, 88 54, 112 52 L160 52 C176 52, 184 62, 188 82 L192 92" stroke="#38B000" stroke-width="3" stroke-linecap="round"/>
+            <!-- Seat -->
+            <rect x="98" y="45" width="38" height="7" rx="3.5" fill="#2D8C00"/>
+            <!-- Handlebar post -->
+            <path d="M174 52 L182 34" stroke="#1C2833" stroke-width="3" stroke-linecap="round"/>
+            <!-- Handlebar -->
+            <path d="M176 34h14" stroke="#1C2833" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Fender back -->
+            <path d="M58 88 Q48 78 44 92" stroke="#38B000" stroke-width="2.5" fill="none"/>
+            <!-- Fender front -->
+            <path d="M202 88 Q210 78 214 92" stroke="#38B000" stroke-width="2.5" fill="none"/>
+            <!-- Rider -->
+            <circle cx="128" cy="20" r="12" fill="#1C2833"/>
+            <circle cx="128" cy="20" r="10" fill="#2D8C00"/>
+            <path d="M128 32 L126 52" stroke="#1C2833" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M126 40 L98 50" stroke="#1C2833" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M127 38 L180 35" stroke="#1C2833" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M126 52 L100 88" stroke="#1C2833" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M126 52 L155 88" stroke="#1C2833" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- Back wheel -->
+          <g class="scooter-wheel-back">
+            <circle cx="65" cy="120" r="26" stroke="#38B000" stroke-width="3.5" fill="none"/>
+            <circle cx="65" cy="120" r="4" fill="#38B000"/>
+            <line x1="65" y1="94" x2="65" y2="146" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="39" y1="120" x2="91" y2="120" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="46" y1="101" x2="84" y2="139" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="84" y1="101" x2="46" y2="139" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+          </g>
+          <!-- Front wheel -->
+          <g class="scooter-wheel-front">
+            <circle cx="215" cy="120" r="26" stroke="#38B000" stroke-width="3.5" fill="none"/>
+            <circle cx="215" cy="120" r="4" fill="#38B000"/>
+            <line x1="215" y1="94" x2="215" y2="146" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="189" y1="120" x2="241" y2="120" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="196" y1="101" x2="234" y2="139" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+            <line x1="234" y1="101" x2="196" y2="139" stroke="#38B000" stroke-width="1.5" opacity="0.4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<svg class="section-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+  <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,20 1440,40 L1440,80 L0,80Z" fill="var(--bg-surface)"/>
+</svg>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Simple Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Four simple steps from prescription to your doorstep. Every order verified by licensed pharmacists.</p>
+    </div>
+    <div class="steps-row reveal-stagger reveal">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Upload or Search</h3>
+        <p>Upload a photo of your prescription or search any medicine by name directly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Pharmacist Verifies</h3>
+        <p>A licensed pharmacist reviews every order for safety - dosage, interactions, everything.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Rider Dispatched</h3>
+        <p>Your order is packed at the nearest partner pharmacy and a rider is assigned in minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Delivered to You</h3>
+        <p>Contactless delivery to your doorstep. Track your rider in real-time on the app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section-sm" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="reveal">
+      <span class="label">Browse</span>
+      <h2 class="section-title">Popular Categories</h2>
+    </div>
+    <div class="categories-scroll reveal-stagger reveal">
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Fever &amp; Pain <span class="category-count">120+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+        Diabetes <span class="category-count">85+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+        Heart &amp; BP <span class="category-count">95+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.3 24.3 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 14.5M14.25 3.104c.251.023.501.05.75.082M19.8 14.5l1.484 4.452A1.125 1.125 0 0120.214 20.5H3.786a1.125 1.125 0 01-1.07-1.548L4.2 14.5"/></svg>
+        Vitamins <span class="category-count">200+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
+        Baby Care <span class="category-count">150+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
+        Skin Care <span class="category-count">180+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+        Personal Hygiene <span class="category-count">110+</span>
+      </div>
+      <div class="category-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        First Aid <span class="category-count">75+</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED MEDICINES -->
+<section id="medicines" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Shop Medicines</span>
+      <h2 class="section-title">Frequently Ordered</h2>
+      <p class="section-subtitle">Genuine medicines from DGDA-approved manufacturers. Every product quality-checked before dispatch.</p>
+    </div>
+    <div class="med-grid reveal-stagger reveal">
+      <div class="med-card">
+        <div class="med-name">Napa Extra 500mg</div>
+        <div class="med-company">Beximco Pharmaceuticals</div>
+        <div class="med-details">
+          <span class="med-pack">10 Tablets / Strip</span>
+          <span class="med-price">৳12</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~30 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+      <div class="med-card">
+        <div class="med-name">Metformin 500mg</div>
+        <div class="med-company">Square Pharmaceuticals</div>
+        <div class="med-details">
+          <span class="med-pack">10 Tablets / Strip</span>
+          <span class="med-price">৳35</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~30 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+      <div class="med-card">
+        <div class="med-name">Omeprazole 20mg</div>
+        <div class="med-company">Incepta Pharmaceuticals</div>
+        <div class="med-details">
+          <span class="med-pack">14 Capsules / Strip</span>
+          <span class="med-price">৳48</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~30 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+      <div class="med-card">
+        <div class="med-name">Cetirizine 10mg</div>
+        <div class="med-company">Renata Limited</div>
+        <div class="med-details">
+          <span class="med-pack">10 Tablets / Strip</span>
+          <span class="med-price">৳25</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~30 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+      <div class="med-card">
+        <div class="med-name">Azithromycin 500mg</div>
+        <div class="med-company">Aristopharma Ltd</div>
+        <div class="med-details">
+          <span class="med-pack">3 Tablets / Pack</span>
+          <span class="med-price">৳120</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~30 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+      <div class="med-card">
+        <div class="med-name">Vitamin D3 2000 IU</div>
+        <div class="med-company">Healthcare Pharmaceuticals</div>
+        <div class="med-details">
+          <span class="med-pack">30 Capsules / Bottle</span>
+          <span class="med-price">৳250</span>
+        </div>
+        <div class="med-delivery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Delivery in ~45 min
+        </div>
+        <button class="btn-cart" type="button">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST & SAFETY -->
+<section id="trust" class="trust-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label" style="color:rgba(255,255,255,0.7)">Your Safety</span>
+      <h2 class="section-title">Why 50,000+ Families Trust MediRun</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.85)">Every medicine verified. Every pharmacist licensed. Every delivery tracked.</p>
+    </div>
+    <div class="trust-grid reveal-stagger reveal">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <h3>100% Genuine</h3>
+        <p>DGDA-verified medicines only. Zero counterfeits, guaranteed.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+        </div>
+        <h3>Licensed Pharmacists</h3>
+        <p>Every prescription reviewed by a registered pharmacist before dispatch.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+        </div>
+        <h3>Cold Chain Delivery</h3>
+        <p>Temperature-sensitive medicines delivered in insulated packaging.</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+        </div>
+        <h3>Easy Returns</h3>
+        <p>Full refund within 7 days. No questions asked on unopened products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section section-sm">
+  <div class="container">
+    <div class="stats-row reveal-stagger reveal">
+      <div class="stat-card">
+        <div class="stat-number" data-target="50000">0</div>
+        <div class="stat-label">Orders Delivered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="30" data-suffix=" min">0</div>
+        <div class="stat-label">Average Delivery</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="4200" data-prefix="">0</div>
+        <div class="stat-label">Medicines Available</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="98" data-suffix="%" data-decimal="5">0</div>
+        <div class="stat-label">On-time Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section-lg" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Testimonials</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Real stories from families across Bangladesh who trust MediRun for their health needs.</p>
+    </div>
+    <div class="reviews-grid reveal-stagger reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">My mother's diabetes medication arrives every month without fail. I no longer have to rush to the pharmacy during work hours. This service is a lifesaver for our family.</p>
+        <div class="testimonial-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Fatema" alt="Fatema Begum" class="testimonial-avatar" width="48" height="48">
+          <div>
+            <div class="testimonial-name">Fatema Begum</div>
+            <div class="testimonial-detail">Mirpur-10, Dhaka · Verified Buyer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">Needed antibiotics at midnight for my daughter's ear infection. MediRun delivered in 25 minutes. At that hour, no pharmacy nearby was open. Can't thank them enough.</p>
+        <div class="testimonial-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Karim" alt="Karim Ahmed" class="testimonial-avatar" width="48" height="48">
+          <div>
+            <div class="testimonial-name">Karim Ahmed</div>
+            <div class="testimonial-detail">Dhanmondi, Dhaka · Verified Buyer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">As a new mom, getting baby care products and my vitamins delivered to my door has been incredibly helpful. Prices are fair and the pharmacist even called to confirm my prescription.</p>
+        <div class="testimonial-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Shirin" alt="Shirin Akter" class="testimonial-avatar" width="48" height="48">
+          <div>
+            <div class="testimonial-name">Shirin Akter</div>
+            <div class="testimonial-detail">Uttara, Dhaka · Verified Buyer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / DOWNLOAD -->
+<section class="section-md cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <span class="label">Get Started</span>
+      <h2 class="section-title">Your Health, <span>Delivered</span></h2>
+      <p class="section-subtitle" style="margin: 0 auto 2rem;">Download the MediRun BD app or order directly from our website. Available in Dhaka, Chattogram, and Sylhet.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="#" class="btn btn-primary">Download App</a>
+        <a href="#medicines" class="btn" style="background:var(--color-accent);color:#fff;">Order on Web</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>MediRun BD</h3>
+        <p>House 4, Road 8, Block C<br>Banani, Dhaka 1213<br>Bangladesh</p>
+        <p class="footer-license">Licensed by Directorate General of Drug Administration (DGDA), Government of Bangladesh. License No: DL/BD-2024/PHR-4721</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#medicines">Fever &amp; Pain</a></li>
+          <li><a href="#medicines">Diabetes</a></li>
+          <li><a href="#medicines">Heart &amp; BP</a></li>
+          <li><a href="#medicines">Vitamins</a></li>
+          <li><a href="#medicines">Baby Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="mailto:support@medirunbd.com">support@medirunbd.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Download</h4>
+        <ul>
+          <li><a href="#">Google Play Store</a></li>
+          <li><a href="#">Apple App Store</a></li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--color-text-dim);margin-top:1rem;">Helpline: <strong style="color:var(--color-primary)">16263</strong></p>
+        <p style="font-size:.82rem;color:var(--color-text-dim);">Available 24/7</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MediRun BD. All rights reserved.</span>
+      <span>Dhaka &middot; Chattogram &middot; Sylhet</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function() {
+  'use strict';
+
+  // Navbar scroll behavior
+  const navbar = document.getElementById('navbar');
+  const hero = document.querySelector('.hero');
+  const backToTop = document.getElementById('backToTop');
+  const navObserver = new IntersectionObserver(
+    ([e]) => {
+      navbar.classList.toggle('scrolled', !e.isIntersecting);
+      backToTop.classList.toggle('visible', !e.isIntersecting);
+    },
+    { threshold: 0.1 }
+  );
+  navObserver.observe(hero);
+
+  // Hamburger toggle
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Back to top
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
+    });
+  });
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Animated counters
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix !== undefined ? el.dataset.prefix : '';
+    const hasDecimal = el.dataset.decimal;
+    const duration = 1800;
+    const start = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      let value = Math.floor(ease * target);
+      if (hasDecimal && progress >= 1) {
+        el.textContent = prefix + target.toLocaleString() + '.' + hasDecimal + suffix;
+      } else {
+        el.textContent = prefix + value.toLocaleString() + suffix;
+      }
+      if (progress < 1) requestAnimationFrame(update);
+      else if (!hasDecimal) el.textContent = prefix + target.toLocaleString() + '+' + suffix;
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+})();
+</script>
+</body>
+</html>

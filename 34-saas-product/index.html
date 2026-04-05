@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowDesk - The All-in-One SaaS Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #635BFF;
+            --primary-dark: #4B44D4;
+            --primary-light: #8B85FF;
+            --secondary: #0A0E27;
+            --accent: #00D4AA;
+            --bg: #0A0E27;
+            --surface: #12173A;
+            --surface-light: #1A2048;
+            --text: #E8E8F0;
+            --text-light: #9090B0;
+            --font-display: 'Manrope', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10,14,39,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 rgba(99,91,255,0.1);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.6rem;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-logo-icon svg { width: 18px; height: 18px; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1.3rem; font-weight: 800; color: #fff;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light);
+            font-size: 0.9rem; font-weight: 500; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: #fff; }
+        .nav-actions { display: flex; align-items: center; gap: 1rem; }
+        .nav-actions a { text-decoration: none; color: var(--text-light); font-size: 0.9rem; font-weight: 500; }
+        .btn-glow {
+            background: var(--primary); color: #fff;
+            padding: 0.6rem 1.5rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+            box-shadow: 0 0 20px rgba(99,91,255,0.3);
+        }
+        .btn-glow:hover {
+            background: var(--primary-light);
+            box-shadow: 0 0 40px rgba(99,91,255,0.5);
+            transform: translateY(-2px);
+        }
+        .btn-ghost {
+            border: 1px solid rgba(255,255,255,0.15); color: #fff;
+            background: transparent; padding: 0.6rem 1.5rem; border-radius: 8px;
+            font-weight: 600; font-size: 0.9rem; text-decoration: none;
+            cursor: pointer; transition: all 0.3s; display: inline-block;
+        }
+        .btn-ghost:hover { border-color: var(--primary); background: rgba(99,91,255,0.1); }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 26px; height: 2px; background: #fff; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(10,14,39,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display); font-size: 1.3rem;
+            text-decoration: none; color: #fff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            padding: 140px 2rem 80px; overflow: hidden;
+        }
+
+        /* Animated mesh gradient nebula */
+        .mesh-bg {
+            position: absolute; inset: 0; z-index: 0;
+            overflow: hidden;
+        }
+        .mesh-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.5;
+            animation: blobFloat 12s ease-in-out infinite;
+        }
+        .mesh-blob:nth-child(1) {
+            width: 600px; height: 600px;
+            background: #635BFF;
+            top: -10%; left: -5%;
+            animation-delay: 0s;
+        }
+        .mesh-blob:nth-child(2) {
+            width: 500px; height: 500px;
+            background: #00D4AA;
+            top: 20%; right: -10%;
+            animation-delay: -4s;
+            animation-duration: 15s;
+        }
+        .mesh-blob:nth-child(3) {
+            width: 400px; height: 400px;
+            background: #FF6B8A;
+            bottom: -5%; left: 30%;
+            animation-delay: -8s;
+            animation-duration: 18s;
+        }
+        .mesh-blob:nth-child(4) {
+            width: 350px; height: 350px;
+            background: #FFD93D;
+            top: 50%; left: 10%;
+            animation-delay: -2s;
+            animation-duration: 14s;
+            opacity: 0.3;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(40px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(30px, 40px) scale(1.05); }
+        }
+
+        /* Grid overlay */
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(99,91,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99,91,255,0.04) 1px, transparent 1px);
+            background-size: 80px 80px;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 900px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(99,91,255,0.12); border: 1px solid rgba(99,91,255,0.25);
+            padding: 0.4rem 1.2rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600; color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            opacity: 0; animation: fadeDown 0.8s 0.2s forwards;
+        }
+        .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.5vw, 4rem);
+            font-weight: 800; color: #fff;
+            line-height: 1.1; margin-bottom: 1rem;
+            opacity: 0; animation: fadeDown 0.8s 0.3s forwards;
+        }
+        .hero-content h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-content .hero-desc {
+            color: var(--text-light); font-size: 1.15rem;
+            max-width: 600px; margin: 0 auto 2rem;
+            opacity: 0; animation: fadeDown 0.8s 0.5s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            margin-bottom: 1rem;
+            opacity: 0; animation: fadeDown 0.8s 0.7s forwards;
+        }
+        .hero-social-proof {
+            display: flex; align-items: center; gap: 1rem; justify-content: center;
+            margin-bottom: 3rem;
+            opacity: 0; animation: fadeDown 0.8s 0.9s forwards;
+        }
+        .avatar-stack { display: flex; }
+        .avatar-stack img {
+            width: 32px; height: 32px; border-radius: 50%;
+            border: 2px solid var(--bg); margin-left: -8px;
+        }
+        .avatar-stack img:first-child { margin-left: 0; }
+        .social-text { color: var(--text-light); font-size: 0.85rem; }
+        .social-text strong { color: #fff; }
+
+        /* 3D Dashboard Mockup */
+        .dashboard-perspective {
+            perspective: 1200px;
+            max-width: 900px; margin: 0 auto;
+            opacity: 0; animation: fadeDown 0.8s 1.1s forwards;
+        }
+        .dashboard-mock {
+            background: var(--surface);
+            border: 1px solid rgba(99,91,255,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            transform: rotateX(12deg);
+            transform-origin: center bottom;
+            box-shadow:
+                0 40px 80px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(99,91,255,0.1),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: transform 0.5s ease;
+        }
+        .dashboard-mock:hover { transform: rotateX(2deg); }
+        .dash-header {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.2rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dash-dot.red { background: #FF5F56; }
+        .dash-dot.yellow { background: #FFBD2E; }
+        .dash-dot.green { background: #27C93F; }
+        .dash-title {
+            margin-left: auto;
+            font-size: 0.75rem; color: var(--text-light);
+        }
+        .dash-body { padding: 1.5rem; }
+        .dash-stats {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .dash-stat {
+            background: var(--surface-light);
+            border-radius: 8px; padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .dash-stat .label { font-size: 0.7rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; }
+        .dash-stat .value {
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 800; color: #fff;
+            margin-top: 0.3rem;
+        }
+        .dash-stat .change {
+            font-size: 0.7rem; font-weight: 600; margin-top: 0.2rem;
+        }
+        .dash-stat .change.up { color: var(--accent); }
+        .dash-stat .change.down { color: #FF6B8A; }
+        /* Mini chart bars inside dashboard */
+        .dash-chart {
+            background: var(--surface-light);
+            border-radius: 8px; padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.04);
+            height: 120px;
+            display: flex; align-items: flex-end; gap: 4px;
+        }
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            border-radius: 3px 3px 0 0;
+            min-height: 8px;
+            animation: barGrow 1.5s ease forwards;
+            transform-origin: bottom;
+            opacity: 0;
+        }
+        @keyframes barGrow {
+            from { transform: scaleY(0); opacity: 0; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .section-lg { padding: 8rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800; color: #fff; margin-bottom: 0.5rem;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 1rem; margin-bottom: 3rem; }
+        .text-center { text-align: center; }
+
+        /* FEATURES */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(99,91,255,0.15);
+        }
+        .feature-icon {
+            width: 48px; height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(99,91,255,0.15), rgba(0,212,170,0.1));
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem; font-size: 1.3rem;
+        }
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 700; color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .feature-card p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* INTEGRATIONS */
+        .integration-logos {
+            display: flex; gap: 2rem; justify-content: center;
+            flex-wrap: wrap; align-items: center;
+        }
+        .integ-logo {
+            width: 80px; height: 80px;
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 0.65rem; font-weight: 700;
+            color: var(--text-light); text-align: center;
+            transition: all 0.3s;
+        }
+        .integ-logo:hover { border-color: var(--primary); transform: translateY(-4px); }
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s;
+        }
+        .pricing-card.featured {
+            border-color: var(--primary);
+            background: linear-gradient(180deg, rgba(99,91,255,0.08) 0%, var(--surface) 100%);
+            transform: scale(1.03);
+            box-shadow: 0 0 40px rgba(99,91,255,0.15);
+        }
+        .pricing-label {
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+            font-weight: 700; color: var(--primary-light); margin-bottom: 0.5rem;
+        }
+        .pricing-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem; font-weight: 800; color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .pricing-price {
+            font-family: var(--font-display);
+            font-size: 2.5rem; font-weight: 800; color: #fff;
+        }
+        .pricing-price span { font-size: 0.9rem; font-weight: 400; color: var(--text-light); }
+        .pricing-features {
+            list-style: none; margin: 1.5rem 0;
+        }
+        .pricing-features li {
+            padding: 0.4rem 0;
+            color: var(--text-light); font-size: 0.9rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .pricing-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+
+        /* TESTIMONIALS */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .testi-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; padding: 2rem;
+        }
+        .testi-card .stars { color: #FFD93D; margin-bottom: 1rem; }
+        .testi-card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem; font-style: italic; }
+        .testi-author { display: flex; align-items: center; gap: 1rem; }
+        .testi-author img { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-light); }
+        .testi-author strong { color: #fff; font-size: 0.9rem; display: block; }
+        .testi-author span { color: var(--text-light); font-size: 0.8rem; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #4B44D4 50%, var(--surface) 100%);
+            padding: 5rem 2rem; text-align: center;
+            border-radius: 24px; margin: 2rem;
+            position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(0,212,170,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255,107,138,0.1) 0%, transparent 50%);
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800; color: #fff;
+            margin-bottom: 1rem; position: relative;
+        }
+        .cta-section p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; position: relative; }
+
+        /* FOOTER */
+        .footer {
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 { font-family: var(--font-display); color: #fff; font-size: 1rem; margin-bottom: 1rem; }
+        .footer p, .footer a {
+            color: var(--text-light); font-size: 0.85rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary-light); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            color: var(--text-light); font-size: 0.8rem;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+            .pricing-card.featured { transform: none; }
+            .dash-stats { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions { display: none; }
+            .hamburger { display: flex; }
+            .features-grid { grid-template-columns: 1fr; }
+            .dash-stats { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero { padding: 120px 1.5rem 60px; }
+            .cta-section { margin: 1rem; padding: 3rem 1.5rem; border-radius: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .mesh-blob { animation: none; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-icon">
+                <svg viewBox="0 0 18 18" fill="none"><path d="M3 6L9 2L15 6V12L9 16L3 12V6Z" stroke="#fff" stroke-width="1.5"/><circle cx="9" cy="9" r="2" fill="#fff"/></svg>
+            </div>
+            <span>FlowDesk</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#">Sign In</a>
+            <a href="#" class="btn-glow">Start Free Trial</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#" class="btn-glow" style="margin-top:1rem;">Start Free Trial</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="mesh-bg">
+            <div class="mesh-blob"></div>
+            <div class="mesh-blob"></div>
+            <div class="mesh-blob"></div>
+            <div class="mesh-blob"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Now in Public Beta - Free for 14 days
+            </div>
+            <h1>One Dashboard to<br><span class="gradient-text">Run Everything</span></h1>
+            <p class="hero-desc">FlowDesk unifies your analytics, projects, and team communication in a single, beautifully designed SaaS platform.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-glow" style="padding: 0.8rem 2rem;">Start Free Trial →</a>
+                <a href="#" class="btn-ghost">Watch Demo</a>
+            </div>
+            <div class="hero-social-proof">
+                <div class="avatar-stack">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Tanvir" alt width="32" height="32">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Nadia" alt width="32" height="32">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Hasan" alt width="32" height="32">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Priya" alt width="32" height="32">
+                </div>
+                <span class="social-text"><strong>2,400+</strong> teams already using FlowDesk</span>
+            </div>
+
+            <!-- 3D Dashboard -->
+            <div class="dashboard-perspective">
+                <div class="dashboard-mock" id="dashMock">
+                    <div class="dash-header">
+                        <span class="dash-dot red"></span>
+                        <span class="dash-dot yellow"></span>
+                        <span class="dash-dot green"></span>
+                        <span class="dash-title">FlowDesk - Dashboard Overview</span>
+                    </div>
+                    <div class="dash-body">
+                        <div class="dash-stats">
+                            <div class="dash-stat">
+                                <div class="label">Revenue</div>
+                                <div class="value">$48.2K</div>
+                                <div class="change up">↑ 12.4%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <div class="label">Users</div>
+                                <div class="value">3,847</div>
+                                <div class="change up">↑ 8.1%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <div class="label">Tasks Done</div>
+                                <div class="value">1,294</div>
+                                <div class="change up">↑ 23%</div>
+                            </div>
+                            <div class="dash-stat">
+                                <div class="label">Churn</div>
+                                <div class="value">2.1%</div>
+                                <div class="change down">↓ 0.3%</div>
+                            </div>
+                        </div>
+                        <div class="dash-chart" id="dashChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section-lg" id="features">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Everything You Need, Nothing You Don't</h2>
+            <p class="section-subtitle text-center reveal">Built for startup speed with enterprise-grade depth</p>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-chart-column"></i></div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Live dashboards with custom KPIs. Track revenue, churn, MRR, and 50+ metrics in real time.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Project Management</h3>
+                    <p>Kanban boards, Gantt charts, and task lists. Assign, track, and ship with your entire team.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-comment"></i></div>
+                    <h3>Team Chat</h3>
+                    <p>Threaded conversations, file sharing, and @mentions. No more switching to Slack.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-link"></i></div>
+                    <h3>100+ Integrations</h3>
+                    <p>Connect Stripe, GitHub, Notion, Figma, and more. Two-click setup, real-time sync.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Enterprise Security</h3>
+                    <p>SOC 2 compliant. SSO, 2FA, role-based access, and encrypted data at rest and in transit.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                    <h3>AI Copilot</h3>
+                    <p>Summarize meetings, auto-assign tasks, predict bottlenecks. AI that works in the background.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTEGRATIONS -->
+    <section class="section" id="integrations" style="border-top: 1px solid rgba(255,255,255,0.04);">
+        <div class="container text-center">
+            <h2 class="section-title reveal">Connects With Your Stack</h2>
+            <p class="section-subtitle reveal">100+ integrations. Two clicks to set up.</p>
+            <div class="integration-logos reveal">
+                <div class="integ-logo">Stripe</div>
+                <div class="integ-logo">GitHub</div>
+                <div class="integ-logo">Slack</div>
+                <div class="integ-logo">Notion</div>
+                <div class="integ-logo">Figma</div>
+                <div class="integ-logo">Linear</div>
+                <div class="integ-logo">Jira</div>
+                <div class="integ-logo">Zapier</div>
+                <div class="integ-logo">Google</div>
+                <div class="integ-logo">AWS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section-lg" id="pricing">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle text-center reveal">Start free. Scale as you grow. No hidden fees.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-label">Starter</div>
+                    <h3>For individuals</h3>
+                    <div class="pricing-price">$0<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Up to 3 projects</li>
+                        <li>Basic analytics</li>
+                        <li>5 GB storage</li>
+                        <li>Community support</li>
+                    </ul>
+                    <a href="#" class="btn-ghost" style="width:100%; text-align:center;">Get Started</a>
+                </div>
+                <div class="pricing-card featured reveal">
+                    <div class="pricing-label">Pro - Most Popular</div>
+                    <h3>For growing teams</h3>
+                    <div class="pricing-price">$19<span>/user/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Unlimited projects</li>
+                        <li>Advanced analytics + AI</li>
+                        <li>100 GB storage</li>
+                        <li>Priority support</li>
+                        <li>Team chat + video</li>
+                        <li>100+ integrations</li>
+                    </ul>
+                    <a href="#" class="btn-glow" style="width:100%; text-align:center;">Start Free Trial</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <div class="pricing-label">Enterprise</div>
+                    <h3>For large orgs</h3>
+                    <div class="pricing-price">Custom</div>
+                    <ul class="pricing-features">
+                        <li>Everything in Pro</li>
+                        <li>SSO + SAML</li>
+                        <li>Unlimited storage</li>
+                        <li>Dedicated CSM</li>
+                        <li>Custom SLA</li>
+                        <li>On-prem option</li>
+                    </ul>
+                    <a href="#" class="btn-ghost" style="width:100%; text-align:center;">Talk to Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="reviews" style="border-top: 1px solid rgba(255,255,255,0.04);">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Loved by Teams Worldwide</h2>
+            <p class="section-subtitle text-center reveal">From startups to enterprises</p>
+            <div class="testi-grid">
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"FlowDesk replaced 4 different tools for us. Analytics, project management, and chat - all in one beautiful dashboard."</p>
+                    <div class="testi-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Imran" alt="Imran" width="40" height="40">
+                        <div><strong>Imran Khan</strong><span>CTO, DataVerse BD</span></div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"The AI copilot feature alone saves our team 10 hours per week. It auto-summarizes standups and predicts delays."</p>
+                    <div class="testi-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Sabina" alt="Sabina" width="40" height="40">
+                        <div><strong>Sabina Yasmin</strong><span>PM, Rocket SaaS</span></div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Clean UI, fast, and the Stripe integration gives us real-time revenue on the same screen as our sprint board."</p>
+                    <div class="testi-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Arif" alt="Arif" width="40" height="40">
+                        <div><strong>Arif Rahman</strong><span>Founder, ShipFast</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="cta-section reveal">
+            <h2>Ready to Unify Your Workflow?</h2>
+            <p>Join 2,400+ teams. Free 14-day trial, no credit card required.</p>
+            <a href="#" class="btn-glow" style="position:relative; padding: 0.8rem 2.5rem; font-size: 1rem;">Start Free Trial →</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>FlowDesk</h4>
+                <p>The all-in-one SaaS dashboard for modern teams. Built with love for people who ship.</p>
+                <p style="margin-top: 1rem;">© 2024 FlowDesk Inc.</p>
+            </div>
+            <div>
+                <h4>Product</h4>
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">Integrations</a>
+                <a href="#">Changelog</a>
+                <a href="#">API Docs</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">Status</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SOC 2 Compliant · GDPR Ready · 99.99% Uptime SLA
+        </div>
+    </footer>
+
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.05 }).observe(hero);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Dashboard chart bars
+        const dashChart = document.getElementById('dashChart');
+        const barHeights = [35, 55, 45, 70, 60, 85, 50, 75, 65, 90, 55, 80, 45, 95, 70, 60, 85, 50, 75, 65, 45, 80, 55, 90];
+        barHeights.forEach((h, i) => {
+            const bar = document.createElement('div');
+            bar.className = 'chart-bar';
+            bar.style.height = h + '%';
+            bar.style.animationDelay = (1.2 + i * 0.05) + 's';
+            if (h > 75) bar.style.background = 'linear-gradient(180deg, var(--accent), #009977)';
+            dashChart.appendChild(bar);
+        });
+
+        // Scroll reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    </script>
+</body>
+</html>

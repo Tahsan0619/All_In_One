@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSentinel BD - Your Digital Fortress</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00FF41;
+            --primary-dim: rgba(0,255,65,0.15);
+            --secondary: #0D0D0D;
+            --accent: #FF0033;
+            --bg: #0A0A0A;
+            --surface: #111111;
+            --surface-light: #1A1A1A;
+            --text: #B0FFB0;
+            --text-dim: #4A7A4A;
+            --font-display: 'Chakra Petch', sans-serif;
+            --font-body: 'Fira Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            background: transparent; transition: all 0.4s;
+            border-bottom: 1px solid transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(15px);
+            border-bottom-color: rgba(0,255,65,0.15);
+            box-shadow: 0 0 20px rgba(0,255,65,0.05);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.6rem;
+            text-decoration: none;
+        }
+        .nav-logo svg { width: 32px; height: 32px; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700; color: var(--primary);
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-dim);
+            font-size: 0.8rem; font-weight: 500; letter-spacing: 0.5px;
+            transition: color 0.3s; text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-green {
+            background: transparent; color: var(--primary);
+            border: 1px solid var(--primary); padding: 0.5rem 1.2rem;
+            border-radius: 4px; font-family: var(--font-display);
+            font-weight: 600; font-size: 0.75rem; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px;
+            transition: all 0.3s; cursor: pointer;
+        }
+        .btn-green:hover {
+            background: var(--primary); color: var(--bg);
+            box-shadow: 0 0 25px rgba(0,255,65,0.3);
+        }
+        .btn-green-fill {
+            background: var(--primary); color: var(--bg);
+            border: 1px solid var(--primary); padding: 0.55rem 1.3rem;
+            border-radius: 4px; font-family: var(--font-display);
+            font-weight: 700; font-size: 0.75rem; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 2px;
+            transition: all 0.3s; cursor: pointer; display: inline-block;
+        }
+        .btn-green-fill:hover {
+            box-shadow: 0 0 30px rgba(0,255,65,0.4);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--primary); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(10,10,10,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display); font-size: 0.9rem;
+            text-decoration: none; color: var(--primary);
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        #matrixCanvas {
+            position: absolute; inset: 0; z-index: 0;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; padding: 2rem;
+        }
+        .shield-container {
+            width: 120px; height: 140px;
+            margin: 0 auto 2rem;
+            opacity: 0; animation: shieldIn 2s 0.5s forwards;
+        }
+        .shield-container svg { width: 100%; height: 100%; }
+        .shield-path {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: drawShield 2s 0.5s forwards;
+        }
+        @keyframes drawShield { to { stroke-dashoffset: 0; } }
+        @keyframes shieldIn { to { opacity: 1; } }
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700; color: var(--primary);
+            letter-spacing: 6px; text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(0,255,65,0.3);
+            margin-bottom: 1rem;
+            opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+        }
+        .hero-content .hero-sub {
+            color: var(--text); font-size: 1.05rem;
+            max-width: 550px; margin: 0 auto 2rem;
+            opacity: 0; animation: fadeUp 0.8s 1.8s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            margin-bottom: 3rem;
+            opacity: 0; animation: fadeUp 0.8s 2.1s forwards;
+        }
+        .threat-counter-hero {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem; color: var(--text-dim);
+            opacity: 0; animation: fadeUp 0.8s 2.4s forwards;
+        }
+        .threat-counter-hero .count {
+            color: var(--primary); font-weight: 700;
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(0,255,65,0.5);
+        }
+        .breach-flash {
+            position: fixed; inset: 0; z-index: 9999;
+            pointer-events: none; opacity: 0;
+            border: 3px solid var(--accent);
+            transition: opacity 0.1s;
+        }
+        .breach-flash.active { opacity: 0.4; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-weight: 700; color: var(--primary);
+            letter-spacing: 4px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            color: var(--text-dim); font-size: 0.95rem;
+            margin-bottom: 3rem;
+        }
+        .text-center { text-align: center; }
+        .green-line {
+            width: 60px; height: 1px;
+            background: var(--primary);
+            box-shadow: 0 0 8px rgba(0,255,65,0.5);
+            margin: 0 auto 1.5rem;
+        }
+
+        /* THREAT DASHBOARD */
+        .dashboard-section {
+            background: var(--secondary);
+            border: 1px solid rgba(0,255,65,0.08);
+            border-radius: 8px; padding: 2rem;
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 2rem; align-items: start;
+        }
+        .dash-map {
+            position: relative;
+            background: var(--bg);
+            border: 1px solid rgba(0,255,65,0.1);
+            border-radius: 6px;
+            padding: 1.5rem;
+            min-height: 280px;
+        }
+        .dash-map-title {
+            font-family: var(--font-display);
+            font-size: 0.65rem; color: var(--text-dim);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .map-svg-container { text-align: center; }
+        .map-svg-container svg { max-width: 100%; height: auto; }
+        .attack-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; r: 3; }
+            50% { opacity: 1; r: 5; }
+        }
+        .dash-right { display: flex; flex-direction: column; gap: 1rem; }
+        .dash-metrics {
+            display: grid; grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .dash-metric {
+            background: var(--bg);
+            border: 1px solid rgba(0,255,65,0.08);
+            border-radius: 6px; padding: 1rem;
+            text-align: center;
+        }
+        .dash-metric .num {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem; font-weight: 700; color: var(--primary);
+            text-shadow: 0 0 8px rgba(0,255,65,0.3);
+        }
+        .dash-metric .lbl {
+            font-size: 0.65rem; color: var(--text-dim);
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-top: 0.2rem;
+        }
+        .threat-feed {
+            background: var(--bg);
+            border: 1px solid rgba(0,255,65,0.08);
+            border-radius: 6px; padding: 1rem;
+            font-family: 'Courier New', monospace; font-size: 0.72rem;
+            max-height: 160px; overflow: hidden;
+            position: relative;
+        }
+        .threat-feed-title {
+            font-family: var(--font-display);
+            font-size: 0.6rem; color: var(--text-dim);
+            letter-spacing: 2px; margin-bottom: 0.5rem; text-transform: uppercase;
+        }
+        .feed-line {
+            color: var(--text-dim); line-height: 1.8;
+            white-space: nowrap; overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .feed-line .time { color: var(--text-dim); }
+        .feed-line .blocked { color: var(--primary); }
+        .feed-line .breach { color: var(--accent); }
+        .feed-line .neutral { color: #FFD700; }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid; gap: 1.5rem;
+        }
+        .service-block {
+            display: grid; grid-template-columns: 80px 1fr;
+            gap: 1.5rem;
+            background: var(--surface);
+            border: 1px solid rgba(0,255,65,0.06);
+            border-left: 2px solid var(--primary);
+            border-radius: 6px; padding: 2rem;
+            transition: all 0.3s;
+        }
+        .service-block:hover {
+            border-left-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0,255,65,0.05);
+            transform: translateX(4px);
+        }
+        .service-icon {
+            width: 60px; height: 60px;
+            background: rgba(0,255,65,0.05);
+            border: 1px solid rgba(0,255,65,0.15);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .service-block h3 {
+            font-family: var(--font-display);
+            font-size: 0.9rem; color: var(--primary);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .service-block p { color: var(--text-dim); font-size: 0.9rem; }
+        .service-link {
+            color: var(--primary); text-decoration: none;
+            font-size: 0.8rem; font-weight: 600;
+            display: inline-block; margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        .service-link:hover { letter-spacing: 1px; }
+
+        /* INDUSTRIES */
+        .ind-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .ind-card {
+            background: var(--surface);
+            border: 1px solid rgba(0,255,65,0.06);
+            border-radius: 6px; padding: 2rem; text-align: center;
+            transition: all 0.3s;
+        }
+        .ind-card:hover {
+            border-color: rgba(0,255,65,0.2);
+            transform: translateY(-4px);
+        }
+        .ind-card svg { width: 40px; height: 40px; margin-bottom: 1rem; }
+        .ind-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.7rem; color: var(--primary);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .ind-card p { color: var(--text-dim); font-size: 0.82rem; }
+
+        /* CASE STUDY */
+        .case-study {
+            background: var(--surface);
+            border: 1px solid rgba(0,255,65,0.12);
+            border-radius: 8px; padding: 2.5rem;
+            position: relative; overflow: hidden;
+        }
+        .case-study::before {
+            content: 'CLASSIFIED';
+            position: absolute; top: 1rem; right: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 0.6rem; color: var(--accent);
+            letter-spacing: 3px; text-transform: uppercase;
+            border: 1px solid var(--accent);
+            padding: 0.2rem 0.6rem; border-radius: 3px;
+        }
+        .case-badge {
+            display: inline-block;
+            background: rgba(255,0,51,0.1);
+            border: 1px solid rgba(255,0,51,0.2);
+            color: var(--accent);
+            font-family: var(--font-display);
+            font-size: 0.6rem; letter-spacing: 2px;
+            padding: 0.25rem 0.8rem; border-radius: 3px;
+            text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .case-study h3 {
+            font-family: var(--font-display);
+            font-size: 1rem; color: var(--primary);
+            letter-spacing: 1px; margin-bottom: 1rem;
+        }
+        .case-study p { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.8rem; }
+        .redacted {
+            background: var(--primary);
+            color: var(--primary);
+            border-radius: 2px;
+            padding: 0 0.4rem;
+            user-select: none;
+        }
+        .case-timeline {
+            display: flex; gap: 2rem; margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .case-timeline-item {
+            display: flex; flex-direction: column;
+        }
+        .case-timeline-item .label {
+            font-family: var(--font-display);
+            font-size: 0.6rem; color: var(--text-dim);
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .case-timeline-item .value {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem; color: var(--primary);
+        }
+
+        /* TRUST BAR */
+        .trust-bar {
+            display: flex; align-items: center; justify-content: center;
+            gap: 3rem; flex-wrap: wrap;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid rgba(0,255,65,0.06);
+            border-bottom: 1px solid rgba(0,255,65,0.06);
+        }
+        .trust-item {
+            font-family: var(--font-display);
+            font-size: 0.65rem; color: var(--text-dim);
+            letter-spacing: 2px; text-transform: uppercase;
+            display: flex; align-items: center; gap: 0.5rem;
+            transition: color 0.3s;
+        }
+        .trust-item:hover { color: var(--primary); }
+        .trust-sep { width: 1px; height: 20px; background: rgba(0,255,65,0.15); }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid rgba(0,255,65,0.08);
+            border-radius: 8px;
+            padding: 4rem 2rem;
+            max-width: 900px; margin: 0 auto;
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--primary); letter-spacing: 3px;
+            text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .cta-section p { color: var(--text-dim); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .cta-small { font-size: 0.8rem; color: var(--text-dim); margin-top: 1rem; display: block; }
+
+        /* FOOTER */
+        .footer {
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(0,255,65,0.06);
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 {
+            font-family: var(--font-display);
+            color: var(--primary); font-size: 0.6rem;
+            letter-spacing: 3px; text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .footer p, .footer a {
+            color: var(--text-dim); font-size: 0.85rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.03);
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 1rem;
+            font-size: 0.75rem; color: var(--text-dim);
+        }
+        .pgp-link {
+            color: var(--primary); font-family: 'Courier New', monospace;
+            font-size: 0.7rem; text-decoration: none;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .dashboard-section { grid-template-columns: 1fr; }
+            .ind-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions { display: none; }
+            .hamburger { display: flex; }
+            .ind-grid { grid-template-columns: 1fr; }
+            .dash-metrics { grid-template-columns: 1fr; }
+            .service-block { grid-template-columns: 1fr; }
+            .case-timeline { flex-direction: column; gap: 1rem; }
+            .trust-bar { gap: 1.5rem; }
+            .trust-sep { display: none; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            #matrixCanvas { display: none; }
+            .shield-path { stroke-dashoffset: 0; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <div class="breach-flash" id="breachFlash"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L4 8v8c0 8 5.3 15.2 12 17 6.7-1.8 12-9 12-17V8L16 2z" stroke="#00FF41" stroke-width="1.5" fill="none"/>
+                <path d="M12 16l3 3 6-6" stroke="#00FF41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>CyberSentinel</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#industries">Industries</a></li>
+            <li><a href="#dashboard">Threat Intel</a></li>
+            <li><a href="#case-study">Resources</a></li>
+        </ul>
+        <div class="nav-actions" style="display:flex;gap:1rem;align-items:center;">
+            <a href="#" class="btn-green">Get Free Audit</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#dashboard">Threat Intel</a>
+        <a href="#case-study">Resources</a>
+        <a href="#" class="btn-green" style="margin-top:1rem;">Get Free Audit</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <canvas id="matrixCanvas"></canvas>
+        <div class="hero-content">
+            <div class="shield-container">
+                <svg viewBox="0 0 120 140" fill="none">
+                    <path class="shield-path" d="M60 5L10 28v32c0 36 21.3 68.4 50 76 28.7-7.6 50-40 50-76V28L60 5z" stroke="#00FF41" stroke-width="2" fill="rgba(0,255,65,0.03)"/>
+                    <path class="shield-path" d="M45 70l12 12 24-24" stroke="#00FF41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:80;stroke-dashoffset:80;animation:drawShield 1.5s 1.5s forwards"/>
+                </svg>
+            </div>
+            <h1>Your Digital Fortress</h1>
+            <p class="hero-sub">24/7 Managed Security, Penetration Testing &amp; Compliance for Bangladesh's Digital Economy</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-green-fill">Schedule Free Audit</a>
+                <a href="#" class="btn-green">View Threat Report</a>
+            </div>
+            <div class="threat-counter-hero">
+                <span class="count" id="heroThreatCount">237</span> threats blocked today
+            </div>
+        </div>
+    </section>
+
+    <!-- THREAT DASHBOARD -->
+    <section class="section" id="dashboard">
+        <div class="container">
+            <div class="text-center">
+                <div class="green-line reveal"></div>
+                <h2 class="section-title reveal">LIVE THREAT DASHBOARD</h2>
+                <p class="section-subtitle reveal">Real-time security operations center - monitoring Bangladesh's digital perimeter</p>
+            </div>
+            <div class="dashboard-section reveal">
+                <div class="dash-map">
+                    <div class="dash-map-title">Global Attack Origins → Bangladesh</div>
+                    <div class="map-svg-container">
+                        <svg viewBox="0 0 500 250" fill="none">
+                            <!-- Simplified world outline -->
+                            <rect x="0" y="0" width="500" height="250" fill="none"/>
+                            <!-- Grid -->
+                            <line x1="0" y1="62" x2="500" y2="62" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <line x1="0" y1="125" x2="500" y2="125" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <line x1="0" y1="187" x2="500" y2="187" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <line x1="125" y1="0" x2="125" y2="250" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <line x1="250" y1="0" x2="250" y2="250" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <line x1="375" y1="0" x2="375" y2="250" stroke="rgba(0,255,65,0.03)" stroke-width="0.5"/>
+                            <!-- Bangladesh (target) -->
+                            <circle cx="370" cy="115" r="6" fill="rgba(0,255,65,0.2)" stroke="#00FF41" stroke-width="1"/>
+                            <circle cx="370" cy="115" r="12" fill="none" stroke="#00FF41" stroke-width="0.5" opacity="0.3">
+                                <animate attributeName="r" values="12;20;12" dur="2s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <text x="370" y="135" fill="#00FF41" font-size="8" text-anchor="middle" font-family="Chakra Petch">BD</text>
+                            <!-- Attack origins with lines -->
+                            <circle cx="130" cy="90" r="3" fill="#FF0033" class="attack-dot" style="animation-delay:0s"/>
+                            <line x1="130" y1="90" x2="370" y2="115" stroke="#FF0033" stroke-width="0.5" opacity="0.2" stroke-dasharray="4,4"/>
+                            <circle cx="260" cy="80" r="3" fill="#FF0033" class="attack-dot" style="animation-delay:0.5s"/>
+                            <line x1="260" y1="80" x2="370" y2="115" stroke="#FF0033" stroke-width="0.5" opacity="0.2" stroke-dasharray="4,4"/>
+                            <circle cx="420" cy="80" r="3" fill="#FF0033" class="attack-dot" style="animation-delay:1s"/>
+                            <line x1="420" y1="80" x2="370" y2="115" stroke="#FF0033" stroke-width="0.5" opacity="0.2" stroke-dasharray="4,4"/>
+                            <circle cx="300" cy="130" r="3" fill="#FF0033" class="attack-dot" style="animation-delay:1.5s"/>
+                            <line x1="300" y1="130" x2="370" y2="115" stroke="#FF0033" stroke-width="0.5" opacity="0.2" stroke-dasharray="4,4"/>
+                            <circle cx="80" cy="150" r="3" fill="#FF0033" class="attack-dot" style="animation-delay:0.8s"/>
+                            <line x1="80" y1="150" x2="370" y2="115" stroke="#FF0033" stroke-width="0.5" opacity="0.2" stroke-dasharray="4,4"/>
+                            <!-- Labels -->
+                            <text x="130" y="85" fill="#FF0033" font-size="6" text-anchor="middle" font-family="monospace">USA</text>
+                            <text x="260" y="75" fill="#FF0033" font-size="6" text-anchor="middle" font-family="monospace">RU</text>
+                            <text x="420" y="75" fill="#FF0033" font-size="6" text-anchor="middle" font-family="monospace">CN</text>
+                            <text x="300" y="145" fill="#FF0033" font-size="6" text-anchor="middle" font-family="monospace">IR</text>
+                            <text x="80" y="145" fill="#FF0033" font-size="6" text-anchor="middle" font-family="monospace">BR</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="dash-right">
+                    <div class="dash-metrics">
+                        <div class="dash-metric">
+                            <div class="num" data-target="99.97">0</div>
+                            <div class="lbl">Uptime %</div>
+                        </div>
+                        <div class="dash-metric">
+                            <div class="num">&lt; 4</div>
+                            <div class="lbl">Min Response</div>
+                        </div>
+                        <div class="dash-metric">
+                            <div class="num" data-target="23000">0</div>
+                            <div class="lbl">Threats/Mo</div>
+                        </div>
+                    </div>
+                    <div class="threat-feed">
+                        <div class="threat-feed-title">Live Threat Feed</div>
+                        <div id="threatFeed">
+                            <div class="feed-line"><span class="time">[14:23:01]</span> <span class="blocked">BLOCKED</span> SQL injection from 103.42.x.x</div>
+                            <div class="feed-line"><span class="time">[14:22:58]</span> <span class="blocked">BLOCKED</span> DDoS attempt - 12K req/s</div>
+                            <div class="feed-line"><span class="time">[14:22:45]</span> <span class="breach">DETECTED</span> Brute force on SSH port</div>
+                            <div class="feed-line"><span class="time">[14:22:44]</span> <span class="neutral">NEUTRALIZED</span> Threat contained</div>
+                            <div class="feed-line"><span class="time">[14:22:30]</span> <span class="blocked">BLOCKED</span> Phishing URL filter triggered</div>
+                            <div class="feed-line"><span class="time">[14:22:18]</span> <span class="blocked">BLOCKED</span> Malware payload intercepted</div>
+                            <div class="feed-line"><span class="time">[14:22:05]</span> <span class="blocked">BLOCKED</span> XSS attempt on web app</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="text-center">
+                <div class="green-line reveal"></div>
+                <h2 class="section-title reveal">OUR SERVICES</h2>
+                <p class="section-subtitle reveal">Military-grade security for Bangladesh's critical infrastructure</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-block reveal">
+                    <div class="service-icon"><i class="fas fa-shield-halved"></i></div>
+                    <div>
+                        <h3>Penetration Testing</h3>
+                        <p>Offensive security testing that simulates real-world attacks. Our OSCP-certified team finds vulnerabilities before hackers do. Web apps, networks, APIs, and mobile - we test it all.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="service-block reveal">
+                    <div class="service-icon"><i class="fas fa-shield"></i></div>
+                    <div>
+                        <h3>Managed SOC (24/7)</h3>
+                        <p>Round-the-clock security operations center staffed by threat analysts. Real-time monitoring, incident response in under 4 minutes, and monthly threat reports for your board.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="service-block reveal">
+                    <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div>
+                        <h3>Compliance &amp; Audit</h3>
+                        <p>BFIU compliance for banks, PCI-DSS for payment processors, ISO 27001 certification support. We handle the paperwork and implementations so you pass every audit.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDUSTRIES -->
+    <section class="section" id="industries">
+        <div class="container">
+            <div class="text-center">
+                <div class="green-line reveal"></div>
+                <h2 class="section-title reveal">INDUSTRIES WE PROTECT</h2>
+                <p class="section-subtitle reveal">Specialized security solutions for Bangladesh's critical sectors</p>
+            </div>
+            <div class="ind-grid">
+                <div class="ind-card reveal">
+                    <svg viewBox="0 0 40 40" fill="none"><rect x="8" y="16" width="24" height="18" rx="2" stroke="#00FF41" stroke-width="1.5"/><path d="M14 16V10a6 6 0 0 1 12 0v6" stroke="#00FF41" stroke-width="1.5"/><rect x="16" y="22" width="8" height="6" rx="1" stroke="#00FF41" stroke-width="1"/></svg>
+                    <h3>Banking &amp; Fintech</h3>
+                    <p>BFIU compliance, transaction fraud detection, and core banking security for banks and MFS providers.</p>
+                </div>
+                <div class="ind-card reveal">
+                    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" stroke="#00FF41" stroke-width="1.5"/><path d="M20 8v24M12 14h16M10 20h20M12 26h16" stroke="#00FF41" stroke-width="1" opacity="0.5"/><circle cx="20" cy="20" r="3" fill="#00FF41" opacity="0.3"/></svg>
+                    <h3>Telecom</h3>
+                    <p>Network infrastructure protection, SIM fraud prevention, and subscriber data security for telcos.</p>
+                </div>
+                <div class="ind-card reveal">
+                    <svg viewBox="0 0 40 40" fill="none"><rect x="10" y="14" width="20" height="18" rx="2" stroke="#00FF41" stroke-width="1.5"/><path d="M14 14V8h12v6" stroke="#00FF41" stroke-width="1.5"/><path d="M10 20h20" stroke="#00FF41" stroke-width="1"/><rect x="17" y="17" width="6" height="6" rx="1" fill="rgba(0,255,65,0.15)" stroke="#00FF41" stroke-width="1"/></svg>
+                    <h3>Government</h3>
+                    <p>Critical infrastructure protection, e-governance security audits, and national data protection compliance.</p>
+                </div>
+                <div class="ind-card reveal">
+                    <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="18" width="28" height="14" rx="2" stroke="#00FF41" stroke-width="1.5"/><path d="M12 18v-6h6v6M22 18v-8h6v8" stroke="#00FF41" stroke-width="1.5"/><circle cx="14" cy="25" r="2" stroke="#00FF41" stroke-width="1"/><circle cx="26" cy="25" r="2" stroke="#00FF41" stroke-width="1"/></svg>
+                    <h3>RMG &amp; Manufacturing</h3>
+                    <p>Industrial control system security, supply chain cyber protection, and SCADA vulnerability assessment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="section" id="case-study">
+        <div class="container">
+            <div class="case-study reveal">
+                <div class="case-badge">Incident Response</div>
+                <h3>How We Stopped a ৳3.2 Crore Ransomware Attack on a Dhaka Bank</h3>
+                <p>In March 2024, <span class="redacted">XXXXXX</span> Bank's core banking system was targeted by a sophisticated ransomware group. Our SOC team detected anomalous lateral movement within 3 minutes of initial breach.</p>
+                <div class="case-timeline">
+                    <div class="case-timeline-item">
+                        <span class="label">Detection</span>
+                        <span class="value">3 min 12s</span>
+                    </div>
+                    <div class="case-timeline-item">
+                        <span class="label">Containment</span>
+                        <span class="value">8 min 45s</span>
+                    </div>
+                    <div class="case-timeline-item">
+                        <span class="label">Full Recovery</span>
+                        <span class="value">4 hours</span>
+                    </div>
+                    <div class="case-timeline-item">
+                        <span class="label">Data Loss</span>
+                        <span class="value">Zero</span>
+                    </div>
+                    <div class="case-timeline-item">
+                        <span class="label">Ransom Paid</span>
+                        <span class="value">৳0</span>
+                    </div>
+                </div>
+                <p>The attack was traced to a spear-phishing email targeting <span class="redacted">XXXXXX</span> in the IT department. Our team isolated 14 compromised endpoints, recovered encrypted files from air-gapped backups, and had the bank fully operational by morning.</p>
+                <a href="#" class="service-link">Read Full Case Study →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar reveal">
+        <div class="trust-item"><i class="fas fa-medal"></i> CREST Member</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><i class="fas fa-lock"></i> ISO 27001</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><i class="fas fa-bolt"></i> OSCP Certified</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><i class="fas fa-graduation-cap"></i> CEH Certified</div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">Bangladesh NTMC Partner</div>
+    </div>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="cta-section reveal">
+            <h2>Is Your Business Secure?</h2>
+            <p>Most companies don't know until it's too late. Get a comprehensive security assessment - free, no strings attached.</p>
+            <a href="#" class="btn-green-fill" style="padding:0.75rem 2rem;font-size:0.8rem;">Get Your Free Security Audit</a>
+            <span class="cta-small">Our team responds within 2 hours. No strings attached.</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>CyberSentinel</h4>
+                <p>Protecting Bangladesh's digital future since 2019. Military-grade cybersecurity for the enterprises that power our economy.</p>
+                <p style="margin-top:1rem;"><i class="fas fa-location-dot"></i> Banani, Dhaka</p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <a href="#">Penetration Testing</a>
+                <a href="#">Managed SOC</a>
+                <a href="#">Compliance Audit</a>
+                <a href="#">Incident Response</a>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <a href="#">Threat Reports</a>
+                <a href="#">Whitepapers</a>
+                <a href="#">Security Blog</a>
+                <a href="#">Careers</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Responsible Disclosure</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 CyberSentinel BD - Protecting Bangladesh's Digital Future</span>
+            <a href="#" class="pgp-link">PGP Key: 7F3A 2B1C 9D4E</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const heroEl = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.05 }).observe(heroEl);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Matrix Code Rain
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+        let columns = [];
+        let fontSize = 14;
+        let breachMode = false;
+        const breachFlash = document.getElementById('breachFlash');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colCount = Math.floor(canvas.width / fontSize);
+            columns = [];
+            for (let i = 0; i < colCount; i++) {
+                columns.push(Math.random() * canvas.height / fontSize);
+            }
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10,10,10,0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < columns.length; i++) {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+                const y = columns[i] * fontSize;
+
+                if (breachMode && Math.random() < 0.1) {
+                    ctx.fillStyle = '#FF0033';
+                    ctx.font = `bold ${fontSize}px monospace`;
+                } else {
+                    const brightness = 0.3 + Math.random() * 0.7;
+                    ctx.fillStyle = `rgba(0, 255, 65, ${brightness})`;
+                    ctx.font = `${fontSize}px monospace`;
+                }
+                ctx.fillText(char, x, y);
+
+                if (y > canvas.height && Math.random() > 0.975) {
+                    columns[i] = 0;
+                }
+                columns[i] += 0.5 + Math.random() * 0.5;
+            }
+            requestAnimationFrame(drawMatrix);
+        }
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+            drawMatrix();
+            // Breach events every 15s
+            setInterval(() => {
+                breachMode = true;
+                breachFlash.classList.add('active');
+                setTimeout(() => {
+                    breachFlash.classList.remove('active');
+                }, 200);
+                setTimeout(() => { breachMode = false; }, 2000);
+            }, 15000);
+        }
+
+        // Threat counter increment
+        const heroCount = document.getElementById('heroThreatCount');
+        let threatCount = 237;
+        setInterval(() => {
+            threatCount += Math.floor(Math.random() * 3) + 1;
+            heroCount.textContent = threatCount.toLocaleString();
+        }, 1000);
+
+        // Live threat feed
+        const feedEntries = [
+            { status: 'blocked', text: 'SQL injection from 45.33.x.x' },
+            { status: 'blocked', text: 'DDoS attempt - 8K req/s mitigated' },
+            { status: 'breach', text: 'Suspicious login from unknown IP' },
+            { status: 'neutral', text: 'Threat contained - session terminated' },
+            { status: 'blocked', text: 'Malware payload intercepted at gateway' },
+            { status: 'blocked', text: 'XSS attempt on client portal' },
+            { status: 'blocked', text: 'Brute force on admin panel blocked' },
+            { status: 'breach', text: 'Port scan detected from 91.x.x.x' },
+            { status: 'neutral', text: 'False positive - whitelisted IP' },
+            { status: 'blocked', text: 'Phishing URL in email blocked' }
+        ];
+        const feedContainer = document.getElementById('threatFeed');
+        setInterval(() => {
+            const entry = feedEntries[Math.floor(Math.random() * feedEntries.length)];
+            const now = new Date();
+            const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+            const statusClass = entry.status === 'blocked' ? 'blocked' : entry.status === 'breach' ? 'breach' : 'neutral';
+            const statusText = entry.status.toUpperCase();
+            const line = document.createElement('div');
+            line.className = 'feed-line';
+            line.innerHTML = `<span class="time">[${time}]</span> <span class="${statusClass}">${statusText}</span> ${entry.text}`;
+            feedContainer.insertBefore(line, feedContainer.children[1]);
+            if (feedContainer.children.length > 8) {
+                feedContainer.removeChild(feedContainer.lastChild);
+            }
+        }, 3000);
+
+        // Counter animation
+        function animateCounter(el) {
+            const raw = el.getAttribute('data-target');
+            if (!raw) return;
+            const target = parseFloat(raw);
+            const isFloat = raw.includes('.');
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                const val = ease * target;
+                el.textContent = isFloat ? val.toFixed(2) : Math.floor(val).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Scroll reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => animateCounter(c));
+                    if (entry.target.hasAttribute('data-target')) animateCounter(entry.target);
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    </script>
+</body>
+</html>

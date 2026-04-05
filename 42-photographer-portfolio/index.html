@@ -1,0 +1,707 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens by Arif - Dhaka Photography Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D2D2D;
+            --secondary: #FFFFFF;
+            --accent: #C8A96E;
+            --bg: #FAFAFA;
+            --text: #1A1A1A;
+            --text-light: #777;
+            --nav-scrolled: #1A1A1A;
+            --font-display: 'Abril Fatface', serif;
+            --font-body: 'Karla', sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR - hidden until scroll */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            background: transparent;
+            opacity: 0; pointer-events: none;
+            transition: all 0.6s ease;
+        }
+        .navbar.visible {
+            opacity: 1; pointer-events: all;
+            background: var(--nav-scrolled);
+        }
+        .nav-logo {
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.1rem; color: var(--accent);
+            letter-spacing: 1px;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: rgba(255,255,255,0.6);
+            font-size: 0.82rem; font-weight: 500;
+            letter-spacing: 0.5px; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; z-index: 1100;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: #fff;
+            border-radius: 2px; transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(26,26,26,0.97);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2.5rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display);
+            font-size: 1.4rem; color: var(--accent); text-decoration: none;
+        }
+
+        /* HERO - full screen photo, zero UI */
+        .hero {
+            height: 100vh; position: relative;
+            overflow: hidden;
+        }
+        .hero-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+        .hero-name {
+            position: absolute; bottom: 2.5rem; left: 2.5rem;
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: var(--accent);
+            letter-spacing: 3px; text-transform: uppercase;
+            opacity: 0; animation: fadeIn 1s 1.2s forwards;
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%;
+            transform: translateX(-50%);
+            width: 1px; height: 0; background: var(--accent);
+            animation: lineGrow 2s 2s forwards;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes lineGrow { to { height: 60px; } }
+
+        /* SECTION STYLES */
+        .section { padding: 5rem 2.5rem; }
+        .section-lg { padding: 8rem 2.5rem; }
+        .section-sm { padding: 3rem 2.5rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.7rem; letter-spacing: 6px;
+            text-transform: uppercase; color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--text); margin-bottom: 1rem;
+        }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* PORTFOLIO GALLERY */
+        .gallery-bg { background: var(--bg); }
+        .gallery-tabs {
+            display: flex; gap: 1.5rem; margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .gallery-tab {
+            background: none; border: none; cursor: pointer;
+            font-family: var(--font-body); font-size: 0.8rem;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-light); padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        .gallery-tab.active,
+        .gallery-tab:hover { color: var(--text); border-bottom-color: var(--accent); }
+        .masonry {
+            columns: 3; column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid; margin-bottom: 1rem;
+            border-radius: 4px; overflow: hidden;
+            position: relative; cursor: pointer;
+        }
+        .masonry-item img {
+            width: 100%; display: block;
+            transition: all 0.5s;
+        }
+        .masonry-item:hover img { transform: scale(1.03); filter: brightness(0.85); }
+        .masonry-item::after {
+            content: ''; position: absolute; inset: 0;
+            border: 0px solid var(--accent);
+            transition: border-width 0.4s;
+            pointer-events: none;
+        }
+        .masonry-item:hover::after { border-width: 3px; }
+
+        /* FEATURED WEDDING */
+        .featured-bg { background: var(--secondary); }
+        .featured-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+        }
+        .featured-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+        .featured-header span { color: var(--text-light); font-size: 0.85rem; }
+        .featured-scroll {
+            display: flex; gap: 1rem; overflow-x: auto;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .featured-scroll::-webkit-scrollbar { height: 4px; }
+        .featured-scroll::-webkit-scrollbar-track { background: #eee; }
+        .featured-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+        .featured-scroll img {
+            min-width: 320px; height: 280px; object-fit: cover;
+            border-radius: 4px; scroll-snap-align: start;
+            transition: transform 0.4s;
+        }
+        .featured-scroll img:hover { transform: scale(1.02); }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .about-photo {
+            width: 100%; border-radius: 4px;
+            aspect-ratio: 3/4; object-fit: cover;
+        }
+        .about-text p {
+            font-size: 1.05rem; color: var(--text);
+            margin-bottom: 1.5rem; line-height: 1.9;
+        }
+        .signature-svg {
+            width: 180px; margin-top: 1rem; opacity: 0.7;
+        }
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .price-card {
+            background: var(--secondary); padding: 2.5rem 2rem;
+            border-radius: 6px; text-align: center;
+            border-top: 3px solid transparent;
+            transition: all 0.4s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .price-card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .price-card.featured { border-top-color: var(--accent); }
+        .price-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem; margin-bottom: 0.5rem;
+        }
+        .price-amount {
+            font-size: 1.8rem; font-weight: 700;
+            color: var(--text); margin-bottom: 1.5rem;
+        }
+        .price-amount span { font-size: 0.9rem; color: var(--text-light); font-weight: 400; }
+        .price-features { list-style: none; margin-bottom: 2rem; text-align: left; }
+        .price-features li {
+            padding: 0.5rem 0; font-size: 0.9rem; color: var(--text-light);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .btn-gold {
+            background: var(--accent); color: #fff;
+            padding: 0.65rem 1.8rem; border-radius: 4px;
+            font-weight: 700; font-size: 0.85rem;
+            border: none; cursor: pointer; transition: all 0.3s;
+            font-family: var(--font-body);
+        }
+        .btn-gold:hover { background: #B89555; transform: translateY(-2px); }
+        .btn-gold-outline {
+            background: transparent; color: var(--accent);
+            padding: 0.6rem 1.8rem; border-radius: 4px;
+            font-weight: 700; font-size: 0.85rem;
+            border: 2px solid var(--accent); cursor: pointer;
+            transition: all 0.3s; font-family: var(--font-body);
+        }
+        .btn-gold-outline:hover { background: var(--accent); color: #fff; }
+
+        /* TESTIMONIALS */
+        .test-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .test-card {
+            background: var(--secondary); padding: 2rem;
+            border-radius: 6px; position: relative;
+            border-left: 3px solid var(--accent);
+        }
+        .test-card p {
+            font-style: italic; font-size: 0.95rem;
+            color: var(--text); margin-bottom: 1rem; line-height: 1.8;
+        }
+        .test-card cite {
+            font-size: 0.82rem; color: var(--text-light);
+            font-style: normal; display: flex; align-items: center; gap: 0.8rem;
+        }
+        .test-card cite img {
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+
+        /* CONTACT */
+        .contact-bg {
+            background: var(--primary); color: #fff;
+        }
+        .contact-inner {
+            max-width: 700px; margin: 0 auto; text-align: center;
+        }
+        .contact-inner h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            color: #fff; margin-bottom: 1rem;
+        }
+        .contact-inner p {
+            color: rgba(255,255,255,0.6); margin-bottom: 2rem;
+        }
+        .contact-form {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+            text-align: left;
+        }
+        .contact-form .full { grid-column: span 2; }
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%; padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-family: var(--font-body);
+            font-size: 0.9rem; border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus { outline: none; border-color: var(--accent); }
+        .contact-form select { appearance: none; }
+        .contact-form select option { background: #333; }
+        .contact-form textarea { resize: vertical; min-height: 100px; }
+
+        /* FOOTER */
+        .footer {
+            background: #111; padding: 2.5rem 2rem;
+            text-align: center; color: rgba(255,255,255,0.4);
+        }
+        .footer-name {
+            font-family: var(--font-display);
+            font-size: 1rem; color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        .footer-line {
+            width: 40px; height: 1px; background: var(--accent);
+            margin: 0.8rem auto;
+        }
+        .footer-social { margin: 1rem 0; }
+        .footer-social a {
+            color: rgba(255,255,255,0.4); text-decoration: none;
+            margin: 0 0.8rem; font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        .footer-social a:hover { color: var(--accent); }
+        .footer p { font-size: 0.75rem; }
+
+        /* WAVE DIVIDER */
+        .wave-divider svg { display: block; width: 100%; height: auto; }
+
+        /* CLIP DIVIDER */
+        .clip-angle {
+            clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+            margin-top: -3rem; padding-top: 6rem;
+        }
+
+        /* STATS */
+        .stats-bar {
+            display: flex; justify-content: center; gap: 3rem;
+            flex-wrap: wrap; padding: 3rem 2rem;
+            background: var(--secondary);
+            border-top: 1px solid #eee; border-bottom: 1px solid #eee;
+        }
+        .stat-item { text-align: center; }
+        .stat-item .stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem; color: var(--text);
+        }
+        .stat-item .stat-label {
+            font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--text-light); margin-top: 0.2rem;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .hero-name { opacity: 1; animation: none; }
+            .scroll-indicator { height: 60px; animation: none; }
+        }
+
+        @media (max-width: 1024px) {
+            .masonry { columns: 2; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .test-grid { grid-template-columns: 1fr; }
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-form .full { grid-column: span 1; }
+            .masonry { columns: 2; }
+            .featured-scroll img { min-width: 260px; height: 220px; }
+            .stats-bar { gap: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .masonry { columns: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR (hidden until scroll) -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">Lens by Arif</a>
+    <ul class="nav-links">
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay">
+    <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#pricing" onclick="closeMenu()">Pricing</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO - full screen single photograph -->
+<section class="hero" id="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1600&h=900&fit=crop&auto=format&q=80" alt="Stunning portrait photograph by Arif" width="1600" height="900" loading="eager">
+    <div class="hero-name">Lens by Arif</div>
+    <div class="scroll-indicator"></div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="stat-item reveal">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item reveal">
+        <div class="stat-number" data-target="280">0</div>
+        <div class="stat-label">Weddings Shot</div>
+    </div>
+    <div class="stat-item reveal">
+        <div class="stat-number" data-target="1200">0</div>
+        <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-item reveal">
+        <div class="stat-number" data-target="15">0</div>
+        <div class="stat-label">Awards Won</div>
+    </div>
+</div>
+
+<!-- PORTFOLIO GALLERY -->
+<section class="section-lg gallery-bg" id="portfolio">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">Portfolio</p>
+            <div class="gallery-tabs">
+                <button class="gallery-tab active" data-filter="all">All</button>
+                <button class="gallery-tab" data-filter="wedding">Weddings</button>
+                <button class="gallery-tab" data-filter="portrait">Portraits</button>
+                <button class="gallery-tab" data-filter="commercial">Commercial</button>
+            </div>
+        </div>
+        <div class="masonry" id="galleryMasonry">
+            <div class="masonry-item reveal" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=800&fit=crop&auto=format&q=80" alt="Wedding ceremony photography" width="600" height="800" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&h=700&fit=crop&auto=format&q=80" alt="Portrait photography - woman" width="600" height="700" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="commercial">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&h=600&fit=crop&auto=format&q=80" alt="Commercial product photography" width="600" height="600" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&h=750&fit=crop&auto=format&q=80" alt="Bride portrait on wedding day" width="600" height="750" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&h=900&fit=crop&auto=format&q=80" alt="Street photography - city life" width="600" height="900" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="commercial">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=650&fit=crop&auto=format&q=80" alt="Nature landscape photography" width="600" height="650" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&h=700&fit=crop&auto=format&q=80" alt="Wedding venue and decoration" width="600" height="700" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="portrait">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=800&fit=crop&auto=format&q=80" alt="Portrait photography - man" width="600" height="800" loading="lazy">
+            </div>
+            <div class="masonry-item reveal" data-cat="wedding">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=850&fit=crop&auto=format&q=80" alt="Wedding couple together" width="600" height="850" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED WEDDING -->
+<section class="section featured-bg">
+    <div class="container reveal">
+        <div class="featured-header">
+            <h2>Sadia & Rafiq</h2>
+            <span>Radisson Blu, Dhaka - December 2024</span>
+        </div>
+        <div class="featured-scroll">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop&auto=format&q=80" alt="Wedding preparation moments" width="600" height="400" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&h=400&fit=crop&auto=format&q=80" alt="Bride's mehndi ceremony" width="600" height="400" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&h=400&fit=crop&auto=format&q=80" alt="Wedding nikah ceremony" width="600" height="400" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&h=400&fit=crop&auto=format&q=80" alt="Reception decorations" width="600" height="400" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&h=400&fit=crop&auto=format&q=80" alt="Wedding celebration moment" width="600" height="400" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?w=600&h=400&fit=crop&auto=format&q=80" alt="Reception dance and joy" width="600" height="400" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#FAFAFA"/>
+    </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="section-lg" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <img class="about-photo reveal" src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&h=800&fit=crop&auto=format&q=80" alt="Arif - Dhaka-based photographer" width="600" height="800" loading="lazy">
+            <div class="about-text reveal">
+                <p class="section-label">About Me</p>
+                <p>I've been capturing love stories across Bangladesh for over 10 years. From intimate nikah ceremonies in Old Dhaka to grand receptions at the Radisson - I believe every couple deserves images that make them feel everything all over again.</p>
+                <p>My approach is documentary-style: real moments, real emotions, zero awkward posing. I wait for the stolen glances, the teary-eyed mothers, the spontaneous laughter. Those are the photos that become family treasures.</p>
+                <p>Based in Dhaka, available for destination weddings across Bangladesh and internationally.</p>
+                <!-- Handwritten signature SVG -->
+                <svg class="signature-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10,45 C20,10 40,10 50,35 C55,45 65,20 80,25 C95,30 85,50 100,40 C110,33 115,20 130,30 C140,37 150,25 160,30 C170,35 185,25 190,35" fill="none" stroke="#C8A96E" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section clip-angle" id="pricing" style="background:var(--bg);">
+    <div class="container">
+        <div class="text-center reveal" style="text-align:center;">
+            <p class="section-label">Investment</p>
+            <h2 class="section-title" style="margin-bottom:2.5rem;">Wedding Packages</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card reveal">
+                <h3>Essential</h3>
+                <div class="price-amount">৳15,000 <span>/ session</span></div>
+                <ul class="price-features">
+                    <li>1 Photographer</li>
+                    <li>4-hour coverage</li>
+                    <li>100 edited photos</li>
+                    <li>Online gallery delivery</li>
+                    <li>1 location</li>
+                </ul>
+                <button class="btn-gold-outline">Inquire</button>
+            </div>
+            <div class="price-card featured reveal">
+                <h3>Premium</h3>
+                <div class="price-amount">৳65,000 <span>/ wedding</span></div>
+                <ul class="price-features">
+                    <li>2 Photographers</li>
+                    <li>Full-day coverage</li>
+                    <li>400 edited photos</li>
+                    <li>Premium photo album</li>
+                    <li>Pre-wedding session included</li>
+                </ul>
+                <button class="btn-gold">Book Now</button>
+            </div>
+            <div class="price-card reveal">
+                <h3>Luxury</h3>
+                <div class="price-amount">৳1,25,000+ <span>/ wedding</span></div>
+                <ul class="price-features">
+                    <li>2 Photographers + Videographer</li>
+                    <li>Multi-day coverage</li>
+                    <li>Unlimited edited photos</li>
+                    <li>Cinematic wedding film</li>
+                    <li>All events: Holud to Reception</li>
+                </ul>
+                <button class="btn-gold-outline">Inquire</button>
+            </div>
+        </div>
+        <p style="text-align:center;margin-top:1.5rem;color:var(--text-light);font-size:0.85rem;" class="reveal">Custom packages available for destination weddings and corporate events.</p>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-lg" style="background:var(--secondary);">
+    <div class="container">
+        <p class="section-label reveal">Kind Words</p>
+        <div class="test-grid">
+            <div class="test-card reveal">
+                <p>"Arif captured moments we didn't even know happened. Every photo from our Nikah makes me cry happy tears. He has an incredible eye for emotion."</p>
+                <cite>
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Client Afsana" alt="Client Afsana" width="40" height="40">
+                    <div><strong>Afsana Rahman</strong><br><span style="color:var(--text-light);font-size:0.78rem;">Bride, Dec 2024</span></div>
+                </cite>
+            </div>
+            <div class="test-card reveal">
+                <p>"We hired Arif for our corporate annual dinner. The photos were professional, creative, and delivered within a week. Highly recommend for business events."</p>
+                <cite>
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Client Corporate Zaman" alt="Client Zaman" width="40" height="40">
+                    <div><strong>Zaman Chowdhury</strong><br><span style="color:var(--text-light);font-size:0.78rem;">Corporate Client</span></div>
+                </cite>
+            </div>
+            <div class="test-card reveal">
+                <p>"From the holud to the reception, Arif was everywhere at the right moment. His documentary style means we got candid shots that tell our real love story."</p>
+                <cite>
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Client Tasnuva" alt="Client Tasnuva" width="40" height="40">
+                    <div><strong>Tasnuva Ahmed</strong><br><span style="color:var(--text-light);font-size:0.78rem;">Bride, Feb 2025</span></div>
+                </cite>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-lg contact-bg" id="contact">
+    <div class="contact-inner reveal">
+        <h2>Let's Create Something Beautiful</h2>
+        <p>Tell me about your event and I'll craft a package that fits your story perfectly.</p>
+        <form class="contact-form" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Your Name" required>
+            <input type="date" placeholder="Event Date">
+            <select>
+                <option value="" disabled selected>Event Type</option>
+                <option>Wedding</option>
+                <option>Portrait Session</option>
+                <option>Commercial / Product</option>
+                <option>Corporate Event</option>
+                <option>Other</option>
+            </select>
+            <input type="text" placeholder="Venue / Location">
+            <textarea class="full" placeholder="Tell me about your vision..." rows="4"></textarea>
+            <div class="full" style="text-align:center;">
+                <button type="submit" class="btn-gold" style="padding:0.8rem 2.5rem;">Send Inquiry</button>
+            </div>
+        </form>
+        <p style="margin-top:1.5rem;font-size:0.82rem;color:rgba(255,255,255,0.4);">Studio: House 18, Road 5, Banani, Dhaka · Available for destination weddings</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-name">Lens by Arif</div>
+    <div class="footer-line"></div>
+    <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Email</a>
+    </div>
+    <p>&copy; 2025 Lens by Arif. All rights reserved.</p>
+</footer>
+
+<script>
+    /* Navbar visibility after scroll */
+    const navbar = document.getElementById('navbar');
+    const heroSection = document.getElementById('hero');
+    const navObs = new IntersectionObserver(([e]) => {
+        navbar.classList.toggle('visible', !e.isIntersecting);
+    }, { threshold: 0.05 });
+    navObs.observe(heroSection);
+
+    /* Hamburger */
+    const hamburger = document.getElementById('hamburger');
+    const overlay = document.getElementById('mobileOverlay');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+    });
+    function closeMenu() {
+        hamburger.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    /* Gallery filter */
+    const tabs = document.querySelectorAll('.gallery-tab');
+    const items = document.querySelectorAll('.masonry-item');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            items.forEach(item => {
+                item.style.display = (filter === 'all' || item.dataset.cat === filter) ? '' : 'none';
+            });
+        });
+    });
+
+    /* Scroll reveal */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* Counter animation */
+    const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.dataset.target);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { clearInterval(timer); current = target; }
+                    el.textContent = Math.floor(current).toLocaleString() + '+';
+                }, 30);
+                counterObs.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.stat-number').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>

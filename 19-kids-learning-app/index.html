@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChobiShikhi - Learning is an Adventure! <i class="fas fa-dove"></i> | Bangla &amp; English for Kids 3-10</title>
+<meta name="description" content="ChobiShikhi - Bangladesh's most loved kids' learning app. Bangla alphabet, English ABCs, math, science &amp; art for ages 3-10. Download free. No ads. Teacher-designed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#FFD166;--color-primary-dark:#F0C050;
+  --color-secondary:#06D6A0;--color-secondary-dark:#05B888;
+  --color-accent:#EF476F;--color-accent-dark:#D93A5E;
+  --bg-page:#FFFEF5;--bg-surface:#FFF8E1;--bg-mint:#E6FAF3;--bg-pink:#FDE8EE;
+  --color-text:#2D3047;--color-text-dim:#5F627A;
+  --color-border:rgba(45,48,71,0.08);--nav-scrolled-bg:#FFFEF5;
+  --font-display:'Fredoka',sans-serif;--font-body:'Nunito Sans',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1100px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.25rem);font-weight:700;line-height:1.25;margin-bottom:0.5rem}
+.section-subtitle{font-size:0.92rem;color:var(--color-text-dim);max-width:480px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.75rem;font-family:var(--font-display);font-size:0.92rem;font-weight:600;border-radius:50px;transition:all 0.3s;cursor:pointer;border:none}
+.btn-pink{background:var(--color-accent);color:#fff}.btn-pink:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(239,71,111,0.3)}
+.btn-mint-outline{background:transparent;color:var(--color-secondary-dark);border:2px solid var(--color-secondary)}.btn-mint-outline:hover{background:var(--color-secondary);color:#fff;transform:translateY(-2px)}
+.btn-mint{background:var(--color-secondary);color:#fff}.btn-mint:hover{background:var(--color-secondary-dark);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:1000;background:var(--bg-page);border-bottom:1px solid var(--color-border);padding:0.5rem 2rem;transition:background 0.4s,box-shadow 0.4s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.nav-container{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--color-text)}
+.nav-owl{width:36px;height:36px;position:relative}
+.nav-owl svg{width:100%;height:100%}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:0.85rem;font-weight:600;color:var(--color-text-dim);transition:color 0.3s}
+.nav-links a:hover{color:var(--color-accent)}
+.nav-cta{font-family:var(--font-display);font-size:0.82rem;font-weight:600;color:#fff;background:var(--color-accent);padding:0.5rem 1.35rem;border-radius:50px;transition:background 0.3s,transform 0.3s}
+.nav-cta:hover{background:var(--color-accent-dark);transform:scale(1.02)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2.5px;background:var(--color-text);border-radius:3px;transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.25rem;color:var(--color-text)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;padding:4rem 0 3rem}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;z-index:0}
+.blob-1{width:400px;height:400px;background:var(--color-primary);top:-80px;left:-100px;animation:blobMorph1 8s ease-in-out infinite}
+.blob-2{width:350px;height:350px;background:var(--color-secondary);bottom:-60px;right:-80px;animation:blobMorph2 10s ease-in-out infinite}
+.blob-3{width:300px;height:300px;background:var(--color-accent);top:40%;left:60%;animation:blobMorph3 12s ease-in-out infinite}
+@keyframes blobMorph1{0%,100%{transform:translate(0,0) scale(1);border-radius:50%}50%{transform:translate(30px,20px) scale(1.1);border-radius:40% 60% 50% 50%}}
+@keyframes blobMorph2{0%,100%{transform:translate(0,0) scale(1);border-radius:50%}50%{transform:translate(-20px,-30px) scale(1.15);border-radius:55% 45% 60% 40%}}
+@keyframes blobMorph3{0%,100%{transform:translate(0,0) scale(1);border-radius:50%}50%{transform:translate(-15px,25px) scale(0.9);border-radius:45% 55% 40% 60%}}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-text h1{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:0.75rem}
+.hero-text h1 span{color:var(--color-accent)}
+.hero-text p{font-size:1rem;color:var(--color-text-dim);margin-bottom:1.75rem;max-width:420px}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap}
+.hero-device{position:relative;display:flex;align-items:center;justify-content:center}
+.device-wrap{position:relative;width:280px;height:380px;background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,0.1);border:3px solid #E5E5E5;overflow:hidden;animation:floatDevice 4s ease-in-out infinite}
+@keyframes floatDevice{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.device-screen{width:100%;height:100%;object-fit:cover}
+.owl-mascot{position:absolute;bottom:-10px;right:-30px;width:90px;height:90px;animation:owlWave 2s ease-in-out infinite}
+@keyframes owlWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(5deg)}75%{transform:rotate(-5deg)}}
+/* Orbiting icons */
+.orbit{position:absolute;width:360px;height:360px;animation:orbitSpin 20s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.orbit-icon{position:absolute;font-size:1.5rem;animation:orbitSpin 20s linear infinite reverse;background:var(--bg-page);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.08);font-weight:700}
+.orbit-icon:nth-child(1){top:0;left:50%;transform:translateX(-50%);color:var(--color-accent)}
+.orbit-icon:nth-child(2){top:50%;right:0;transform:translateY(-50%);color:var(--color-secondary)}
+.orbit-icon:nth-child(3){bottom:0;left:50%;transform:translateX(-50%);color:var(--color-primary-dark)}
+.orbit-icon:nth-child(4){top:50%;left:0;transform:translateY(-50%);color:var(--color-accent)}
+.orbit-icon:nth-child(5){top:15%;right:5%;color:var(--color-secondary-dark)}
+.orbit-icon:nth-child(6){bottom:15%;left:5%;color:var(--color-primary-dark)}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;text-align:center}.hero-text p{margin:0 auto 1.5rem}.hero-actions{justify-content:center}.hero-device{margin:0 auto}.orbit{width:280px;height:280px}.device-wrap{width:220px;height:300px}.blob{opacity:0.2}}
+
+/* SUBJECTS */
+.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.subject-card{background:#fff;border-radius:20px;padding:2rem 1.5rem;text-align:center;border:2px solid transparent;transition:transform 0.3s cubic-bezier(.34,1.56,.64,1),box-shadow 0.3s,border-color 0.3s;cursor:default}
+.subject-card:hover{transform:translateY(-6px) rotate(1deg);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.subject-card.yellow{border-color:var(--color-primary);background:linear-gradient(135deg,#FFFEF5,#FFF8E1)}
+.subject-card.mint{border-color:var(--color-secondary);background:linear-gradient(135deg,#FFFEF5,#E6FAF3)}
+.subject-card.pink{border-color:var(--color-accent);background:linear-gradient(135deg,#FFFEF5,#FDE8EE)}
+.subject-icon{font-size:2.5rem;margin-bottom:0.75rem}
+.subject-card h3{font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:0.25rem}
+.subject-lessons{font-size:0.82rem;color:var(--color-text-dim);font-weight:600}
+@media(max-width:768px){.subject-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.subject-grid{grid-template-columns:1fr}}
+
+/* LEARNING PATH */
+.path-section{position:relative;padding:5rem 0}
+.path-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem;position:relative}
+.path-steps::before{content:'';position:absolute;top:45px;left:12%;right:12%;height:4px;background:repeating-linear-gradient(90deg,var(--color-primary) 0,var(--color-primary) 8px,transparent 8px,transparent 16px);border-radius:2px}
+.path-step{text-align:center;position:relative;z-index:1}
+.step-bubble{width:80px;height:80px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:0.75rem;box-shadow:0 8px 20px rgba(0,0,0,0.08);transition:transform 0.3s}
+.step-bubble:hover{transform:scale(1.08)}
+.step-bubble.yellow{background:var(--color-primary)}
+.step-bubble.mint{background:var(--color-secondary)}
+.step-bubble.pink{background:var(--color-accent)}
+.step-bubble.blue{background:#73B8FF}
+.path-step h3{font-family:var(--font-display);font-size:1.05rem;font-weight:600;margin-bottom:0.25rem}
+.path-step p{font-size:0.82rem;color:var(--color-text-dim);line-height:1.6}
+@media(max-width:768px){.path-steps{grid-template-columns:repeat(2,1fr);gap:2rem}.path-steps::before{display:none}}
+@media(max-width:480px){.path-steps{grid-template-columns:1fr}}
+
+/* PARENTS */
+.parents-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2.5rem}
+.parent-features li{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:1rem;font-size:0.95rem}
+.parent-check{width:28px;height:28px;border-radius:50%;background:var(--color-secondary);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.85rem;font-weight:700}
+.parent-feature-text strong{display:block;font-family:var(--font-display);font-size:0.92rem;margin-bottom:0.1rem}
+.parent-feature-text span{font-size:0.82rem;color:var(--color-text-dim)}
+.parent-dashboard{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.06);border:1px solid var(--color-border)}
+.dashboard-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid var(--color-border)}
+.dashboard-avatar{width:40px;height:40px;border-radius:50%;background:var(--color-primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1rem}
+.dashboard-name{font-family:var(--font-display);font-weight:600;font-size:0.92rem}
+.dashboard-name span{display:block;font-family:var(--font-body);font-size:0.75rem;color:var(--color-text-dim);font-weight:400}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1rem}
+.dash-stat{text-align:center;padding:0.75rem;border-radius:12px;background:var(--bg-page)}
+.dash-stat-num{font-family:var(--font-display);font-size:1.5rem;font-weight:700}
+.dash-stat-num.yellow{color:var(--color-primary-dark)}
+.dash-stat-num.mint{color:var(--color-secondary)}
+.dash-stat-num.pink{color:var(--color-accent)}
+.dash-stat-label{font-size:0.72rem;color:var(--color-text-dim)}
+.progress-bar-wrap{margin-bottom:0.75rem}
+.progress-label{display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.3rem;font-weight:600}
+.progress-track{height:10px;background:#f0f0f0;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;border-radius:10px;transition:width 1.2s ease}
+.progress-fill.yellow{background:var(--color-primary)}
+.progress-fill.mint{background:var(--color-secondary)}
+.progress-fill.pink{background:var(--color-accent)}
+@media(max-width:768px){.parents-grid{grid-template-columns:1fr}}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px;margin:2.5rem auto 0}
+.price-card{background:#fff;border-radius:20px;padding:2.5rem 2rem;text-align:center;border:2px solid var(--color-border);transition:transform 0.3s,box-shadow 0.3s;position:relative}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+.price-card.premium{border-color:var(--color-accent);transform:scale(1.03)}
+.price-card.premium:hover{transform:scale(1.03) translateY(-4px)}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--color-accent);color:#fff;font-family:var(--font-display);font-size:0.75rem;font-weight:600;padding:0.25rem 1rem;border-radius:50px}
+.price-name{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:0.25rem}
+.price-amount{font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin-bottom:0.25rem}
+.price-amount span{font-size:0.85rem;font-weight:400;color:var(--color-text-dim)}
+.price-features{text-align:left;margin:1.25rem 0}
+.price-features li{font-size:0.85rem;padding:0.3rem 0;padding-left:1.5rem;position:relative;color:var(--color-text-dim)}
+.price-features li::before{content:'✓';position:absolute;left:0;color:var(--color-secondary);font-weight:700}
+.family-note{text-align:center;font-size:0.88rem;color:var(--color-text-dim);margin-top:1.25rem;padding:0.75rem;background:var(--bg-surface);border-radius:12px;max-width:700px;margin-left:auto;margin-right:auto}
+.family-note strong{color:var(--color-text)}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr;max-width:360px}.price-card.premium{transform:none}.price-card.premium:hover{transform:translateY(-4px)}}
+
+/* REVIEWS */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.review-card{border-radius:16px;padding:1.5rem;position:relative}
+.review-card:nth-child(1){background:var(--bg-surface)}
+.review-card:nth-child(2){background:var(--bg-mint)}
+.review-card:nth-child(3){background:var(--bg-pink)}
+.review-stars{color:var(--color-primary-dark);font-size:1rem;margin-bottom:0.5rem;letter-spacing:2px}
+.review-text{font-size:0.92rem;font-style:italic;line-height:1.7;margin-bottom:1rem;color:var(--color-text)}
+.review-author{display:flex;align-items:center;gap:0.6rem}
+.review-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.review-name{font-family:var(--font-display);font-size:0.85rem;font-weight:600}
+.review-child{font-size:0.75rem;color:var(--color-text-dim)}
+@media(max-width:768px){.review-grid{grid-template-columns:1fr}}
+
+/* ─── SECTION DIVIDERS ─── */
+.section-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+
+/* ─── STATS STRIP ─── */
+.fun-facts{padding:3rem 0;background:var(--color-secondary);text-align:center}
+.fun-facts .stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem}
+.fun-facts .stat-item{min-width:110px}
+.fun-facts .stat-number{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;color:#fff}
+.fun-facts .stat-label{font-family:var(--font-body);font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);margin-top:.2rem}
+
+/* FOOTER */
+.footer{background:var(--bg-page);padding-top:0}
+.footer-stripe{height:6px;background:linear-gradient(90deg,var(--color-primary) 33%,var(--color-secondary) 33% 66%,var(--color-accent) 66%)}
+.footer-inner{padding:2.5rem 0}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.footer-download h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:0.75rem}
+.store-badges{display:flex;gap:0.75rem;flex-wrap:wrap}
+.store-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--color-text);color:#fff;padding:0.5rem 1rem;border-radius:8px;font-size:0.78rem;font-weight:600;transition:opacity 0.3s}
+.store-badge:hover{opacity:0.85}
+.store-badge svg{width:20px;height:20px;fill:#fff}
+.footer-info p{font-size:0.82rem;color:var(--color-text-dim);line-height:1.8}
+.footer-info a{color:var(--color-accent);font-weight:600}
+.footer-bottom{text-align:center;font-size:0.82rem;color:var(--color-text-dim);padding:1rem 0;border-top:1px solid var(--color-border)}
+
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(239,71,111,0.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.1s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.2s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.3s}
+.reveal-stagger.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:0.4s}
+.reveal-stagger.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:0.5s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}
+  .blob{animation:none!important}
+  .device-wrap{animation:none!important}
+  .owl-mascot{animation:none!important}
+  .orbit{animation:none!important}
+  .orbit-icon{animation:none!important}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="ChobiShikhi - Home">
+      <span class="nav-owl"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#FFD166"/><circle cx="13" cy="15" r="5" fill="#fff"/><circle cx="23" cy="15" r="5" fill="#fff"/><circle cx="13" cy="15" r="2.5" fill="#2D3047"/><circle cx="23" cy="15" r="2.5" fill="#2D3047"/><path d="M15 24 Q18 27 21 24" stroke="#EF476F" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M18 19 L16.5 22 L19.5 22 Z" fill="#E9A94B"/><path d="M8 8 L13 13" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/><path d="M28 8 L23 13" stroke="#FFD166" stroke-width="2" stroke-linecap="round"/></svg></span>
+      ChobiShikhi
+    </a>
+    <ul class="nav-links">
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#parents">For Parents</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#pricing" class="nav-cta">Download Free</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#subjects">Subjects</a><a href="#how">How It Works</a><a href="#parents">For Parents</a><a href="#pricing">Pricing</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Learning is an<br><span>Adventure!</span> <i class="fas fa-dove"></i></h1>
+      <p>The most fun way for kids aged 3-10 to learn Bangla, English, math, science &amp; art - right from your phone. No ads. Ever.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-pink">Download Free</a>
+        <a href="#how" class="btn btn-mint-outline">Watch Demo ▶</a>
+      </div>
+    </div>
+    <div class="hero-device">
+      <div class="orbit">
+        <span class="orbit-icon">অ</span>
+        <span class="orbit-icon">A</span>
+        <span class="orbit-icon">১</span>
+        <span class="orbit-icon"><i class="fas fa-palette"></i></span>
+        <span class="orbit-icon"><i class="fas fa-microscope"></i></span>
+        <span class="orbit-icon">3</span>
+      </div>
+      <div class="device-wrap">
+        <img class="device-screen" src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=280&h=380&fit=crop&auto=format&q=80" alt="ChobiShikhi app showing fun learning activities" loading="eager" width="280" height="380">
+      </div>
+      <div class="owl-mascot">
+        <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="40" fill="#FFD166"/><circle cx="33" cy="38" r="12" fill="#fff"/><circle cx="57" cy="38" r="12" fill="#fff"/><circle cx="33" cy="38" r="6" fill="#2D3047"/><circle cx="57" cy="38" r="6" fill="#2D3047"/><circle cx="35" cy="36" r="2" fill="#fff"/><circle cx="59" cy="36" r="2" fill="#fff"/><path d="M45 50 L41 57 L49 57 Z" fill="#E9A94B"/><path d="M37 63 Q45 70 53 63" stroke="#EF476F" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M15 12 L30 30" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/><path d="M75 12 L60 30" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/><path d="M10 48 Q5 45 10 42" stroke="#FFD166" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M80 48 Q85 45 80 42" stroke="#FFD166" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><h2 class="section-title">Six Worlds to Explore <i class="fas fa-earth-americas"></i></h2><p class="section-subtitle">Every subject is a playground of interactive games, animated lessons, and creative challenges.</p></div>
+    <div class="subject-grid reveal-stagger reveal">
+      <div class="subject-card yellow"><div class="subject-icon"><i class="fas fa-font"></i></div><h3>বাংলা বর্ণমালা</h3><p class="subject-lessons">50+ lessons &middot; Vowels, Consonants &amp; Words</p></div>
+      <div class="subject-card mint"><div class="subject-icon"><i class="fas fa-font"></i></div><h3>English ABC</h3><p class="subject-lessons">45+ lessons &middot; Letters, Phonics &amp; Reading</p></div>
+      <div class="subject-card pink"><div class="subject-icon"><i class="fas fa-hashtag"></i></div><h3>Math Fun</h3><p class="subject-lessons">60+ lessons &middot; Numbers, Shapes &amp; Puzzles</p></div>
+      <div class="subject-card yellow"><div class="subject-icon"><i class="fas fa-microscope"></i></div><h3>Science World</h3><p class="subject-lessons">35+ lessons &middot; Animals, Space &amp; Nature</p></div>
+      <div class="subject-card mint"><div class="subject-icon"><i class="fas fa-palette"></i></div><h3>Drawing &amp; Art</h3><p class="subject-lessons">40+ lessons &middot; Colors, Crafts &amp; Creativity</p></div>
+      <div class="subject-card pink"><div class="subject-icon"><i class="fas fa-book-open"></i></div><h3>Stories &amp; Rhymes</h3><p class="subject-lessons">30+ stories &middot; Bangla &amp; English tales</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,55 720,5 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="#FFF8E1"/></svg>
+
+<!-- HOW KIDS LEARN -->
+<section id="how" class="path-section" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><h2 class="section-title">How Kids Learn on ChobiShikhi</h2><p class="section-subtitle">A playful 4-step loop that keeps learning exciting every single day.</p></div>
+    <div class="path-steps reveal-stagger reveal">
+      <div class="path-step"><div class="step-bubble yellow"><i class="fas fa-tv"></i></div><h3>Watch</h3><p>Fun animated lessons with characters kids love</p></div>
+      <div class="path-step"><div class="step-bubble mint"><i class="fas fa-gamepad"></i></div><h3>Play</h3><p>Interactive games that make concepts stick</p></div>
+      <div class="path-step"><div class="step-bubble pink"><i class="fas fa-pencil"></i></div><h3>Practice</h3><p>Quick quizzes adapted to each child's level</p></div>
+      <div class="path-step"><div class="step-bubble blue"><i class="fas fa-star"></i></div><h3>Earn</h3><p>Stars, badges &amp; rewards to stay motivated</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR PARENTS -->
+<section id="parents" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><h2 class="section-title">Built for Parents Too <i class="fas fa-users"></i></h2><p class="section-subtitle">You stay in control. We keep it safe, educational, and ad-free.</p></div>
+    <div class="parents-grid reveal">
+      <ul class="parent-features">
+        <li><span class="parent-check">✓</span><div class="parent-feature-text"><strong>Progress Dashboard</strong><span>See exactly what your child learned today, this week, and this month.</span></div></li>
+        <li><span class="parent-check">✓</span><div class="parent-feature-text"><strong>Screen Time Controls</strong><span>Set daily limits. The app gently reminds kids when it's time to stop.</span></div></li>
+        <li><span class="parent-check">✓</span><div class="parent-feature-text"><strong>Offline Mode</strong><span>Download lessons. Learn on car rides, flights, or without WiFi.</span></div></li>
+        <li><span class="parent-check">✓</span><div class="parent-feature-text"><strong>No Ads. Ever.</strong><span>Zero ads, zero in-app purchases kids can accidentally make.</span></div></li>
+        <li><span class="parent-check">✓</span><div class="parent-feature-text"><strong>Teacher-Designed Curriculum</strong><span>Aligned with NCTB guidelines by certified Bangladeshi educators.</span></div></li>
+      </ul>
+      <div class="parent-dashboard">
+        <div class="dashboard-header">
+          <div class="dashboard-avatar">A</div>
+          <div class="dashboard-name">Aryan's Progress<span>Age 5 &middot; Learning since Jan 2027</span></div>
+        </div>
+        <div class="dashboard-stats">
+          <div class="dash-stat"><div class="dash-stat-num yellow">142</div><div class="dash-stat-label">Lessons Done</div></div>
+          <div class="dash-stat"><div class="dash-stat-num mint">28</div><div class="dash-stat-label">Days Streak</div></div>
+          <div class="dash-stat"><div class="dash-stat-num pink"><i class="fas fa-star"></i> 85</div><div class="dash-stat-label">Stars Earned</div></div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-label"><span>বাংলা বর্ণমালা</span><span>78%</span></div><div class="progress-track"><div class="progress-fill yellow" style="width:0" data-width="78%"></div></div></div>
+        <div class="progress-bar-wrap"><div class="progress-label"><span>English ABC</span><span>65%</span></div><div class="progress-track"><div class="progress-fill mint" style="width:0" data-width="65%"></div></div></div>
+        <div class="progress-bar-wrap"><div class="progress-label"><span>Math Fun</span><span>42%</span></div><div class="progress-track"><div class="progress-fill pink" style="width:0" data-width="42%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,55 720,5 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="#FFF8E1"/></svg>
+
+<!-- PRICING -->
+<section id="pricing" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><h2 class="section-title">Start Free, Upgrade Anytime <i class="fas fa-gift"></i></h2></div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="price-name">Free Explorer</div>
+        <div class="price-amount">৳0</div>
+        <ul class="price-features">
+          <li>10 lessons per subject</li>
+          <li>Basic interactive games</li>
+          <li>1 child profile</li>
+          <li>Daily learning reminders</li>
+        </ul>
+        <a href="#" class="btn btn-mint" style="width:100%;justify-content:center">Get Started Free</a>
+      </div>
+      <div class="price-card premium">
+        <span class="price-badge">Most Popular <i class="fas fa-star"></i></span>
+        <div class="price-name">Premium Star</div>
+        <div class="price-amount">৳299<span>/month</span></div>
+        <ul class="price-features">
+          <li>Unlimited lessons - all subjects</li>
+          <li>All games &amp; creative activities</li>
+          <li>Full progress dashboard</li>
+          <li>Offline download mode</li>
+          <li>Screen time controls</li>
+          <li>Up to 3 child profiles</li>
+        </ul>
+        <a href="#" class="btn btn-pink" style="width:100%;justify-content:center">Start 7-Day Free Trial</a>
+      </div>
+    </div>
+    <div class="family-note reveal"><i class="fas fa-users"></i> <strong>Family Plan: ৳499/month</strong> - Everything in Premium for up to 4 children.</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><h2 class="section-title">Parents Love ChobiShikhi <i class="fas fa-heart"></i></h2></div>
+    <div class="review-grid reveal-stagger reveal">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My 5-year-old learned the entire Bangla alphabet in just 2 weeks! He asks for 'ChobiShikhi time' every day after school."</p>
+        <div class="review-author"><img class="review-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=NasreenAkter" alt="Nasreen Akter" width="36" height="36"><div><div class="review-name">Nasreen Akter</div><div class="review-child">Mother of Aryan (5)</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Finally, an app that teaches in Bangla AND English. The progress dashboard helps me see exactly what Mahi is learning."</p>
+        <div class="review-author"><img class="review-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=TanvirHasan" alt="Tanvir Hasan" width="36" height="36"><div><div class="review-name">Tanvir Hasan</div><div class="review-child">Father of Mahi (7)</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"No ads - that was the dealbreaker for me. My daughter uses it on our commute to Uttara every morning. Worth every taka."</p>
+        <div class="review-author"><img class="review-avatar" src="https://api.dicebear.com/7.x/personas/svg?seed=FarzanaRahman" alt="Farzana Rahman" width="36" height="36"><div><div class="review-name">Farzana Rahman</div><div class="review-child">Mother of Rida (4)</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C360,55 720,5 1080,30 C1260,45 1380,15 1440,30 L1440,60 L0,60Z" fill="#06D6A0"/></svg>
+<section class="fun-facts">
+  <div class="container">
+    <div class="stats-row reveal">
+      <div class="stat-item"><div class="stat-number" data-target="260">0</div><div class="stat-label">Lessons</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="500">0</div><div class="stat-label">Games &amp; Quizzes</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="100000">0</div><div class="stat-label">Happy Kids</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="6">0</div><div class="stat-label">Subject Worlds</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-stripe"></div>
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-download">
+        <h3>Download ChobiShikhi</h3>
+        <div class="store-badges">
+          <a href="#" class="store-badge"><svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>App Store</a>
+          <a href="#" class="store-badge"><svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333zm3.011-3.01l2.387 1.38a1 1 0 010 1.742l-2.39 1.382L15.2 12zM5.864 3.658L16.8 9.99l-2.3 2.3z"/></svg>Google Play</a>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p><strong>ChobiShikhi</strong> by Shikhi Labs, Dhaka<br>
+        Support: <a href="mailto:hello@chobhishikhi.com">hello@chobhishikhi.com</a><br>
+        Available in Bangla &amp; English</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Made with <i class="fas fa-heart"></i> in Bangladesh for every curious child &middot; &copy; 2026 ChobiShikhi</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Progress bars
+  const pObs=new IntersectionObserver(([e])=>{if(e.isIntersecting){document.querySelectorAll('.progress-fill').forEach(b=>{b.style.width=b.dataset.width});pObs.unobserve(e.target)}},{threshold:0.4});
+  const dash=document.querySelector('.parent-dashboard');
+  if(dash)pObs.observe(dash);
+
+  // Animated counters
+  const counters=document.querySelectorAll('[data-target]');
+  if(counters.length){
+    const motionOk=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateC(e.target);cObs.unobserve(e.target)}})},{threshold:.4});
+    counters.forEach(c=>cObs.observe(c));
+    function animateC(el){
+      const t=+el.dataset.target;
+      if(!motionOk){el.textContent=t>=1000?t.toLocaleString():t;return}
+      const dur=1600;let s=null;
+      function step(ts){if(!s)s=ts;const p=Math.min((ts-s)/dur,1);const ease=1-Math.pow(1-p,3);const v=Math.floor(ease*t);el.textContent=v>=1000?v.toLocaleString():v;if(p<1)requestAnimationFrame(step);else el.textContent=t>=1000?t.toLocaleString():t}
+      requestAnimationFrame(step);
+    }
+  }
+})();
+</script>
+</body>
+</html>

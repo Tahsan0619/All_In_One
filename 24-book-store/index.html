@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boishaakh Books - Your Literary Home in Bangladesh</title>
+<meta name="description" content="Boishaakh Books - Bangladesh's curated online bookshop. Bangla fiction, English literature, textbooks &amp; more. Book-of-the-month club. Nilkhet, Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#5C4033;--color-primary-dark:#4A3429;--color-primary-rgb:92,64,51;
+  --color-secondary:#F5EDDE;--color-accent:#B44E2B;
+  --bg-page:#FBF7F0;--bg-surface:#F5EDDE;--bg-card:#FFFFFF;--bg-dark:#2C1810;
+  --color-text:#2C1810;--color-text-dim:#7A6B5D;--color-border:rgba(92,64,51,.12);
+  --nav-scrolled-bg:#FBF7F0;
+  --font-display:'Spectral',serif;--font-body:'Literata',serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:17px}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1100px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .5s,box-shadow .5s;border-bottom:2px solid transparent}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(44,24,16,.06);border-bottom-color:var(--color-primary)}
+.nav-brand{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--color-primary);display:flex;align-items:center;gap:.5rem}
+.nav-brand svg{width:24px;height:24px}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-family:var(--font-body);font-size:.82rem;font-weight:600;color:var(--color-text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-search{display:flex;align-items:center;gap:.4rem;background:rgba(92,64,51,.06);border:1px solid var(--color-border);border-radius:20px;padding:.35rem .75rem;width:180px;transition:border-color .3s,width .3s}
+.nav-search:focus-within{border-color:var(--color-primary);width:220px}
+.nav-search input{background:none;border:none;color:var(--color-text);font-family:var(--font-body);font-size:.78rem;outline:none;width:100%}
+.nav-search input::placeholder{color:var(--color-text-dim)}
+.nav-search svg{width:15px;height:15px;color:var(--color-text-dim);flex-shrink:0}
+.nav-cta{padding:.45rem 1.1rem;background:var(--color-accent);color:#fff;font-size:.78rem;font-weight:600;border-radius:20px;transition:background .3s,transform .2s}
+.nav-cta:hover{background:#9A4024;transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:22px;height:2px;background:var(--color-primary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--color-primary)}
+@media(max-width:768px){.nav-links,.nav-search,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}.navbar{padding:0 1.25rem}}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;padding-top:80px;display:flex;flex-direction:column;background:var(--bg-surface);overflow:hidden}
+.spine-shelf{display:flex;justify-content:center;gap:.4rem;padding:2rem 0 1.5rem;overflow-x:auto;scrollbar-width:none}
+.spine-shelf::-webkit-scrollbar{display:none}
+.spine{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;text-orientation:mixed;padding:.75rem .5rem;border-radius:4px;font-family:var(--font-display);font-size:.72rem;font-weight:600;color:#fff;cursor:pointer;transition:transform .3s,box-shadow .3s;min-height:140px;letter-spacing:.05em}
+.spine:hover{transform:translateY(-8px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.spine-1{background:#8B4513;width:38px}.spine-2{background:#2F4F4F;width:32px}.spine-3{background:#8B0A1A;width:42px}
+.spine-4{background:#4B0082;width:28px}.spine-5{background:#1A5F7A;width:36px}.spine-6{background:#B44E2B;width:40px}
+.hero-featured{width:min(1100px,90vw);margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;padding:2rem 0 4rem;flex:1}
+.hero-book{position:relative;display:flex;justify-content:center}
+.hero-book img{width:280px;height:auto;border-radius:4px;box-shadow:8px 12px 30px rgba(44,24,16,.2);transform:perspective(800px) rotateY(-8deg);transition:transform .5s}
+.hero-book:hover img{transform:perspective(800px) rotateY(-2deg)}
+.hero-info h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.25rem);font-weight:700;line-height:1.3;margin-bottom:.5rem}
+.hero-info .hero-quote{font-style:italic;color:var(--color-text-dim);font-size:1.05rem;line-height:1.7;margin-bottom:1rem;border-left:3px solid var(--color-primary);padding-left:1rem}
+.hero-info .hero-author{font-family:var(--font-display);font-size:.95rem;font-weight:600;color:var(--color-primary);margin-bottom:.25rem}
+.hero-info .hero-desc{font-size:.9rem;color:var(--color-text-dim);margin-bottom:1.5rem;line-height:1.8}
+.hero-price{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--color-accent);margin-bottom:1.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;background:var(--color-accent);color:#fff;font-family:var(--font-body);font-size:.85rem;font-weight:600;border-radius:4px;transition:background .3s,transform .2s}
+.btn-primary:hover{background:#9A4024;transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;border:2px solid var(--color-primary);color:var(--color-primary);font-family:var(--font-body);font-size:.85rem;font-weight:600;border-radius:4px;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;z-index:3}
+.hero-wave svg{display:block;width:100%}
+@media(max-width:768px){.hero-featured{grid-template-columns:1fr;text-align:center}.hero-book img{width:220px}.hero-info .hero-quote{text-align:left}.hero-btns{justify-content:center}.spine{min-height:100px;font-size:.65rem}}
+
+/* ─── NEW ARRIVALS ─── */
+.new-arrivals{padding:5rem 0;background:var(--bg-page)}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title span{font-size:.78rem;font-weight:600;color:var(--color-accent);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:.25rem}
+.section-title h2{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700}
+.arrivals-scroll{display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent;scroll-snap-type:x mandatory}
+.arrivals-scroll::-webkit-scrollbar{height:4px}
+.arrivals-scroll::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:2px}
+.book-card{flex-shrink:0;width:180px;background:var(--bg-card);border-radius:8px;overflow:hidden;box-shadow:0 4px 15px rgba(44,24,16,.06);transition:transform .3s;scroll-snap-align:start;cursor:pointer}
+.book-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.book-card img{width:100%;height:240px;object-fit:cover}
+.book-card-body{padding:.75rem}
+.book-card-body h4{font-family:var(--font-display);font-size:.88rem;font-weight:600;line-height:1.3;margin-bottom:.15rem}
+.book-card-body .book-author{font-size:.72rem;color:var(--color-text-dim)}
+.book-card-body .book-price{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--color-accent);margin-top:.35rem}
+.book-card-body .book-rating{font-size:.72rem;color:var(--color-primary);margin-top:.15rem}
+
+/* ─── STAFF PICKS ─── */
+.staff-picks{padding:5rem 0;background:var(--bg-surface);position:relative}
+.staff-picks::before{content:'';position:absolute;top:-1px;left:0;right:0;height:50px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%)}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pick-card{background:var(--bg-card);border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(44,24,16,.06);transition:transform .3s;position:relative}
+.pick-card:hover{transform:translateY(-6px)}
+.pick-card img{width:100%;height:200px;object-fit:cover}
+.pick-body{padding:1.5rem;position:relative}
+.pick-body::before{content:'';position:absolute;top:-12px;left:0;right:0;height:14px;background:var(--bg-card);clip-path:polygon(0% 100%,3% 40%,6% 80%,10% 20%,15% 70%,20% 15%,25% 60%,30% 30%,35% 75%,40% 10%,45% 65%,50% 25%,55% 80%,60% 15%,65% 60%,70% 30%,75% 70%,80% 10%,85% 55%,90% 30%,95% 70%,100% 100%)}
+.pick-body .pick-staff{font-size:.78rem;color:var(--color-primary);font-weight:600;margin-bottom:.5rem;font-style:italic}
+.pick-body h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.pick-body p{font-size:.85rem;color:var(--color-text-dim);line-height:1.7;margin-bottom:.75rem}
+.pick-link{font-size:.82rem;font-weight:600;color:var(--color-accent);display:inline-flex;align-items:center;gap:.3rem;transition:gap .3s}
+.pick-link:hover{gap:.6rem}
+@media(max-width:768px){.picks-grid{grid-template-columns:1fr}}
+
+/* ─── BOOK CLUB ─── */
+.book-club{padding:5rem 0;background:var(--bg-page);text-align:center}
+.club-box{max-width:600px;margin:0 auto;border:2px solid var(--color-primary);border-radius:8px;padding:3rem 2rem;position:relative;background:var(--bg-card)}
+.club-box h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:.5rem}
+.club-box p{font-size:.95rem;color:var(--color-text-dim);margin-bottom:1.5rem;line-height:1.8}
+.club-price{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--color-accent);margin-bottom:1.5rem}
+.club-fans{display:flex;justify-content:center;gap:-.25rem;margin-bottom:1.5rem}
+.club-fans img{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg-card);margin-left:-8px}
+.club-fans img:first-child{margin-left:0}
+.club-count{font-size:.85rem;color:var(--color-text-dim);margin-bottom:1.5rem}
+
+/* ─── CATEGORIES ─── */
+.categories{padding:5rem 0;background:var(--bg-surface)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.cat-card{background:var(--bg-card);border-radius:8px;padding:1.75rem;border-left:4px solid;transition:transform .3s,box-shadow .3s}
+.cat-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(44,24,16,.1)}
+.cat-card:nth-child(1){border-color:#8B4513}.cat-card:nth-child(2){border-color:#2F4F4F}
+.cat-card:nth-child(3){border-color:#B44E2B}.cat-card:nth-child(4){border-color:#4B0082}
+.cat-card:nth-child(5){border-color:#1A5F7A}.cat-card:nth-child(6){border-color:#8B0A1A}
+.cat-icon{font-size:1.75rem;margin-bottom:.75rem}
+.cat-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:.25rem}
+.cat-card .cat-count{font-size:.78rem;color:var(--color-text-dim)}
+@media(max-width:768px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
+
+/* ─── BESTSELLERS ─── */
+.bestsellers{padding:5rem 0;background:var(--bg-page)}
+.best-list{max-width:800px;margin:0 auto}
+.best-item{display:flex;align-items:center;gap:1.25rem;padding:1.25rem 0;border-bottom:1px solid var(--color-border);transition:background .3s}
+.best-item:hover{background:rgba(92,64,51,.03)}
+.best-rank{font-family:var(--font-display);font-size:1.75rem;font-weight:700;color:var(--color-primary);min-width:40px;text-align:center}
+.best-item img{width:60px;height:80px;object-fit:cover;border-radius:4px;box-shadow:2px 4px 10px rgba(44,24,16,.1)}
+.best-info{flex:1}
+.best-info h4{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:.1rem}
+.best-info .best-author{font-size:.78rem;color:var(--color-text-dim)}
+.best-info .best-weeks{font-size:.72rem;color:var(--color-primary);margin-top:.15rem}
+.best-price{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-accent)}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:4rem 0 1.5rem;background:var(--bg-dark);color:var(--color-secondary)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+.footer-col h4{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-primary);margin-bottom:1rem}
+.footer-col p,.footer-col a{font-size:.85rem;color:rgba(245,237,222,.65);line-height:1.9;display:block;transition:color .3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-brand{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--color-primary);margin-bottom:.75rem}
+.footer-quote{font-style:italic;font-size:.85rem;color:rgba(245,237,222,.4);margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(245,237,222,.08);text-align:center}
+.footer-bottom{text-align:center;font-size:.75rem;color:rgba(245,237,222,.25);padding-top:1rem}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}}
+
+/* ─── STATS STRIP ─── */
+.stats-strip{padding:3rem 0;background:var(--bg-dark);text-align:center}
+.stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem}
+.stat-item{min-width:120px}
+.stat-number{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.5rem);font-weight:600;color:var(--color-primary)}
+.stat-label{font-family:var(--font-body);font-size:.78rem;color:rgba(245,237,222,.6);margin-top:.2rem}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;box-shadow:0 4px 15px rgba(92,64,51,.25)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.back-to-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.15s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.2s}
+.stagger-children.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:.25s}
+.stagger-children.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:.3s}
+.stagger-children.revealed>*:nth-child(7){opacity:1;transform:none;transition-delay:.35s}
+.stagger-children.revealed>*:nth-child(8){opacity:1;transform:none;transition-delay:.4s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+  .hero-book img{transform:none!important}
+  .spine{transform:none!important}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+    Boishaakh Books
+  </a>
+  <ul class="nav-links">
+    <li><a href="#arrivals">New Arrivals</a></li>
+    <li><a href="#picks">Staff Picks</a></li>
+    <li><a href="#club">Book Club</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#bestsellers">Bestsellers</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search by title..." aria-label="Search books">
+    </div>
+    <a href="#club" class="nav-cta">Join Book Club</a>
+  </div>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#arrivals">New Arrivals</a><a href="#picks">Staff Picks</a><a href="#club">Book Club</a><a href="#categories">Categories</a><a href="#bestsellers">Bestsellers</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="spine-shelf stagger-children reveal" aria-label="Browse by category">
+    <a href="#categories" class="spine spine-1">Fiction</a>
+    <a href="#categories" class="spine spine-2">Non-Fiction</a>
+    <a href="#categories" class="spine spine-3">Poetry</a>
+    <a href="#categories" class="spine spine-4">Children's</a>
+    <a href="#categories" class="spine spine-5">Academic</a>
+    <a href="#categories" class="spine spine-6">বাংলা সাহিত্য</a>
+  </div>
+  <div class="hero-featured">
+    <div class="hero-book">
+      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=350&h=500&fit=crop&auto=format&q=80" alt="Featured Book - The Glass Palace" loading="eager" width="350" height="500">
+    </div>
+    <div class="hero-info">
+      <div class="hero-quote">"Every building, every street, every corner of this city was a repository of memory."</div>
+      <h2>The Glass Palace</h2>
+      <div class="hero-author">by Amitav Ghosh</div>
+      <p class="hero-desc">A sweeping epic of love, war, and colonial history spanning Burma, Malaya, and India - one of South Asia's most beloved novels. A must-read for anyone who loves literary fiction with historical depth.</p>
+      <div class="hero-price">৳450</div>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Add to Cart <i class="fas fa-book"></i></a>
+        <a href="#arrivals" class="btn-outline">See More Books</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="var(--bg-page)" d="M0,40 C240,80 480,0 720,40 S1200,80 1440,30 L1440,80 L0,80 Z"/></svg>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="new-arrivals" id="arrivals">
+  <div class="container">
+    <div class="section-title reveal"><span>Just Landed</span><h2>Fresh Off the Press <i class="fas fa-book"></i></h2></div>
+    <div class="arrivals-scroll stagger-children reveal">
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=400&fit=crop&auto=format&q=80" alt="The Promise of Dhaka" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>The Promise of Dhaka</h4><span class="book-author">Shaheen Akhtar</span><div class="book-price">৳520</div><div class="book-rating">★★★★★ (48)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?w=300&h=400&fit=crop&auto=format&q=80" alt="Sonnets from the Padma" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Sonnets from the Padma</h4><span class="book-author">Rafiqun Nabi</span><div class="book-price">৳320</div><div class="book-rating">★★★★ (31)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=300&h=400&fit=crop&auto=format&q=80" alt="Digital Bangladesh" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Digital Bangladesh 2030</h4><span class="book-author">Anisul Hoque</span><div class="book-price">৳480</div><div class="book-rating">★★★★★ (67)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=300&h=400&fit=crop&auto=format&q=80" alt="Midnight Bazaar" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Midnight Bazaar</h4><span class="book-author">Tahmima Anam</span><div class="book-price">৳380</div><div class="book-rating">★★★★ (42)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?w=300&h=400&fit=crop&auto=format&q=80" alt="Tiger Tales" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Tiger Tales (Children's)</h4><span class="book-author">Zafar Iqbal</span><div class="book-price">৳250</div><div class="book-rating">★★★★★ (89)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=300&h=400&fit=crop&auto=format&q=80" alt="The Startup Mindset" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>The Startup Mindset</h4><span class="book-author">Fahim Ahmed</span><div class="book-price">৳420</div><div class="book-rating">★★★★ (55)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=300&h=400&fit=crop&auto=format&q=80" alt="Bengal Through the Ages" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Bengal Through the Ages</h4><span class="book-author">Nurul Momen</span><div class="book-price">৳550</div><div class="book-rating">★★★★★ (36)</div></div></div>
+      <div class="book-card"><img src="https://images.unsplash.com/photo-1608889825103-f529de56b7fb?w=300&h=400&fit=crop&auto=format&q=80" alt="Graphic Dhaka" loading="lazy" width="300" height="400"><div class="book-card-body"><h4>Graphic Dhaka</h4><span class="book-author">Sabyasachi Mistry</span><div class="book-price">৳600</div><div class="book-rating">★★★★ (28)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF PICKS -->
+<section class="staff-picks" id="picks">
+  <div class="container" style="position:relative;z-index:1;padding-top:2rem">
+    <div class="section-title reveal"><span>Personally Recommended</span><h2>Staff Picks This Month</h2></div>
+    <div class="picks-grid stagger-children reveal">
+      <div class="pick-card">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=500&h=300&fit=crop&auto=format&q=80" alt="Farhan's Pick" loading="lazy" width="500" height="300">
+        <div class="pick-body">
+          <div class="pick-staff"><i class="fas fa-book-open"></i> Recommended by Farhan, our Fiction Curator</div>
+          <h3>A Golden Age - Tahmima Anam</h3>
+          <p>"This novel about 1971 is the most emotionally devastating and beautiful fiction to come out of Bangladesh. I re-read it every December."</p>
+          <a href="#" class="pick-link">Shop This Pick →</a>
+        </div>
+      </div>
+      <div class="pick-card">
+        <img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?w=500&h=300&fit=crop&auto=format&q=80" alt="Nusrat's Pick" loading="lazy" width="500" height="300">
+        <div class="pick-body">
+          <div class="pick-staff"><i class="fas fa-book-open"></i> Recommended by Nusrat, our Non-Fiction Editor</div>
+          <h3>Sapiens - Yuval Noah Harari</h3>
+          <p>"If you read one non-fiction book this year, make it this. It changed how I think about everything - from agriculture to AI."</p>
+          <a href="#" class="pick-link">Shop This Pick →</a>
+        </div>
+      </div>
+      <div class="pick-card">
+        <img src="https://images.unsplash.com/photo-1629992101753-56d196c8aabb?w=500&h=300&fit=crop&auto=format&q=80" alt="Tamim's Pick" loading="lazy" width="500" height="300">
+        <div class="pick-body">
+          <div class="pick-staff"><i class="fas fa-book-open"></i> Recommended by Tamim, Children's Section</div>
+          <h3>Abol Tabol - Sukumar Ray</h3>
+          <p>"The greatest Bangla nonsense poetry ever written. My son can recite five of them from memory. A masterpiece for every Bengali child."</p>
+          <a href="#" class="pick-link">Shop This Pick →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CLUB -->
+<section class="book-club" id="club">
+  <div class="container">
+    <div class="club-box reveal">
+      <h2><i class="fas fa-book"></i> Book of the Month Club</h2>
+      <p>Join 2,400+ readers across Bangladesh. Every month receive a hand-picked book, an exclusive discussion guide, and an author Q&A session online.</p>
+      <div class="club-price">৳500/month</div>
+      <div class="club-fans">
+        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Reader1" alt="" width="36" height="36">
+        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Reader2" alt="" width="36" height="36">
+        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Reader3" alt="" width="36" height="36">
+        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Reader4" alt="" width="36" height="36">
+        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Reader5" alt="" width="36" height="36">
+      </div>
+      <div class="club-count">2,400+ members and growing</div>
+      <a href="#" class="btn-primary">Subscribe Now →</a>
+    </div>
+  </div>
+</section>
+
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-row reveal">
+      <div class="stat-item"><div class="stat-number" data-target="15000">0</div><div class="stat-label">Books in Catalogue</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="2400">0</div><div class="stat-label">Book Club Members</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="120">0</div><div class="stat-label">Bangladeshi Authors</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="12">0</div><div class="stat-label">Years Serving Readers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-title reveal"><span>Browse</span><h2>Shop by Category</h2></div>
+    <div class="cat-grid stagger-children reveal">
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-book-open"></i></div><h3>Bangla Fiction</h3><span class="cat-count">1,200+ titles</span></div>
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-earth-americas"></i></div><h3>English Literature</h3><span class="cat-count">850+ titles</span></div>
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-lightbulb"></i></div><h3>Self-Help & Business</h3><span class="cat-count">420+ titles</span></div>
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-child"></i></div><h3>Children's & Young Adult</h3><span class="cat-count">680+ titles</span></div>
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-graduation-cap"></i></div><h3>Academic & Textbooks</h3><span class="cat-count">950+ titles</span></div>
+      <div class="cat-card"><div class="cat-icon"><i class="fas fa-pen-nib"></i></div><h3>Poetry & Comics</h3><span class="cat-count">310+ titles</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="bestsellers" id="bestsellers">
+  <div class="container">
+    <div class="section-title reveal"><span>This Week</span><h2>Bestseller Chart <i class="fas fa-chart-column"></i></h2></div>
+    <div class="best-list stagger-children reveal">
+      <div class="best-item"><span class="best-rank">1</span><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=80&h=110&fit=crop&auto=format&q=80" alt="Bestseller 1" loading="lazy" width="80" height="110"><div class="best-info"><h4>আরণ্যক (Aranyak)</h4><span class="best-author">Bibhutibhushan Bandyopadhyay</span><span class="best-weeks">12 weeks on list</span></div><div class="best-price">৳350</div></div>
+      <div class="best-item"><span class="best-rank">2</span><img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=80&h=110&fit=crop&auto=format&q=80" alt="Bestseller 2" loading="lazy" width="80" height="110"><div class="best-info"><h4>Atomic Habits</h4><span class="best-author">James Clear</span><span class="best-weeks">28 weeks on list</span></div><div class="best-price">৳580</div></div>
+      <div class="best-item"><span class="best-rank">3</span><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=80&h=110&fit=crop&auto=format&q=80" alt="Bestseller 3" loading="lazy" width="80" height="110"><div class="best-info"><h4>পদ্মা নদীর মাঝি</h4><span class="best-author">Manik Bandyopadhyay</span><span class="best-weeks">8 weeks on list</span></div><div class="best-price">৳280</div></div>
+      <div class="best-item"><span class="best-rank">4</span><img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=80&h=110&fit=crop&auto=format&q=80" alt="Bestseller 4" loading="lazy" width="80" height="110"><div class="best-info"><h4>The Kite Runner</h4><span class="best-author">Khaled Hosseini</span><span class="best-weeks">15 weeks on list</span></div><div class="best-price">৳520</div></div>
+      <div class="best-item"><span class="best-rank">5</span><img src="https://images.unsplash.com/photo-1474932430478-367dbb6832c1?w=80&h=110&fit=crop&auto=format&q=80" alt="Bestseller 5" loading="lazy" width="80" height="110"><div class="best-info"><h4>হাজার বছর ধরে</h4><span class="best-author">Zahir Raihan</span><span class="best-weeks">10 weeks on list</span></div><div class="best-price">৳320</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand"><i class="fas fa-book"></i> Boishaakh Books</div>
+        <p>Nilkhet Book Market, Stall 42<br>Near Bangla Academy, Dhaka 1000<br><a href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a></p>
+        <p style="margin-top:.5rem">Open: Sat - Thu 10AM - 8PM<br>Friday: Closed</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Browse All Books</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Book Club</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Bulk Orders</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Delivery (৳60 nationwide)</a>
+        <a href="#">Returns Policy</a>
+        <a href="#">Track Order</a>
+        <a href="#">Facebook Reading Group</a>
+      </div>
+    </div>
+    <div class="footer-quote">"A room without books is like a body without a soul." - Cicero</div>
+    <div class="footer-bottom">&copy; 2026 Boishaakh Books - Nilkhet, Dhaka &middot; For the love of reading</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Animated counters */
+  const counters=document.querySelectorAll('[data-target]');
+  if(counters.length){
+    const motionOk=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateC(e.target);cObs.unobserve(e.target)}})},{threshold:.4});
+    counters.forEach(c=>cObs.observe(c));
+    function animateC(el){
+      const t=+el.dataset.target;
+      if(!motionOk){el.textContent=t>=1000?t.toLocaleString():t;return}
+      const dur=1600;let s=null;
+      function step(ts){if(!s)s=ts;const p=Math.min((ts-s)/dur,1);const ease=1-Math.pow(1-p,3);const v=Math.floor(ease*t);el.textContent=v>=1000?v.toLocaleString():v;if(p<1)requestAnimationFrame(step);else el.textContent=t>=1000?t.toLocaleString():t}
+      requestAnimationFrame(step);
+    }
+  }
+
+  /* Search placeholder cycling */
+  (function(){
+    const input=document.querySelector('.nav-search input');
+    if(!input) return;
+    const ph=['Search by title...','Search by author...','Search by ISBN...'];
+    let i=0;
+    setInterval(()=>{i=(i+1)%ph.length;input.placeholder=ph[i]},3000);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Settings — NexGen Labs</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon">N</div><span>NexGen Labs</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section"><div class="sidebar-section-label">Main</div>
+        <a href="index.html" class="nav-item"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+        <a href="tables.html" class="nav-item"><span class="nav-icon">📋</span><span>Data Tables</span></a>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-section-label">CRM</div>
+        <a href="contacts.html" class="nav-item"><span class="nav-icon">👤</span><span>Contacts</span></a>
+        <a href="pipeline.html" class="nav-item"><span class="nav-icon">🔀</span><span>Pipeline</span></a>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-section-label">Finance</div>
+        <a href="finance.html" class="nav-item"><span class="nav-icon">💰</span><span>Overview</span></a>
+        <a href="invoices.html" class="nav-item"><span class="nav-icon">🧾</span><span>Invoices</span></a>
+      </div>
+      <div class="sidebar-section"><div class="sidebar-section-label">Analytics</div>
+        <a href="analytics.html" class="nav-item"><span class="nav-icon">📈</span><span>Analytics</span></a>
+      </div>
+      <div class="sidebar-section">
+        <a href="settings.html" class="nav-item active"><span class="nav-icon">⚙️</span><span>Settings</span></a>
+        <a href="notifications.html" class="nav-item"><span class="nav-icon">🔔</span><span>Notifications</span><span class="nav-badge">3</span></a>
+        <a href="team.html" class="nav-item"><span class="nav-icon">👥</span><span>Team</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user"><div class="user-av">TA</div><div class="user-info"><div class="user-name">Tahsan Islam</div><div class="user-org">NexGen Labs</div></div></div>
+      <button class="sidebar-collapse-btn"><span class="nav-icon">◀</span><span>Collapse</span></button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <div class="main-wrap">
+    <header class="header">
+      <button class="header-hamburger">☰</button>
+      <div class="breadcrumb"><a href="index.html">Dashboard</a><span class="sep">/</span><span class="current">Settings</span></div>
+      <div class="header-spacer"></div>
+      <div class="header-search"><span>🔍</span><span>Search...</span><kbd>Ctrl+K</kbd></div>
+      <div class="header-actions">
+        <button class="header-btn theme-toggle-btn">🌙</button>
+        <div class="header-notif-btn" style="position:relative">
+          <button class="header-btn">🔔<span class="badge"></span></button>
+          <div class="notif-mini-dropdown" style="position:absolute;right:0;top:100%;margin-top:8px;width:320px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);z-index:60;display:none;overflow:hidden">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px">Notifications</div>
+            <div class="notif-mini-list" style="max-height:240px;overflow-y:auto"></div>
+            <a href="notifications.html" style="display:block;padding:10px;text-align:center;font-size:12px;color:var(--accent);border-top:1px solid var(--border)">View all</a>
+          </div>
+        </div>
+        <div class="header-user"><div class="av">TA</div></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header"><h1>Settings</h1></div>
+
+      <div class="settings-grid">
+        <!-- SETTINGS NAV -->
+        <div class="settings-nav">
+          <button class="settings-nav-btn active" data-section="account">👤 Account</button>
+          <button class="settings-nav-btn" data-section="billing">💳 Billing</button>
+          <button class="settings-nav-btn" data-section="integrations">🔌 Integrations</button>
+          <button class="settings-nav-btn" data-section="api">🔑 API</button>
+          <button class="settings-nav-btn" data-section="appearance">🎨 Appearance</button>
+        </div>
+
+        <!-- SETTINGS CONTENT -->
+        <div class="settings-content">
+
+          <!-- ACCOUNT SECTION -->
+          <div class="settings-section active" id="sec-account">
+            <h2>Account Settings</h2>
+            <form id="profileForm" class="settings-form">
+              <div class="form-row">
+                <div class="profile-avatar-wrap">
+                  <div class="profile-avatar-lg">TA</div>
+                  <button type="button" class="btn btn-secondary" onclick="document.getElementById('avatar-upload').click()">Change Photo</button>
+                  <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="if(this.files[0]){var r=new FileReader();r.onload=function(e){document.querySelector('.profile-avatar-lg').style.cssText='background-image:url('+e.target.result+');background-size:cover;color:transparent';App.showToast('Photo updated','success')};r.readAsDataURL(this.files[0])}">
+                </div>
+              </div>
+              <div class="form-row two-col">
+                <div class="form-group"><label>Full Name</label><input type="text" value="Tahsan Islam"></div>
+                <div class="form-group"><label>Email</label><input type="email" value="tahsan@nexgenlabs.io"></div>
+              </div>
+              <div class="form-row two-col">
+                <div class="form-group"><label>Role</label><input type="text" value="Owner" disabled></div>
+                <div class="form-group">
+                  <label>Timezone</label>
+                  <select>
+                    <option>UTC-05:00 Eastern</option>
+                    <option>UTC-06:00 Central</option>
+                    <option>UTC-07:00 Mountain</option>
+                    <option>UTC-08:00 Pacific</option>
+                    <option selected>UTC+06:00 Dhaka</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+
+            <div class="settings-divider"></div>
+
+            <h3>Change Password</h3>
+            <form class="settings-form" onsubmit="event.preventDefault();App.showToast('Password updated','success')">
+              <div class="form-row two-col">
+                <div class="form-group"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+                <div class="form-group"><label>New Password</label><input type="password" placeholder="••••••••"></div>
+              </div>
+              <button type="submit" class="btn btn-secondary">Update Password</button>
+            </form>
+
+            <div class="settings-divider"></div>
+
+            <h3>Two-Factor Authentication</h3>
+            <div class="toggle-row">
+              <div><strong>Enable 2FA</strong><p style="font-size:12px;color:var(--text-tertiary);margin:4px 0 0">Add an extra layer of security to your account</p></div>
+              <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <!-- BILLING SECTION -->
+          <div class="settings-section" id="sec-billing">
+            <h2>Billing & Plans</h2>
+            <div class="plan-cards">
+              <div class="plan-card"><div class="plan-name">Starter</div><div class="plan-price">$0<span>/mo</span></div><ul class="plan-features"><li>5 team members</li><li>10K records</li><li>Basic analytics</li><li>Email support</li></ul><button class="btn btn-secondary" disabled>Current Plan</button></div>
+              <div class="plan-card recommended"><div class="plan-badge">Recommended</div><div class="plan-name">Pro</div><div class="plan-price">$49<span>/mo</span></div><ul class="plan-features"><li>25 team members</li><li>100K records</li><li>Advanced analytics</li><li>Priority support</li><li>API access</li></ul><button class="btn btn-primary" onclick="this.textContent='\u2713 Current Plan';this.disabled=true;this.style.opacity='.6';App.showToast('Upgraded to Pro plan!','success')">Upgrade</button></div>
+              <div class="plan-card"><div class="plan-name">Enterprise</div><div class="plan-price">$199<span>/mo</span></div><ul class="plan-features"><li>Unlimited members</li><li>Unlimited records</li><li>Custom analytics</li><li>Dedicated support</li><li>SSO & SAML</li><li>Custom contracts</li></ul><button class="btn btn-secondary" onclick="App.showToast('Our sales team will reach out within 24 hours','success');this.textContent='\u2713 Request Sent';this.disabled=true">Contact Sales</button></div>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>Usage</h3>
+            <div class="usage-meters">
+              <div class="usage-item"><div class="usage-label"><span>Team Members</span><span>3 / 5</span></div><div class="usage-bar"><div class="usage-fill" style="width:60%"></div></div></div>
+              <div class="usage-item"><div class="usage-label"><span>Records</span><span>2,847 / 10,000</span></div><div class="usage-bar"><div class="usage-fill" style="width:28.5%"></div></div></div>
+              <div class="usage-item"><div class="usage-label"><span>Storage</span><span>1.2 GB / 5 GB</span></div><div class="usage-bar"><div class="usage-fill" style="width:24%"></div></div></div>
+              <div class="usage-item"><div class="usage-label"><span>API Calls</span><span>4,200 / 10,000</span></div><div class="usage-bar"><div class="usage-fill" style="width:42%"></div></div></div>
+            </div>
+          </div>
+
+          <!-- INTEGRATIONS SECTION -->
+          <div class="settings-section" id="sec-integrations">
+            <h2>Integrations</h2>
+            <div class="integrations-grid" id="integrationsGrid"></div>
+          </div>
+
+          <!-- API SECTION -->
+          <div class="settings-section" id="sec-api">
+            <h2>API Keys</h2>
+            <div class="api-key-row">
+              <div class="form-group" style="flex:1"><label>API Key</label><div class="api-key-display"><code>nxg_sk_••••••••••••••••••••3f8a</code><button class="btn btn-secondary" onclick="App.showToast('Key copied to clipboard','success')">Copy</button></div></div>
+            </div>
+            <button class="btn btn-secondary" onclick="App.showToast('Key regenerated','warning')" style="margin-top:12px">Regenerate Key</button>
+
+            <div class="settings-divider"></div>
+
+            <h3>Webhooks</h3>
+            <div class="form-group"><label>Webhook URL</label><input type="url" placeholder="https://your-app.com/webhook" value="https://nexgenlabs.io/api/webhook"></div>
+            <div class="toggle-row" style="margin-top:12px">
+              <div><strong>Enable Webhooks</strong><p style="font-size:12px;color:var(--text-tertiary);margin:4px 0 0">Send real-time event notifications</p></div>
+              <label class="toggle"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <!-- APPEARANCE SECTION -->
+          <div class="settings-section" id="sec-appearance">
+            <h2>Appearance</h2>
+            <h3>Theme</h3>
+            <div class="theme-options">
+              <label class="theme-radio"><input type="radio" name="theme" value="dark" checked><span class="theme-preview dark-preview"></span><span>Dark</span></label>
+              <label class="theme-radio"><input type="radio" name="theme" value="light"><span class="theme-preview light-preview"></span><span>Light</span></label>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>Sidebar</h3>
+            <div class="toggle-row">
+              <div><strong>Collapsed by default</strong><p style="font-size:12px;color:var(--text-tertiary);margin:4px 0 0">Start with a compact sidebar</p></div>
+              <label class="toggle"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>Density</h3>
+            <div class="form-group">
+              <select onchange="App.showToast('Density updated','success')">
+                <option>Comfortable</option>
+                <option selected>Default</option>
+                <option>Compact</option>
+              </select>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>Language</h3>
+            <div class="form-group">
+              <select onchange="App.showToast('Language updated','success')">
+                <option selected>English (US)</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+                <option>Japanese</option>
+                <option>Bengali</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="cmd-overlay"><div class="cmd-modal"><div class="cmd-input"><span>🔍</span><input type="text" placeholder="Type a command or search..."><kbd>ESC</kbd></div><div class="cmd-results"></div></div></div>
+
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

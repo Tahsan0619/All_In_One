@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Esports Alliance - Bangladesh's Premier Esports Organization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Exo+2:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9D00FF;
+            --primary-glow: rgba(157,0,255,0.4);
+            --lime: #00FF88;
+            --bg: #0A0A0F;
+            --surface: #111118;
+            --surface-light: #1A1A25;
+            --text: #E8E8E8;
+            --text-dim: #888;
+            --font-display: 'Press Start 2P', cursive;
+            --font-body: 'Exo 2', sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.7; overflow-x: hidden; }
+
+        /* SCANLINES OVERLAY */
+        body::after {
+            content: ''; position: fixed; inset: 0; z-index: 9999;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+            pointer-events: none;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.6rem 2rem; background: transparent; transition: all 0.4s;
+        }
+        .navbar.scrolled { background: rgba(10,10,15,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(157,0,255,0.15); }
+        .nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+        .nav-logo svg { width: 30px; height: 30px; }
+        .nav-logo span { font-family: var(--font-display); font-size: 0.65rem; color: var(--primary); letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 1.3rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-live {
+            background: var(--lime); color: #000; padding: 0.4rem 1rem;
+            border-radius: 4px; font-weight: 800; font-size: 0.72rem;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.4rem;
+            animation: livePulse 2s infinite;
+        }
+        @keyframes livePulse { 0%,100%{box-shadow:0 0 8px rgba(0,255,136,0.3);} 50%{box-shadow:0 0 20px rgba(0,255,136,0.6);} }
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; z-index: 1100; }
+        .hamburger span { width: 24px; height: 2.5px; background: var(--text); border-radius: 3px; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(10,10,15,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a { font-family: var(--font-display); font-size: 0.7rem; color: var(--primary); text-decoration: none; letter-spacing: 3px; }
+
+        /* HERO */
+        .hero {
+            position: relative; min-height: 100vh; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; overflow: hidden; padding: 2rem;
+        }
+        /* Canvas for particles */
+        #heroCanvas { position: absolute; inset: 0; z-index: 0; }
+        .hero-content { position: relative; z-index: 2; }
+
+        /* GLITCH TEXT */
+        .glitch-wrap { position: relative; display: inline-block; }
+        .glitch-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 4vw, 2.5rem);
+            color: var(--text); position: relative;
+            letter-spacing: 4px;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; overflow: hidden;
+        }
+        .glitch-text::before {
+            color: #FF0000; z-index: -1;
+            animation: glitchR 3s infinite linear alternate-reverse;
+            clip-path: inset(0 0 70% 0);
+        }
+        .glitch-text::after {
+            color: #00FFFF; z-index: -1;
+            animation: glitchB 2.5s infinite linear alternate-reverse;
+            clip-path: inset(70% 0 0 0);
+        }
+        @keyframes glitchR {
+            0%,90%{transform:translate(0);} 91%{transform:translate(-3px,1px);} 93%{transform:translate(2px,-1px);} 95%{transform:translate(-1px,2px);} 97%{transform:translate(3px,0);} 100%{transform:translate(0);}
+        }
+        @keyframes glitchB {
+            0%,88%{transform:translate(0);} 89%{transform:translate(3px,-1px);} 92%{transform:translate(-2px,1px);} 94%{transform:translate(1px,-2px);} 96%{transform:translate(-3px,0);} 100%{transform:translate(0);}
+        }
+        .hero-sub {
+            font-size: 0.9rem; color: var(--text-dim); margin: 1rem 0 1.5rem;
+            letter-spacing: 2px;
+        }
+        /* Countdown */
+        .countdown-wrap { margin-bottom: 2rem; }
+        .countdown-label {
+            font-family: var(--font-display); font-size: 0.55rem; color: var(--lime);
+            letter-spacing: 3px; margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem; justify-content: center;
+        }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: liveDot 1.5s infinite; }
+        @keyframes liveDot { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .countdown {
+            display: flex; gap: 0.8rem; justify-content: center;
+        }
+        .cd-unit { text-align: center; }
+        .cd-val {
+            font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--primary); display: block; margin-bottom: 0.2rem;
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+        .cd-lbl { font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--lime); color: #000; padding: 0.6rem 1.5rem;
+            font-weight: 800; font-size: 0.82rem; text-transform: uppercase;
+            letter-spacing: 1px; border: none; border-radius: 4px; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; font-family: var(--font-body);
+        }
+        .btn-primary:hover { box-shadow: 0 0 25px rgba(0,255,136,0.4); transform: translateY(-2px); }
+        .btn-outline {
+            border: 2px solid var(--primary); color: var(--primary); padding: 0.55rem 1.5rem;
+            font-weight: 800; font-size: 0.82rem; text-transform: uppercase;
+            letter-spacing: 1px; background: transparent; border-radius: 4px; cursor: pointer;
+            transition: all 0.3s; text-decoration: none; font-family: var(--font-body);
+        }
+        .btn-outline:hover { background: rgba(157,0,255,0.1); box-shadow: 0 0 20px var(--primary-glow); }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .section-lg { padding: 8rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            font-family: var(--font-display); font-size: 0.6rem;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--primary); margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: var(--font-body); font-size: clamp(1.3rem, 3vw, 2rem);
+            font-weight: 900; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ROSTERS */
+        .roster-scroll { display: flex; gap: 1.5rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; }
+        .roster-scroll::-webkit-scrollbar { height: 4px; }
+        .roster-scroll::-webkit-scrollbar-track { background: var(--surface); }
+        .roster-scroll::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 2px; }
+        .roster-division { flex-shrink: 0; scroll-snap-align: start; width: 280px; }
+        .roster-division h3 {
+            font-family: var(--font-display); font-size: 0.6rem; letter-spacing: 3px;
+            color: var(--lime); margin-bottom: 0.8rem; text-transform: uppercase;
+        }
+        .player-card {
+            background: var(--surface); border-radius: 8px; padding: 0.8rem;
+            border: 1px solid rgba(157,0,255,0.15); margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.8rem;
+            transition: all 0.3s;
+        }
+        .player-card:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+        .player-card img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--primary); }
+        .player-ign { font-weight: 800; font-size: 0.85rem; }
+        .player-role { font-size: 0.7rem; color: var(--text-dim); }
+
+        /* ACHIEVEMENTS */
+        .achievements-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+        .trophy-card {
+            background: var(--surface); border: 1px solid rgba(157,0,255,0.2);
+            border-radius: 10px; padding: 1.5rem 2rem; text-align: center;
+            transition: all 0.4s; min-width: 200px;
+        }
+        .trophy-card:hover { border-color: var(--primary); box-shadow: 0 0 25px var(--primary-glow); transform: translateY(-4px); }
+        .trophy-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .trophy-card h3 { font-size: 0.85rem; font-weight: 800; margin-bottom: 0.2rem; }
+        .trophy-card p { font-size: 0.75rem; color: var(--text-dim); }
+
+        /* TOURNAMENTS */
+        .tourney-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        .tourney-card {
+            background: var(--surface); border-radius: 10px; overflow: hidden;
+            border: 1px solid rgba(157,0,255,0.1); transition: all 0.4s;
+        }
+        .tourney-card:hover { border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); transform: translateY(-4px); }
+        .tourney-header { padding: 1.2rem; }
+        .tourney-status {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px;
+            font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .tourney-status.live { background: var(--lime); color: #000; animation: livePulse 2s infinite; }
+        .tourney-status.upcoming { background: var(--primary); color: #fff; }
+        .tourney-status.open { background: rgba(255,165,0,0.2); color: orange; }
+        .tourney-card h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .tourney-meta { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+        .tourney-prize {
+            font-family: var(--font-display); font-size: 0.8rem; color: var(--lime);
+            margin-bottom: 0.8rem;
+        }
+        .btn-tourney {
+            display: inline-block; padding: 0.4rem 1rem; font-size: 0.75rem;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+            border-radius: 4px; text-decoration: none; transition: all 0.3s;
+            font-family: var(--font-body);
+        }
+        .btn-tourney.watch { background: var(--lime); color: #000; }
+        .btn-tourney.register { background: var(--primary); color: #fff; }
+
+        /* MERCH */
+        .merch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .merch-card {
+            background: var(--surface); border-radius: 10px; overflow: hidden;
+            border: 1px solid rgba(157,0,255,0.1); transition: all 0.4s; text-align: center;
+        }
+        .merch-card:hover { border-color: var(--primary); box-shadow: 0 0 25px var(--primary-glow); }
+        .merch-card img { width: 100%; height: 200px; object-fit: cover; }
+        .merch-body { padding: 1rem; }
+        .merch-body h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .merch-price { font-family: var(--font-display); font-size: 0.75rem; color: var(--lime); margin-bottom: 0.6rem; }
+        .btn-buy {
+            background: var(--primary); color: #fff; padding: 0.4rem 1.2rem;
+            border: none; border-radius: 4px; font-weight: 800; font-size: 0.75rem;
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase;
+            letter-spacing: 1px; font-family: var(--font-body);
+        }
+        .btn-buy:hover { box-shadow: 0 0 20px var(--primary-glow); }
+
+        /* JOIN */
+        .join-section {
+            border-top: 1px solid rgba(157,0,255,0.2);
+            border-bottom: 1px solid rgba(157,0,255,0.2);
+        }
+        .join-roles { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .role-tag {
+            background: var(--surface-light); border: 1px solid rgba(157,0,255,0.2);
+            padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.82rem; font-weight: 700;
+        }
+        .role-tag .game { color: var(--primary); font-size: 0.7rem; display: block; }
+
+        /* SPONSORS */
+        .sponsors-row { display: flex; gap: 2.5rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .sponsor-name { font-weight: 800; font-size: 1rem; color: #444; transition: all 0.3s; cursor: default; }
+        .sponsor-name:hover { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); }
+
+        /* FOOTER */
+        .footer { background: var(--bg); text-align: center; padding: 3rem 2rem 2rem; border-top: 1px solid rgba(157,0,255,0.1); }
+        .footer-logo { font-family: var(--font-display); font-size: 0.8rem; color: var(--primary); letter-spacing: 3px; margin-bottom: 1rem; }
+        .footer-socials { display: flex; gap: 1.2rem; justify-content: center; margin-bottom: 1rem; }
+        .footer-socials a { color: var(--text-dim); font-size: 0.82rem; font-weight: 700; text-decoration: none; transition: color 0.3s; }
+        .footer-socials a:hover { color: var(--primary); }
+        .footer p { font-size: 0.75rem; color: var(--text-dim); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+            .glitch-text::before, .glitch-text::after { animation: none; display: none; }
+            body::after { display: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .tourney-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .merch-grid { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; }
+            .join-roles { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .countdown { gap: 0.4rem; }
+            .cd-val { font-size: 1rem; }
+            .achievements-grid { flex-direction: column; align-items: center; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+        <svg viewBox="0 0 30 30" fill="none"><path d="M15 2L3 12L8 12L8 25L22 25L22 12L27 12Z" stroke="#9D00FF" stroke-width="2" fill="none"/><circle cx="11" cy="16" r="2" fill="#9D00FF"/><circle cx="19" cy="16" r="2" fill="#9D00FF"/></svg>
+        <span>BD ESPORTS</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#rosters">Teams</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#merch">Merch</a></li>
+        <li><a href="#join">Join</a></li>
+        <li><a href="#" class="btn-live"><span class="live-dot" style="width:6px;height:6px;"></span> WATCH LIVE</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay">
+    <a href="#rosters" onclick="closeMenu()">TEAMS</a>
+    <a href="#tournaments" onclick="closeMenu()">TOURNAMENTS</a>
+    <a href="#merch" onclick="closeMenu()">MERCH</a>
+    <a href="#join" onclick="closeMenu()">JOIN</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-content">
+        <div class="glitch-wrap">
+            <h1 class="glitch-text" data-text="BD ESPORTS ALLIANCE">BD ESPORTS ALLIANCE</h1>
+        </div>
+        <p class="hero-sub">BANGLADESH'S #1 ESPORTS ORGANIZATION</p>
+        <div class="countdown-wrap">
+            <div class="countdown-label"><span class="live-dot"></span> NEXT MATCH: CS2 NATIONAL LEAGUE</div>
+            <div class="countdown" id="countdown">
+                <div class="cd-unit"><span class="cd-val" id="cdDays">02</span><span class="cd-lbl">Days</span></div>
+                <div class="cd-unit"><span class="cd-val" id="cdHours">14</span><span class="cd-lbl">Hours</span></div>
+                <div class="cd-unit"><span class="cd-val" id="cdMins">33</span><span class="cd-lbl">Mins</span></div>
+                <div class="cd-unit"><span class="cd-val" id="cdSecs">47</span><span class="cd-lbl">Secs</span></div>
+            </div>
+        </div>
+        <div class="hero-btns">
+            <a href="#" class="btn-primary">Watch Now</a>
+            <a href="#join" class="btn-outline">Join the Team</a>
+        </div>
+    </div>
+</section>
+
+<!-- ROSTERS -->
+<section class="section" id="rosters">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">ACTIVE ROSTERS</p>
+            <h2 class="section-title">Our Players</h2>
+        </div>
+        <div class="roster-scroll reveal">
+            <div class="roster-division">
+                <h3><i class="fas fa-fire"></i> Free Fire</h3>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerTanvir" alt="T4NV1R"><div><div class="player-ign">T4NV1R</div><div class="player-role">IGL · Assaulter</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerShohan" alt="SH0HAN"><div><div class="player-ign">SH0HAN</div><div class="player-role">Rusher</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerRafi" alt="R4FI"><div><div class="player-ign">R4FI</div><div class="player-role">Support</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerNafis" alt="N4FIS"><div><div class="player-ign">N4FIS</div><div class="player-role">Sniper</div></div></div>
+            </div>
+            <div class="roster-division">
+                <h3><i class="fas fa-bullseye"></i> Valorant</h3>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerArif" alt="AR1F"><div><div class="player-ign">xAR1F</div><div class="player-role">Duelist</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerFahim" alt="FAH1M"><div><div class="player-ign">FAH1M</div><div class="player-role">Controller</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerNabil" alt="NAB1L"><div><div class="player-ign">NAB1L</div><div class="player-role">Sentinel</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerMahdi" alt="MAHD1"><div><div class="player-ign">MAHD1</div><div class="player-role">Initiator</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerSaif" alt="SA1F"><div><div class="player-ign">SA1F</div><div class="player-role">Flex</div></div></div>
+            </div>
+            <div class="roster-division">
+                <h3><i class="fas fa-explosion"></i> CS2</h3>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerZahid" alt="ZAH1D"><div><div class="player-ign">ZAH1D</div><div class="player-role">AWPer</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerImran" alt="1MRAN"><div><div class="player-ign">1MRAN</div><div class="player-role">Entry</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerRasel" alt="RAS3L"><div><div class="player-ign">RAS3L</div><div class="player-role">IGL</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerJubayer" alt="JUB4Y"><div><div class="player-ign">JUB4Y</div><div class="player-role">Support</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerMithu" alt="M1THU"><div><div class="player-ign">M1THU</div><div class="player-role">Lurker</div></div></div>
+            </div>
+            <div class="roster-division">
+                <h3><i class="fas fa-mobile-screen-button"></i> PUBG Mobile</h3>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerRakib" alt="RAK1B"><div><div class="player-ign">RAK1B</div><div class="player-role">IGL · Assaulter</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerSabir" alt="SAB1R"><div><div class="player-ign">SAB1R</div><div class="player-role">Fragger</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerTasin" alt="TAS1N"><div><div class="player-ign">TAS1N</div><div class="player-role">Support</div></div></div>
+                <div class="player-card"><img src="https://api.dicebear.com/7.x/personas/svg?seed=GamerJewel" alt="J3WEL"><div><div class="player-ign">J3WEL</div><div class="player-role">Scout</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" style="border-top:1px solid rgba(157,0,255,0.1);">
+    <div class="container" style="text-align:center;">
+        <div class="reveal">
+            <p class="section-label">TROPHY CASE</p>
+            <h2 class="section-title">Achievements</h2>
+        </div>
+        <div class="achievements-grid">
+            <div class="trophy-card reveal"><div class="trophy-icon"><i class="fas fa-trophy"></i></div><h3>3x Free Fire National Champions</h3><p>2022, 2023, 2024</p></div>
+            <div class="trophy-card reveal"><div class="trophy-icon"><i class="fas fa-medal"></i></div><h3>PUBG Mobile SEA Regional Finalist</h3><p>2024 Season</p></div>
+            <div class="trophy-card reveal"><div class="trophy-icon"><i class="fas fa-trophy"></i></div><h3>CS2 Bangladesh Premier League</h3><p>Champions 2024</p></div>
+            <div class="trophy-card reveal"><div class="trophy-icon"><i class="fas fa-medal"></i></div><h3>Valorant BD Open</h3><p>Runner-up 2024</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- TOURNAMENTS -->
+<section class="section-lg" id="tournaments" style="background:var(--surface);">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">COMPETE</p>
+            <h2 class="section-title">Upcoming Tournaments</h2>
+        </div>
+        <div class="tourney-grid">
+            <div class="tourney-card reveal">
+                <div class="tourney-header">
+                    <span class="tourney-status live">● LIVE</span>
+                    <h3>Free Fire Regional Finals</h3>
+                    <div class="tourney-meta"><i class="fas fa-calendar"></i> Today · Grand Finals</div>
+                    <div class="tourney-prize">৳75,000 PRIZE POOL</div>
+                    <a href="#" class="btn-tourney watch">Watch →</a>
+                </div>
+            </div>
+            <div class="tourney-card reveal">
+                <div class="tourney-header">
+                    <span class="tourney-status upcoming">UPCOMING</span>
+                    <h3>CS2 National League</h3>
+                    <div class="tourney-meta"><i class="fas fa-calendar"></i> Feb 15 · Group Stage</div>
+                    <div class="tourney-prize">৳1,50,000 PRIZE POOL</div>
+                    <a href="#" class="btn-tourney register">Register Team</a>
+                </div>
+            </div>
+            <div class="tourney-card reveal">
+                <div class="tourney-header">
+                    <span class="tourney-status open">REGISTRATION OPEN</span>
+                    <h3>PUBG Mobile Open</h3>
+                    <div class="tourney-meta"><i class="fas fa-calendar"></i> Feb 22 · 128 Teams</div>
+                    <div class="tourney-prize">৳2,00,000 PRIZE POOL</div>
+                    <a href="#" class="btn-tourney register">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MERCH -->
+<section class="section" id="merch">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">MERCH DROP <i class="fas fa-gamepad"></i></p>
+            <h2 class="section-title">Rep the Alliance</h2>
+        </div>
+        <div class="merch-grid">
+            <div class="merch-card reveal">
+                <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=400&h=300&fit=crop&auto=format&q=80" alt="Team Jersey" loading="lazy">
+                <div class="merch-body">
+                    <h3>Team Jersey 2024</h3>
+                    <div class="merch-price">৳1,499</div>
+                    <button class="btn-buy">Add to Cart</button>
+                </div>
+            </div>
+            <div class="merch-card reveal">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=300&fit=crop&auto=format&q=80" alt="Alliance Hoodie" loading="lazy">
+                <div class="merch-body">
+                    <h3>Alliance Hoodie</h3>
+                    <div class="merch-price">৳1,999</div>
+                    <button class="btn-buy">Add to Cart</button>
+                </div>
+            </div>
+            <div class="merch-card reveal">
+                <img src="https://images.unsplash.com/photo-1625805866449-3589fe3f71a3?w=400&h=300&fit=crop&auto=format&q=80" alt="Mousepad XL" loading="lazy">
+                <div class="merch-body">
+                    <h3>Mousepad XL</h3>
+                    <div class="merch-price">৳699</div>
+                    <button class="btn-buy">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JOIN -->
+<section class="section join-section" id="join">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">RECRUITMENT</p>
+            <h2 class="section-title">Think You've Got What It Takes? <i class="fas fa-ghost"></i></h2>
+        </div>
+        <div class="reveal">
+            <p style="color:var(--text-dim);margin-bottom:1rem;">We're currently recruiting for the following positions:</p>
+            <div class="join-roles">
+                <div class="role-tag">Assaulter<span class="game">Free Fire</span></div>
+                <div class="role-tag">Duelist<span class="game">Valorant</span></div>
+                <div class="role-tag">Content Creator<span class="game">All Games</span></div>
+                <div class="role-tag">Analyst<span class="game">CS2</span></div>
+            </div>
+            <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1rem;">Requirements: Minimum Diamond+ rank · Age 16+ · Available for practice schedule · Must join Discord for tryouts.</p>
+            <p style="color:var(--text-dim);font-size:0.82rem;margin-bottom:1.5rem;">Previous tryout applicants: <strong style="color:var(--lime);">2,400+</strong></p>
+            <a href="#" class="btn-primary">Apply on Discord</a>
+        </div>
+    </div>
+</section>
+
+<!-- SPONSORS -->
+<section class="section" style="text-align:center;border-top:1px solid rgba(157,0,255,0.1);">
+    <div class="container">
+        <p class="section-label reveal">POWERED BY</p>
+        <div class="sponsors-row reveal" style="margin-top:1.5rem;">
+            <span class="sponsor-name">Logitech</span>
+            <span class="sponsor-name">AMD</span>
+            <span class="sponsor-name">Grameenphone</span>
+            <span class="sponsor-name">GamePro BD</span>
+            <span class="sponsor-name">Walton</span>
+        </div>
+        <p style="margin-top:1.5rem;" class="reveal"><a href="#" style="color:var(--primary);font-weight:700;text-decoration:none;font-size:0.85rem;">Become a Sponsor →</a></p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-logo">BD ESPORTS ALLIANCE</div>
+    <div class="footer-socials">
+        <a href="#">Twitch</a>
+        <a href="#">YouTube</a>
+        <a href="#">Discord</a>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Twitter/X</a>
+    </div>
+    <p>BD Esports Alliance - Dhaka, Bangladesh · Est. 2021 <i class="fas fa-ghost"></i></p>
+    <p style="margin-top:0.3rem;">team@bdesports.gg · Discord: 15,000+ members</p>
+</footer>
+
+<script>
+    /* Navbar */
+    const navbar = document.getElementById('navbar');
+    const heroEl = document.getElementById('hero');
+    const navObs = new IntersectionObserver(([e]) => { navbar.classList.toggle('scrolled', !e.isIntersecting); }, { threshold: 0.1 });
+    navObs.observe(heroEl);
+
+    /* Hamburger */
+    const hamburger = document.getElementById('hamburger');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileOverlay.classList.toggle('active');
+        document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : '';
+    });
+    function closeMenu() { hamburger.classList.remove('active'); mobileOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    /* Reveal */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* Canvas Particles */
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = canvas.parentElement.offsetHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.vx = (Math.random() - 0.5) * 0.5;
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2 + 0.5;
+            this.alpha = Math.random() * 0.4 + 0.1;
+        }
+        update() {
+            this.x += this.vx; this.y += this.vy;
+            if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+        }
+        draw() {
+            ctx.fillStyle = `rgba(157, 0, 255, ${this.alpha})`;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        // Draw connections
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                    ctx.strokeStyle = `rgba(157, 0, 255, ${0.05 * (1 - dist / 120)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* Countdown Timer */
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 2);
+    targetDate.setHours(targetDate.getHours() + 14);
+    targetDate.setMinutes(targetDate.getMinutes() + 33);
+    function updateCountdown() {
+        const now = new Date();
+        let diff = targetDate - now;
+        if (diff < 0) diff = 0;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+</body>
+</html>

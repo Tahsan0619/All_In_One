@@ -1,0 +1,538 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Consulting Group | Strategy That Moves Markets</title>
+<meta name="description" content="Nexus Consulting Group - Premier corporate strategy consultancy in Dhaka. We deliver transformative business solutions for enterprises across South Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1A1A2E;
+  --secondary: #E8E8E8;
+  --accent: #FF6B2B;
+  --bg: #0F0F1A;
+  --text: #D4D4D4;
+  --text-dim: #8A8A9A;
+  --card-bg: rgba(26,26,46,0.5);
+  --card-border: rgba(232,232,232,0.08);
+  --glass: rgba(15,15,26,0.8);
+  --bg-alt: #12121F;
+  --surface: rgba(30,30,50,0.6);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.2);
+  --shadow-md: 0 8px 30px rgba(0,0,0,.25);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.35);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Karla', 'Helvetica Neue', sans-serif;
+  --nav-height: 76px;
+  --section-pad: clamp(60px, 10vw, 120px);
+  --container: min(1200px, 90vw);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+.container{width:var(--container);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-height);display:flex;align-items:center;background:transparent;transition:background .4s ease,box-shadow .4s ease,backdrop-filter .4s ease}
+.navbar.scrolled{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 30px rgba(0,0,0,.3)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--secondary);letter-spacing:1px;z-index:1001}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--text-dim);transition:color .3s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nav-cta{font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--bg);background:var(--accent);padding:10px 24px;border-radius:2px;transition:background .3s ease,transform .3s ease}
+.nav-cta:hover{background:#e55a1b;transform:translateY(-1px)}
+.nav-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hamburger{display:none;flex-direction:column;gap:5px;width:26px;z-index:1001;padding:4px}
+.hamburger span{display:block;width:100%;height:2px;background:var(--secondary);transition:transform .3s ease,opacity .3s ease}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(15,15,26,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.8rem;color:var(--secondary)}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:var(--nav-height)}
+.hero-bg-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,15,26,.92) 0%,rgba(26,26,46,.85) 50%,rgba(15,15,26,.95) 100%)}
+.hero-content{position:relative;z-index:2;max-width:800px;padding:0 20px}
+.hero-label{font-size:.75rem;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;opacity:0;animation:fadeUp .7s ease .3s forwards}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,6vw,4.5rem);font-weight:700;color:var(--secondary);line-height:1.15;margin-bottom:24px;min-height:1.3em}
+.typewriter{border-right:3px solid var(--accent);animation:blink .8s step-end infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero-sub{font-size:1.05rem;color:var(--text-dim);max-width:560px;margin:0 auto 36px;opacity:0;animation:fadeUp .7s ease 1s forwards}
+.hero-cta-row{display:flex;justify-content:center;gap:16px;opacity:0;animation:fadeUp .7s ease 1.2s forwards}
+.btn-accent{font-size:.82rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--accent);padding:14px 32px;border-radius:2px;transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+.btn-accent:hover{background:#e55a1b;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,43,.25)}
+.btn-accent:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.btn-ghost{font-size:.82rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--secondary);border:1px solid rgba(232,232,232,.2);padding:14px 32px;border-radius:2px;transition:border-color .3s ease,background .3s ease}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(255,107,43,.08)}
+.btn-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:var(--section-pad) 0}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--secondary);line-height:1.2;margin-bottom:14px}
+.section-sub{font-size:.95rem;color:var(--text-dim);max-width:540px;line-height:1.8}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* EXPERTISE PILLARS */
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.pillar-card{background:var(--card-bg);border:1px solid var(--card-border);padding:36px 28px;position:relative;overflow:hidden;transition:transform .4s ease,border-color .4s ease}
+.pillar-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.pillar-card:hover{transform:translateY(-4px);border-color:rgba(255,107,43,.2)}
+.pillar-card:hover::after{transform:scaleX(1)}
+.pillar-num{font-family:var(--font-display);font-size:3rem;font-weight:700;color:rgba(255,107,43,.15);line-height:1;margin-bottom:12px}
+.pillar-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--secondary);margin-bottom:12px}
+.pillar-card p{font-size:.88rem;color:var(--text-dim);line-height:1.7}
+@media(max-width:768px){.pillars-grid{grid-template-columns:1fr}}
+
+/* IMPACT NUMBERS */
+.impact{background:linear-gradient(180deg,var(--bg),rgba(26,26,46,.4),var(--bg))}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:48px}
+.impact-item{text-align:center;padding:24px}
+.impact-number{font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--accent);line-height:1}
+.impact-label{font-size:.85rem;color:var(--text-dim);margin-top:8px}
+.impact-divider{width:40px;height:1px;background:rgba(255,107,43,.3);margin:12px auto 0}
+@media(max-width:768px){.impact-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.impact-grid{grid-template-columns:1fr}}
+
+/* CASE STUDIES */
+.case-scroller{display:flex;gap:24px;overflow-x:auto;padding:24px 0 40px;margin-top:36px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card-bg);-webkit-overflow-scrolling:touch}
+.case-scroller::-webkit-scrollbar{height:4px}
+.case-scroller::-webkit-scrollbar-track{background:var(--card-bg)}
+.case-scroller::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+.case-item{flex:0 0 360px;scroll-snap-align:start;background:var(--card-bg);border:1px solid var(--card-border);overflow:hidden;transition:transform .3s ease}
+.case-item:hover{transform:translateY(-4px)}
+.case-visual{height:200px;position:relative;overflow:hidden}
+.case-visual-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.case-body{padding:28px}
+.case-tag{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.case-item h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--secondary);margin-bottom:8px;line-height:1.3}
+.case-item p{font-size:.88rem;color:var(--text-dim);line-height:1.7}
+
+/* LEADERSHIP */
+.leaders-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.leader-card{text-align:center;transition:transform .3s ease}
+.leader-card:hover{transform:translateY(-4px)}
+.leader-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;overflow:hidden;border:2px solid var(--accent)}
+.leader-avatar img{width:100%;height:100%;object-fit:cover}
+.leader-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--secondary);margin-bottom:4px}
+.leader-role{font-size:.82rem;color:var(--accent);font-weight:500}
+.leader-bio{font-size:.82rem;color:var(--text-dim);line-height:1.6;margin-top:8px}
+@media(max-width:1024px){.leaders-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.leaders-grid{grid-template-columns:1fr}}
+
+/* INSIGHTS */
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.insight-card{background:var(--card-bg);border:1px solid var(--card-border);padding:28px;transition:transform .3s ease,border-color .3s ease}
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(255,107,43,.2)}
+.insight-type{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.insight-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--secondary);margin-bottom:8px;line-height:1.3}
+.insight-card p{font-size:.85rem;color:var(--text-dim);line-height:1.7;margin-bottom:12px}
+.insight-link{font-size:.8rem;font-weight:600;color:var(--accent);transition:opacity .3s ease}
+.insight-link:hover{opacity:.7}
+@media(max-width:768px){.insights-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{background:#0A0A14;border-top:1px solid var(--card-border);padding:60px 0 0}
+.footer .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
+.footer-brand h3{font-family:var(--font-display);font-size:1.4rem;color:var(--secondary);margin-bottom:14px}
+.footer-brand h3 span{color:var(--accent)}
+.footer-brand p{font-size:.88rem;color:var(--text-dim);line-height:1.8;margin-bottom:6px}
+.footer-brand a{color:var(--accent);transition:opacity .3s}
+.footer-brand a:hover{opacity:.7}
+.footer-col h4{font-family:var(--font-display);font-size:.95rem;color:var(--accent);margin-bottom:18px}
+.footer-col ul li{margin-bottom:10px}
+.footer-col ul a{font-size:.88rem;color:var(--text-dim);transition:color .3s}
+.footer-col ul a:hover{color:var(--accent)}
+.footer-bottom{margin-top:48px;border-top:1px solid rgba(232,232,232,.06);padding:20px 0;display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-dim)}
+@media(max-width:768px){.footer .container{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:2px;z-index:997;opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease,background .3s ease;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:#e55a1b}
+.back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.back-to-top svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Nexus Consulting Group - Home">NEXUS<span>.</span></a>
+    <div class="nav-links">
+      <a href="#expertise">Expertise</a>
+      <a href="#impact">Impact</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#leadership">Team</a>
+      <a href="#insights">Insights</a>
+    </div>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#expertise">Expertise</a>
+  <a href="#impact">Impact</a>
+  <a href="#cases">Case Studies</a>
+  <a href="#leadership">Team</a>
+  <a href="#insights">Insights</a>
+  <a href="#contact" class="nav-cta" style="display:inline-block;margin-top:8px">Start a Project</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">Corporate Strategy · Digital Transformation · Market Entry</p>
+    <h1 id="typewriterTarget" aria-label="Strategy That Moves Markets."></h1>
+    <p class="hero-sub">Nexus Consulting Group partners with Bangladesh's most ambitious enterprises to build strategies that create lasting competitive advantage.</p>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-accent">Schedule Discovery Call</a>
+      <a href="#cases" class="btn-ghost">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div style="background:var(--bg);overflow:hidden;line-height:0">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="width:100%;height:60px;display:block"><path d="M0,40 C360,0 720,60 1080,20 C1260,0 1380,30 1440,40 L1440,60 L0,60Z" fill="var(--bg-alt)"/></svg>
+</div>
+
+<!-- EXPERTISE -->
+<section id="expertise" style="background:var(--bg-alt);padding-top:5rem">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Our Expertise</p>
+      <h2 class="section-title reveal rd1">Three Pillars of Strategic Impact</h2>
+      <p class="section-sub reveal rd2">We don't do everything. We do three things exceptionally well - and deliver measurable results in each.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal rd1">
+        <div class="pillar-num">01</div>
+        <h3>Corporate Strategy</h3>
+        <p>Market entry frameworks, competitive positioning, and growth roadmaps for enterprises seeking to dominate their verticals across South Asia.</p>
+      </div>
+      <div class="pillar-card reveal rd2">
+        <div class="pillar-num">02</div>
+        <h3>Digital Transformation</h3>
+        <p>End-to-end technology modernization: from legacy system audits to AI integration strategies that future-proof operations and unlock efficiency.</p>
+      </div>
+      <div class="pillar-card reveal rd3">
+        <div class="pillar-num">03</div>
+        <h3>Operational Excellence</h3>
+        <p>Process optimization, supply chain redesign, and lean management implementation that reduces costs and maximizes throughput at scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">By The Numbers</p>
+      <h2 class="section-title reveal rd1">Impact That Speaks for Itself</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item reveal rd1">
+        <div class="impact-number" data-count="47">0</div>
+        <div class="impact-divider"></div>
+        <div class="impact-label">Enterprise Clients</div>
+      </div>
+      <div class="impact-item reveal rd2">
+        <div class="impact-number" data-count="2.1" data-decimal="1" data-prefix="৳" data-suffix="B+">৳0</div>
+        <div class="impact-divider"></div>
+        <div class="impact-label">Revenue Impact Generated</div>
+      </div>
+      <div class="impact-item reveal rd3">
+        <div class="impact-number" data-count="34" data-suffix="%">0</div>
+        <div class="impact-divider"></div>
+        <div class="impact-label">Avg. Efficiency Gain</div>
+      </div>
+      <div class="impact-item reveal rd4">
+        <div class="impact-number" data-count="92" data-suffix="%">0</div>
+        <div class="impact-divider"></div>
+        <div class="impact-label">Client Retention Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="container">
+    <p class="section-label reveal">Case Studies</p>
+    <h2 class="section-title reveal rd1">Strategy in Action</h2>
+    <p class="section-sub reveal rd2">Selected engagements where our work delivered transformative business outcomes.</p>
+    <div class="case-scroller">
+      <div class="case-item reveal">
+        <div class="case-visual">
+          <div class="case-visual-bg" style="background:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=75') center/cover">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FF6B2B" stroke-width="1"><rect x="10" y="15" width="40" height="30" rx="3"/><path d="M10 25h40M25 15v30"/></svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="case-tag">Digital Transformation</p>
+          <h3>Bengal Group: Digitizing a ৳500Cr Conglomerate</h3>
+          <p>Full digital transformation across 12 business units. Deployed ERP integration, automated procurement, and AI-driven demand forecasting.</p>
+        </div>
+      </div>
+      <div class="case-item reveal rd1">
+        <div class="case-visual">
+          <div class="case-visual-bg" style="background:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=75') center/cover">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FF6B2B" stroke-width="1"><circle cx="30" cy="30" r="20"/><path d="M20 30h20M30 20v20"/><path d="M22 22l16 16M38 22L22 38"/></svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="case-tag">Market Entry</p>
+          <h3>SovaTech: Entering Bangladesh's Fintech Market</h3>
+          <p>Developed market entry strategy for a Singapore-based fintech. Secured regulatory approval, built partnership network, and achieved 50K users in 6 months.</p>
+        </div>
+      </div>
+      <div class="case-item reveal rd2">
+        <div class="case-visual">
+          <div class="case-visual-bg" style="background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=75') center/cover">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FF6B2B" stroke-width="1"><path d="M15 45V25l15-10 15 10v20"/><rect x="24" y="35" width="12" height="10"/><path d="M10 45h40"/></svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="case-tag">Operational Excellence</p>
+          <h3>Rajshahi Ceramics: 40% Cost Reduction</h3>
+          <p>Redesigned supply chain and manufacturing processes for the largest ceramics producer in northern Bangladesh. Delivered ৳38Cr in annual savings.</p>
+        </div>
+      </div>
+      <div class="case-item reveal rd3">
+        <div class="case-visual">
+          <div class="case-visual-bg" style="background:url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=75') center/cover">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#FF6B2B" stroke-width="1"><path d="M15 40l10-15 10 8 10-18"/><circle cx="15" cy="40" r="3"/><circle cx="25" cy="25" r="3"/><circle cx="35" cy="33" r="3"/><circle cx="45" cy="15" r="3"/></svg>
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="case-tag">Growth Strategy</p>
+          <h3>MediCare Plus: From 3 to 18 Branches</h3>
+          <p>Designed a scalable expansion blueprint for Bangladesh's fastest-growing healthcare chain. Revenue tripled in 24 months.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Leadership</p>
+      <h2 class="section-title reveal rd1">The Minds Behind Nexus</h2>
+      <p class="section-sub reveal rd2">Our leadership team combines global consulting experience with deep local market understanding.</p>
+    </div>
+    <div class="leaders-grid">
+      <div class="leader-card reveal rd1">
+        <div class="leader-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Zafar" alt="Zafar Rahman"></div>
+        <h3>Zafar Rahman</h3>
+        <div class="leader-role">Founder & Managing Partner</div>
+        <p class="leader-bio">Former McKinsey, 15+ years driving strategy for Fortune 500 clients across Asia-Pacific.</p>
+      </div>
+      <div class="leader-card reveal rd2">
+        <div class="leader-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Tahmina" alt="Tahmina Nasir"></div>
+        <h3>Tahmina Nasir</h3>
+        <div class="leader-role">Partner, Digital Transformation</div>
+        <p class="leader-bio">Ex-Accenture, led digital programs for banking and telecom giants worth ৳200Cr+.</p>
+      </div>
+      <div class="leader-card reveal rd3">
+        <div class="leader-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Kamal" alt="Kamal Ahmed"></div>
+        <h3>Kamal Ahmed</h3>
+        <div class="leader-role">Partner, Operations</div>
+        <p class="leader-bio">Supply chain expert with 12 years at BCG. Transformed operations for 20+ manufacturers.</p>
+      </div>
+      <div class="leader-card reveal rd4">
+        <div class="leader-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Farida" alt="Farida Sultana"></div>
+        <h3>Farida Sultana</h3>
+        <div class="leader-role">Director, Research & Insights</div>
+        <p class="leader-bio">Oxford PhD, published economist. Leads market intelligence for South Asian market entry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="container">
+    <div class="text-center">
+      <p class="section-label reveal">Insights & Publications</p>
+      <h2 class="section-title reveal rd1">Thinking That Shapes Industries</h2>
+    </div>
+    <div class="insights-grid">
+      <div class="insight-card reveal rd1">
+        <p class="insight-type">White Paper</p>
+        <h3>Bangladesh 2030: The Next Asian Tiger Economy</h3>
+        <p>Our analysis of the macroeconomic forces positioning Bangladesh as the fastest-growing economy in South Asia by 2030.</p>
+        <a href="#" class="insight-link">Read the paper &rarr;</a>
+      </div>
+      <div class="insight-card reveal rd2">
+        <p class="insight-type">Industry Report</p>
+        <h3>Digital Banking Disruption in South Asia</h3>
+        <p>How fintech challengers are reshaping traditional banking across Bangladesh, India, and Sri Lanka in 2025.</p>
+        <a href="#" class="insight-link">Download report &rarr;</a>
+      </div>
+      <div class="insight-card reveal rd3">
+        <p class="insight-type">Thought Leadership</p>
+        <h3>AI Strategy for Dhaka's Manufacturing Sector</h3>
+        <p>A practical framework for integrating AI and automation into Bangladesh's garment and manufacturing value chains.</p>
+        <a href="#" class="insight-link">Read article &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-brand">
+      <h3>NEXUS<span>.</span></h3>
+      <p>Consulting Group</p>
+      <p>Level 14, City Center Tower<br>Motijheel, Dhaka 1000</p>
+      <p>Phone: <a href="tel:+8801913456789">+880-1913-456789</a></p>
+      <p>Email: <a href="mailto:hello@nexuscg.com.bd">hello@nexuscg.com.bd</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Expertise</h4>
+      <ul>
+        <li><a href="#expertise">Corporate Strategy</a></li>
+        <li><a href="#expertise">Digital Transformation</a></li>
+        <li><a href="#expertise">Operational Excellence</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#insights">Publications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#leadership">Our Team</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Nexus Consulting Group. All rights reserved.</span>
+      <span>Dhaka &middot; Chittagong &middot; Singapore</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Typewriter */
+  const target=document.getElementById('typewriterTarget');
+  const text='Strategy That Moves Markets.';
+  let i=0;
+  function type(){
+    if(i<=text.length){
+      target.innerHTML='<span class="typewriter">'+text.slice(0,i)+'</span>';
+      i++;
+      setTimeout(type,i===1?600:60+Math.random()*40);
+    }else{
+      target.innerHTML=text+'<span class="typewriter" style="margin-left:2px">&nbsp;</span>';
+    }
+  }
+  setTimeout(type,800);
+
+  /* Navbar */
+  const navbar=document.querySelector('.navbar');
+  const hero=document.getElementById('hero');
+  const backToTop=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{
+    navbar.classList.toggle('scrolled',!e.isIntersecting);
+    backToTop.classList.toggle('visible',!e.isIntersecting);
+  },{threshold:.1});
+  navObs.observe(hero);
+
+  /* Reveal */
+  const rObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}});
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Counters */
+  const cObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target;
+        const t=parseFloat(el.dataset.count);
+        const dec=el.dataset.decimal?parseInt(el.dataset.decimal):0;
+        const pre=el.dataset.prefix||'';
+        const suf=el.dataset.suffix||'';
+        const dur=2000;const st=performance.now();
+        function tick(now){
+          const p=Math.min((now-st)/dur,1);
+          const eased=1-Math.pow(1-p,3);
+          const v=t*eased;
+          el.textContent=pre+(dec?v.toFixed(dec):Math.floor(v))+suf;
+          if(p<1)requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        cObs.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.impact-number[data-count]').forEach(c=>cObs.observe(c));
+
+  /* Hamburger */
+  const hb=document.querySelector('.hamburger');
+  const mm=document.querySelector('.mobile-menu');
+  hb.addEventListener('click',()=>{
+    const o=mm.classList.toggle('open');
+    hb.classList.toggle('active');
+    hb.setAttribute('aria-expanded',o);
+    document.body.style.overflow=o?'hidden':'';
+  });
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    mm.classList.remove('open');hb.classList.remove('active');
+    hb.setAttribute('aria-expanded','false');document.body.style.overflow='';
+  }));
+
+  /* Back to top & smooth scroll */
+  backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      const t=document.querySelector(this.getAttribute('href'));
+      if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}
+    });
+  });
+})();
+</script>
+</body>
+</html>

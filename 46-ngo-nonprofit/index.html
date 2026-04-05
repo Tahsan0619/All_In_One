@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asha Foundation - Education, Livelihoods & Clean Water in Bangladesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --primary-dark: #246E45;
+            --secondary: #F7941D;
+            --accent: #1A5276;
+            --bg: #FEFDF8;
+            --surface: #FFFFFF;
+            --text: #2C3E50;
+            --text-light: #6B7B8D;
+            --font-display: 'Domine', serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.75; overflow-x: hidden; }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.8rem 2rem; background: rgba(254,253,248,0.9);
+            backdrop-filter: blur(10px); transition: all 0.4s;
+        }
+        .navbar.scrolled { background: rgba(255,255,255,0.97); box-shadow: 0 2px 15px rgba(0,0,0,0.06); }
+        .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .nav-logo svg { width: 30px; height: 30px; }
+        .nav-logo span { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+        .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-light); font-size: 0.85rem; font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-donate {
+            background: var(--primary); color: #fff; padding: 0.5rem 1.3rem;
+            border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; font-family: var(--font-body);
+        }
+        .btn-donate:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(46,139,87,0.3); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; z-index: 1100; }
+        .hamburger span { width: 26px; height: 2.5px; background: var(--text); border-radius: 3px; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(46,139,87,0.97);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a { font-family: var(--font-display); font-size: 1.4rem; color: #fff; text-decoration: none; }
+
+        /* HERO */
+        .hero { position: relative; min-height: 90vh; overflow: hidden; }
+        .hero-img { width: 100%; height: 90vh; object-fit: cover; display: block; }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.55) 100%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 2rem 2rem 3rem;
+        }
+        .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+        .impact-counter {
+            display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+        }
+        .counter-item {
+            color: #fff; opacity: 0; animation: fadeUp 0.8s forwards;
+        }
+        .counter-item:nth-child(1) { animation-delay: 0.3s; }
+        .counter-item:nth-child(2) { animation-delay: 0.5s; }
+        .counter-item:nth-child(3) { animation-delay: 0.7s; }
+        .counter-val {
+            font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700; color: #fff;
+        }
+        .counter-label { font-size: 0.85rem; opacity: 0.85; }
+        /* Progress Bar */
+        .progress-wrap {
+            background: rgba(255,255,255,0.15); border-radius: 12px;
+            padding: 1.2rem 1.5rem; margin-bottom: 1.5rem;
+            backdrop-filter: blur(8px);
+            opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+        }
+        .progress-text { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .progress-text span { color: var(--secondary); }
+        .progress-bar-bg {
+            height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px;
+            overflow: hidden; position: relative;
+        }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--primary), #4CAF50);
+            border-radius: 5px; width: 0; transition: width 2s ease;
+            position: relative;
+        }
+        .progress-bar-fill::after {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 30px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer { 0%,100%{opacity:0;} 50%{opacity:1;} }
+        .hero-btns {
+            display: flex; gap: 1rem; flex-wrap: wrap;
+            opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+        }
+        .btn-hero-donate {
+            background: var(--primary); color: #fff; padding: 0.75rem 2rem;
+            border-radius: 8px; font-weight: 700; font-size: 1rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; font-family: var(--font-body);
+            box-shadow: 0 0 20px rgba(46,139,87,0.4);
+        }
+        .btn-hero-donate:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline {
+            border: 2px solid #fff; color: #fff; padding: 0.65rem 1.5rem;
+            border-radius: 8px; font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; transition: all 0.3s; background: transparent;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .section-lg { padding: 8rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* MISSION */
+        .mission {
+            max-width: 750px; margin: 0 auto; text-align: center;
+        }
+        .mission h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; margin-bottom: 1rem; }
+        .mission p { font-size: 1.05rem; color: var(--text-light); }
+
+        /* PROGRAMS */
+        .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--primary); font-weight: 700; margin-bottom: 0.3rem; }
+        .section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 2rem; }
+        .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .program-card {
+            background: var(--surface); border-radius: 14px; overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04); transition: all 0.4s;
+        }
+        .program-card:hover { transform: translateY(-6px); box-shadow: 0 10px 35px rgba(0,0,0,0.08); }
+        .program-card img { width: 100%; height: 200px; object-fit: cover; }
+        .program-body { padding: 1.3rem; }
+        .program-body h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .program-body p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 0.6rem; }
+        .program-link { color: var(--primary); font-weight: 700; font-size: 0.85rem; text-decoration: none; }
+
+        /* IMPACT NUMBERS */
+        .impact-section {
+            background: var(--accent); color: #fff; padding: 5rem 2rem; text-align: center;
+        }
+        .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto; }
+        .impact-item .num {
+            font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700; color: var(--secondary);
+        }
+        .impact-item .lbl { font-size: 0.85rem; opacity: 0.8; margin-top: 0.2rem; }
+        .impact-tagline { margin-top: 2rem; font-size: 1.05rem; font-style: italic; opacity: 0.7; }
+
+        /* STORY */
+        .story-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
+        .story-img { width: 100%; border-radius: 14px; aspect-ratio: 4/5; object-fit: cover; }
+        .story-body h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .story-body .story-tag { font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .story-body p { font-size: 0.95rem; color: var(--text); margin-bottom: 0.8rem; }
+        .story-link { color: var(--primary); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+
+        /* DONATION LADDER */
+        .ladder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .ladder-card {
+            background: var(--surface); border: 2px solid transparent;
+            border-radius: 12px; text-align: center; padding: 1.5rem 1rem;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .ladder-card:hover, .ladder-card.active { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(46,139,87,0.12); }
+        .ladder-amount { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
+        .ladder-impact { font-size: 0.82rem; color: var(--text-light); }
+
+        /* TRUST */
+        .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .pie-wrap { text-align: center; }
+        .pie-svg { width: 200px; height: 200px; }
+        .pie-segment { fill: none; stroke-width: 40; stroke-linecap: butt; }
+        .pie-legend { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+        .pie-legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+        .pie-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+        .trust-info h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .trust-info p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .partner-logos { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+        .partner-logo { font-weight: 700; color: #bbb; font-size: 0.95rem; cursor: default; transition: color 0.3s; }
+        .partner-logo:hover { color: var(--text); }
+
+        /* DONATE FORM */
+        .donate-section { background: var(--bg); }
+        .donate-form-wrap {
+            max-width: 600px; margin: 0 auto; background: var(--surface);
+            border-radius: 16px; padding: 2.5rem; box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+        .donate-form-wrap h2 { font-family: var(--font-display); font-size: 1.6rem; text-align: center; margin-bottom: 1.5rem; }
+        .amount-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .amount-btn {
+            flex: 1; min-width: 80px; padding: 0.6rem; border: 2px solid #e0e0e0;
+            border-radius: 8px; background: var(--surface); cursor: pointer;
+            font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+            text-align: center; transition: all 0.3s; color: var(--text);
+        }
+        .amount-btn:hover, .amount-btn.active { border-color: var(--primary); color: var(--primary); background: rgba(46,139,87,0.05); }
+        .toggle-wrap { display: flex; justify-content: center; gap: 0; margin-bottom: 1.5rem; }
+        .toggle-btn {
+            padding: 0.5rem 1.5rem; border: 2px solid var(--primary);
+            background: transparent; color: var(--primary); font-weight: 700;
+            cursor: pointer; font-family: var(--font-body); font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .toggle-btn:first-child { border-radius: 8px 0 0 8px; }
+        .toggle-btn:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+        .toggle-btn.active { background: var(--primary); color: #fff; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
+        .form-group input {
+            width: 100%; padding: 0.65rem 1rem; border: 1.5px solid #e0e0e0;
+            border-radius: 8px; font-family: var(--font-body); font-size: 0.9rem;
+            transition: border-color 0.3s; outline: none;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+        .payment-methods { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+        .pay-btn {
+            flex: 1; padding: 0.6rem; border: 2px solid #e0e0e0; border-radius: 8px;
+            background: var(--surface); cursor: pointer; text-align: center;
+            font-weight: 700; font-size: 0.82rem; transition: all 0.3s;
+            color: var(--text); font-family: var(--font-body);
+        }
+        .pay-btn:hover, .pay-btn.active { border-color: var(--primary); color: var(--primary); }
+        .btn-submit {
+            width: 100%; padding: 0.8rem; background: var(--primary); color: #fff;
+            border: none; border-radius: 8px; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s; font-family: var(--font-body);
+        }
+        .btn-submit:hover { background: var(--primary-dark); }
+        .form-note { font-size: 0.78rem; color: var(--text-light); text-align: center; margin-top: 0.8rem; }
+
+        /* VOLUNTEER CTA */
+        .volunteer-section {
+            background: linear-gradient(135deg, var(--secondary), #FFB347);
+            padding: 5rem 2rem; text-align: center; color: #fff;
+            position: relative; overflow: hidden;
+        }
+        .volunteer-section::before { content: ''; position: absolute; top: -40%; left: -10%; width: 400px; height: 400px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+        .volunteer-section h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin-bottom: 0.5rem; position: relative; }
+        .volunteer-section p { opacity: 0.9; max-width: 550px; margin: 0 auto 1.5rem; font-size: 0.95rem; position: relative; }
+        .btn-volunteer {
+            background: #fff; color: var(--secondary); padding: 0.7rem 2rem;
+            border-radius: 8px; font-weight: 700; border: none; cursor: pointer;
+            font-family: var(--font-body); font-size: 0.95rem;
+            transition: all 0.3s; position: relative;
+        }
+        .btn-volunteer:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0,0,0,0.15); }
+
+        /* FOOTER */
+        .footer { background: var(--bg); padding: 4rem 2rem 2rem; border-top: 1px solid rgba(0,0,0,0.06); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+        .footer h4 { font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 0.8rem; }
+        .footer p { font-size: 0.82rem; color: var(--text-light); }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 0.3rem; }
+        .footer ul a { color: var(--text-light); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+        .footer ul a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+        }
+        .footer-bottom p { font-size: 0.75rem; color: var(--text-light); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+            .counter-item, .progress-wrap, .hero-btns { opacity: 1; animation: none; }
+        }
+        @media (max-width: 1024px) {
+            .programs-grid { grid-template-columns: 1fr 1fr; }
+            .story-grid { grid-template-columns: 1fr; }
+            .story-img { max-width: 400px; margin: 0 auto; }
+            .trust-grid { grid-template-columns: 1fr; }
+            .pie-wrap { order: -1; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .programs-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+            .impact-grid { grid-template-columns: 1fr 1fr; }
+            .ladder-grid { grid-template-columns: 1fr 1fr; }
+            .impact-counter { gap: 1rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .impact-counter { flex-direction: column; }
+            .ladder-grid { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto; }
+            .payment-methods { flex-wrap: wrap; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+        <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="13" stroke="#2E8B57" stroke-width="2"/><path d="M15 6 C15 6 10 14 10 18 C10 21 12.2 24 15 24 C17.8 24 20 21 20 18 C20 14 15 6 15 6Z" fill="#2E8B57" opacity="0.8"/><line x1="15" y1="14" x2="15" y2="24" stroke="#fff" stroke-width="1.5"/></svg>
+        <span>Asha Foundation</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#story">Stories</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#donate" class="btn-donate">Donate Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay">
+    <a href="#programs" onclick="closeMenu()">Programs</a>
+    <a href="#impact" onclick="closeMenu()">Impact</a>
+    <a href="#story" onclick="closeMenu()">Stories</a>
+    <a href="#donate" onclick="closeMenu()">Donate</a>
+    <a href="#volunteer" onclick="closeMenu()">Volunteer</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1400&h=800&fit=crop&auto=format&q=80" alt="A young woman teaching in a classroom" class="hero-img" loading="eager">
+    <div class="hero-overlay">
+        <div class="hero-inner">
+            <div class="impact-counter">
+                <div class="counter-item">
+                    <div class="counter-val" id="heroChildren">12,847</div>
+                    <div class="counter-label">Children in School Today</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-val" id="heroWomen">340</div>
+                    <div class="counter-label">Women Entrepreneurs</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-val" id="heroVillages">89</div>
+                    <div class="counter-label">Villages with Clean Water</div>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-text">৳42 Lakhs of ৳50 Lakhs Raised - <span>84% Complete</span></div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="hero-btns">
+                <a href="#donate" class="btn-hero-donate">Donate Now</a>
+                <a href="#impact" class="btn-outline">See Our Impact</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section class="section">
+    <div class="mission reveal">
+        <h2>Every person in Bangladesh deserves the chance to learn, earn, and lead.</h2>
+        <p>Since 2008, Asha Foundation has worked across 14 districts to create lasting change through education, livelihoods, and clean water. We don't just help - we build systems that let communities help themselves.</p>
+    </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section" style="background:var(--surface);" id="programs">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">Our Programs</p>
+            <h2 class="section-title">Where We Create Change</h2>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card reveal">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&h=350&fit=crop&auto=format&q=80" alt="Education program" loading="lazy">
+                <div class="program-body">
+                    <h3>Education</h3>
+                    <p>Keeping 12,000+ children in school through scholarships, supplies, and teacher training across rural Bangladesh.</p>
+                    <a href="#" class="program-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="program-card reveal">
+                <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=500&h=350&fit=crop&auto=format&q=80" alt="Women's livelihoods" loading="lazy">
+                <div class="program-body">
+                    <h3>Women's Livelihoods</h3>
+                    <p>340 women running businesses through microloans and skills training. Economic independence changes everything.</p>
+                    <a href="#" class="program-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="program-card reveal">
+                <img src="https://images.unsplash.com/photo-1504297050568-910d24c426d3?w=500&h=350&fit=crop&auto=format&q=80" alt="Clean water" loading="lazy">
+                <div class="program-body">
+                    <h3>Clean Water</h3>
+                    <p>89 villages now have access to tube wells and purified water. Safe water is the foundation of health and dignity.</p>
+                    <a href="#" class="program-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="impact-section" id="impact">
+    <div class="reveal">
+        <p class="section-label" style="color:rgba(255,255,255,0.6);">Impact by Numbers</p>
+    </div>
+    <div class="impact-grid">
+        <div class="impact-item reveal"><div class="num" data-target="12847">0</div><div class="lbl">Children Educated</div></div>
+        <div class="impact-item reveal"><div class="num" data-target="340">0</div><div class="lbl">Women Entrepreneurs</div></div>
+        <div class="impact-item reveal"><div class="num" data-target="89">0</div><div class="lbl">Villages Transformed</div></div>
+        <div class="impact-item reveal"><div class="num" data-target="14">0</div><div class="lbl">Districts Reached</div></div>
+    </div>
+    <p class="impact-tagline reveal">"Every taka creates ripples of change."</p>
+</section>
+
+<!-- STORY -->
+<section class="section-lg" id="story">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">Story of Change</p>
+            <h2 class="section-title">Reshma's Journey</h2>
+        </div>
+        <div class="story-grid">
+            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=450&h=560&fit=crop&auto=format&q=80" alt="Reshma" class="story-img reveal" loading="lazy">
+            <div class="story-body reveal">
+                <div class="story-tag">Reshma · 28 · Sylhet</div>
+                <h3>From ৳3,000 to ৳18,000 a Month</h3>
+                <p>Three years ago, Reshma was a seasonal agricultural worker making ৳3,000/month. With no savings and two children to feed, the future felt uncertain.</p>
+                <p>Through Asha Foundation's microfinance program, Reshma received a ৳5,000 startup loan and three months of tailoring training. Today, she runs her own tailoring business, earns ৳18,000/month, and employs two other women from her village.</p>
+                <p>"I never thought I could be a business owner. Now my daughter says she wants to be like me."</p>
+                <a href="#" class="story-link">Read More Stories →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DONATION LADDER -->
+<section class="section" style="background:var(--surface);">
+    <div class="container" style="text-align:center;">
+        <div class="reveal">
+            <p class="section-label">How Your Donation Helps</p>
+            <h2 class="section-title">Every Amount Makes a Difference</h2>
+        </div>
+        <div class="ladder-grid">
+            <div class="ladder-card reveal" data-amount="500" onclick="selectAmount(500)">
+                <div class="ladder-amount">৳500</div>
+                <div class="ladder-impact">School supplies for 1 child for a year</div>
+            </div>
+            <div class="ladder-card reveal" data-amount="2000" onclick="selectAmount(2000)">
+                <div class="ladder-amount">৳2,000</div>
+                <div class="ladder-impact">Clean water for a family for 5 years</div>
+            </div>
+            <div class="ladder-card reveal" data-amount="5000" onclick="selectAmount(5000)">
+                <div class="ladder-amount">৳5,000</div>
+                <div class="ladder-impact">Microloan to start a women's business</div>
+            </div>
+            <div class="ladder-card reveal" data-amount="20000" onclick="selectAmount(20000)">
+                <div class="ladder-amount">৳20,000</div>
+                <div class="ladder-impact">Complete scholarship for 1 year</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST -->
+<section class="section">
+    <div class="container">
+        <div class="reveal">
+            <p class="section-label">Transparency</p>
+            <h2 class="section-title">Where Your Money Goes</h2>
+        </div>
+        <div class="trust-grid">
+            <div class="pie-wrap reveal">
+                <svg class="pie-svg" viewBox="0 0 120 120">
+                    <circle class="pie-segment" cx="60" cy="60" r="40" stroke="#2E8B57" stroke-dasharray="196.4 54.6" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                    <circle class="pie-segment" cx="60" cy="60" r="40" stroke="#F7941D" stroke-dasharray="30.1 220.8" stroke-dashoffset="-196.4" transform="rotate(-90 60 60)"/>
+                    <circle class="pie-segment" cx="60" cy="60" r="40" stroke="#1A5276" stroke-dasharray="25.1 225.8" stroke-dashoffset="-226.5" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="pie-legend">
+                    <div class="pie-legend-item"><div class="pie-dot" style="background:#2E8B57;"></div> 78% Programs</div>
+                    <div class="pie-legend-item"><div class="pie-dot" style="background:#F7941D;"></div> 12% Administration</div>
+                    <div class="pie-legend-item"><div class="pie-dot" style="background:#1A5276;"></div> 10% Fundraising</div>
+                </div>
+            </div>
+            <div class="trust-info reveal">
+                <h3>Accountability You Can Trust</h3>
+                <p>Annual audit by Rahman & Associates, Chartered Accountants. Full financial statements published every fiscal year.</p>
+                <p><a href="#" style="color:var(--primary);font-weight:700;text-decoration:none;"><i class="fas fa-file-lines"></i> Download 2024 Annual Report (PDF)</a></p>
+                <p style="margin-top:1rem;font-weight:600;">Our Partners:</p>
+                <div class="partner-logos">
+                    <span class="partner-logo">UNICEF</span>
+                    <span class="partner-logo">WaterAid</span>
+                    <span class="partner-logo">PKSF</span>
+                    <span class="partner-logo">BRAC</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DONATE FORM -->
+<section class="section donate-section" id="donate">
+    <div class="donate-form-wrap reveal">
+        <h2>Make a Difference Today</h2>
+        <div class="amount-btns" id="amountBtns">
+            <button class="amount-btn" data-val="500">৳500</button>
+            <button class="amount-btn" data-val="2000">৳2,000</button>
+            <button class="amount-btn active" data-val="5000">৳5,000</button>
+            <button class="amount-btn" data-val="20000">৳20,000</button>
+        </div>
+        <div class="toggle-wrap">
+            <button class="toggle-btn active" id="toggleOnce">One-Time</button>
+            <button class="toggle-btn" id="toggleMonthly">Monthly</button>
+        </div>
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label>Phone (optional)</label><input type="tel" placeholder="+880 1XXX-XXXXXX"></div>
+        <p style="font-size:0.82rem;font-weight:600;margin-bottom:0.5rem;">Payment Method</p>
+        <div class="payment-methods">
+            <button class="pay-btn active">bKash</button>
+            <button class="pay-btn">Nagad</button>
+            <button class="pay-btn">Card</button>
+        </div>
+        <button class="btn-submit">Donate Securely</button>
+        <p class="form-note">All donations receive tax receipts. Secured by SSLCommerz.</p>
+    </div>
+</section>
+
+<!-- VOLUNTEER CTA -->
+<section class="volunteer-section" id="volunteer">
+    <h2 class="reveal">Give Your Time, Change a Life</h2>
+    <p class="reveal">We need teachers, mentors, health workers, and technology volunteers across 14 districts. Minimum 3-month commitment. Training provided.</p>
+    <button class="btn-volunteer reveal">Become a Volunteer</button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h4>Asha Foundation</h4>
+            <p>Registered with NGO Affairs Bureau (Reg #2467). Tax-exempt under Section 44 of Income Tax Ordinance.</p>
+            <p style="margin-top:0.4rem;">House 7, Road 12, Dhanmondi, Dhaka 1205</p>
+        </div>
+        <div><h4>Programs</h4><ul><li><a href="#">Education</a></li><li><a href="#">Livelihoods</a></li><li><a href="#">Clean Water</a></li><li><a href="#">Annual Report</a></li></ul></div>
+        <div><h4>Get Involved</h4><ul><li><a href="#">Donate</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Partner</a></li><li><a href="#">Fundraise</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="#">info@ashafoundation.org.bd</a></li><li><a href="#">+880 2-9612345</a></li><li><a href="#">Facebook</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Asha Foundation. All rights reserved.</p>
+        <p><i class="fas fa-envelope"></i> Subscribe to our quarterly impact newsletter</p>
+    </div>
+</footer>
+
+<script>
+    /* Navbar */
+    const navbar = document.getElementById('navbar');
+    const heroEl = document.getElementById('hero');
+    const navObs = new IntersectionObserver(([e]) => { navbar.classList.toggle('scrolled', !e.isIntersecting); }, { threshold: 0.05 });
+    navObs.observe(heroEl);
+
+    /* Hamburger */
+    const hamburger = document.getElementById('hamburger');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileOverlay.classList.toggle('active');
+        document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : '';
+    });
+    function closeMenu() { hamburger.classList.remove('active'); mobileOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+    /* Reveal */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* Progress bar fill */
+    const progressObs = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) {
+            document.getElementById('progressFill').style.width = '84%';
+            progressObs.unobserve(e.target);
+        }
+    }, { threshold: 0.3 });
+    progressObs.observe(document.querySelector('.progress-wrap'));
+
+    /* Impact counter animation */
+    function animateCounter(el, target) {
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = current.toLocaleString();
+        }, 25);
+    }
+    const impactObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.querySelectorAll('.num').forEach(n => {
+                    animateCounter(n, parseInt(n.dataset.target));
+                });
+                impactObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.impact-grid').forEach(g => impactObs.observe(g));
+
+    /* Hero counter periodic tick */
+    setInterval(() => {
+        const el = document.getElementById('heroChildren');
+        const val = parseInt(el.textContent.replace(/,/g,''));
+        el.textContent = (val + 1).toLocaleString();
+    }, 30000);
+
+    /* Donation amount select */
+    function selectAmount(amt) {
+        document.querySelectorAll('.ladder-card').forEach(c => c.classList.remove('active'));
+        document.querySelector(`.ladder-card[data-amount="${amt}"]`).classList.add('active');
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+        const matchBtn = document.querySelector(`.amount-btn[data-val="${amt}"]`);
+        if (matchBtn) matchBtn.classList.add('active');
+        document.getElementById('donate').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* Amount buttons */
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+
+    /* Toggle */
+    document.getElementById('toggleOnce').addEventListener('click', function() { this.classList.add('active'); document.getElementById('toggleMonthly').classList.remove('active'); });
+    document.getElementById('toggleMonthly').addEventListener('click', function() { this.classList.add('active'); document.getElementById('toggleOnce').classList.remove('active'); });
+
+    /* Payment */
+    document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

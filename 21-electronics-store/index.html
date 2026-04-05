@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechZone BD - Premium Electronics & Gadgets</title>
+<meta name="description" content="TechZone BD - your trusted electronics destination on Elephant Road & online. Smartphones, laptops, headphones & more. EMI available. Prices in BDT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#00A8E8;--color-primary-dark:#0090C8;--color-primary-rgb:0,168,232;
+  --color-secondary:#16213E;--color-accent:#FFD60A;
+  --bg-page:#0B0E14;--bg-surface:#111827;--bg-card:#151C2C;--bg-dark:#080B10;
+  --color-text:#ECF0F1;--color-text-dim:#7B8CA0;--color-border:rgba(0,168,232,0.15);
+  --nav-scrolled-bg:#0D0D0D;
+  --font-display:'Rajdhani',sans-serif;--font-body:'Exo 2',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1200px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .5s,box-shadow .5s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-brand{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--color-primary);letter-spacing:.04em;display:flex;align-items:center;gap:.5rem}
+.nav-brand svg{width:28px;height:28px}
+.nav-center{display:flex;align-items:center;gap:2rem}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-family:var(--font-body);font-size:.82rem;font-weight:500;color:var(--color-text-dim);letter-spacing:.03em;transition:color .3s;position:relative}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--color-primary);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-search{display:flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:.4rem .75rem;width:200px;transition:border-color .3s,width .3s}
+.nav-search:focus-within{border-color:var(--color-primary);width:260px}
+.nav-search input{background:none;border:none;color:var(--color-text);font-family:var(--font-body);font-size:.8rem;outline:none;width:100%}
+.nav-search input::placeholder{color:var(--color-text-dim)}
+.nav-search svg{width:16px;height:16px;color:var(--color-text-dim);flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:1.25rem}
+.nav-cart{position:relative;color:var(--color-text-dim);transition:color .3s;cursor:pointer}
+.nav-cart:hover{color:var(--color-primary)}
+.nav-cart svg{width:22px;height:22px}
+.cart-badge{position:absolute;top:-6px;right:-8px;width:18px;height:18px;background:var(--color-accent);color:var(--bg-page);font-size:.65rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-primary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--color-primary);letter-spacing:.05em}
+@media(max-width:768px){
+  .nav-center{display:none}.nav-search{display:none}.hamburger{display:flex}.mobile-menu{display:flex}
+  .navbar{padding:0 1.25rem}
+}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;padding-top:80px;display:flex;align-items:center;overflow:hidden;background:var(--bg-page)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 50%,rgba(0,168,232,.08) 0%,transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;width:min(1200px,90vw);margin:0 auto;position:relative;z-index:2}
+.hero-text h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.2rem);font-weight:700;line-height:1.1;margin-bottom:1rem}
+.hero-text h1 span{color:var(--color-primary)}
+.hero-text .hero-sub{font-size:1.05rem;color:var(--color-text-dim);max-width:440px;margin-bottom:1.5rem;line-height:1.7}
+.hero-price{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--color-accent);margin-bottom:.25rem}
+.hero-emi{font-size:.85rem;color:var(--color-text-dim);margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;background:var(--color-primary);color:#fff;font-family:var(--font-body);font-size:.9rem;font-weight:600;border-radius:6px;transition:background .3s,transform .2s,box-shadow .3s}
+.btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,168,232,.25)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border:1.5px solid var(--color-primary);color:var(--color-primary);font-family:var(--font-body);font-size:.9rem;font-weight:600;border-radius:6px;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px}
+.hero-product{position:relative;z-index:2}
+.hero-product img{width:340px;height:auto;filter:drop-shadow(0 0 60px rgba(0,168,232,.35));transform:rotate(15deg);transition:transform .6s ease}
+.hero-product:hover img{transform:rotate(5deg) scale(1.05)}
+.hero-glow{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,232,.2) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:glowPulse 4s ease-in-out infinite;z-index:1}
+@keyframes glowPulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.hud-label{position:absolute;z-index:3;display:flex;align-items:center;gap:.5rem;font-family:var(--font-body);font-size:.72rem;font-weight:600;color:var(--color-primary);background:rgba(0,168,232,.1);border:1px solid rgba(0,168,232,.25);padding:.35rem .7rem;border-radius:4px;backdrop-filter:blur(4px);white-space:nowrap;animation:hudFloat 6s ease-in-out infinite}
+.hud-label:nth-child(2){top:15%;right:0;animation-delay:0s}
+.hud-label:nth-child(3){top:50%;right:-15px;animation-delay:2s}
+.hud-label:nth-child(4){bottom:15%;right:5%;animation-delay:4s}
+@keyframes hudFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;z-index:3}
+.hero-wave svg{display:block;width:100%}
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}.hero-text .hero-sub{margin:0 auto 1.5rem}
+  .hero-btns{justify-content:center}.hero-visual{min-height:300px;margin-top:2rem}
+  .hero-product img{width:250px}.hud-label{font-size:.65rem}
+}
+
+/* ─── FLASH DEALS ─── */
+.flash-deals{padding:5rem 0;background:var(--bg-surface);position:relative}
+.flash-deals::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--color-primary),transparent)}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.section-header h2{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700}
+.section-header h2 span{color:var(--color-primary)}
+.flash-timer{display:flex;gap:.5rem;align-items:center}
+.timer-block{background:var(--color-primary);color:#fff;padding:.35rem .6rem;border-radius:4px;font-family:var(--font-display);font-size:1.1rem;font-weight:700;min-width:40px;text-align:center}
+.timer-sep{color:var(--color-primary);font-weight:700;font-size:1.2rem}
+.flash-scroll{display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent;scroll-snap-type:x mandatory}
+.flash-scroll::-webkit-scrollbar{height:4px}
+.flash-scroll::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:2px}
+.flash-card{flex-shrink:0;width:240px;background:var(--bg-card);border-radius:10px;overflow:hidden;border:1px solid var(--color-border);transition:transform .3s,box-shadow .3s;scroll-snap-align:start;position:relative}
+.flash-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,168,232,.12)}
+.flash-badge{position:absolute;top:12px;left:12px;background:var(--color-accent);color:var(--bg-page);font-size:.65rem;font-weight:700;padding:.2rem .5rem;border-radius:3px;z-index:2}
+.flash-card img{width:100%;height:180px;object-fit:cover}
+.flash-card-body{padding:1rem}
+.flash-card-body h3{font-family:var(--font-display);font-size:1rem;font-weight:600;margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flash-card-body .flash-old{font-size:.8rem;color:var(--color-text-dim);text-decoration:line-through;margin-right:.5rem}
+.flash-card-body .flash-new{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-accent)}
+@media(max-width:768px){.flash-card{width:200px}}
+
+/* ─── CATEGORIES ─── */
+.categories{padding:5rem 0;background:var(--bg-page)}
+.categories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.cat-tile{position:relative;border-radius:12px;overflow:hidden;height:200px;cursor:pointer}
+.cat-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat-tile:hover img{transform:scale(1.08)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,14,20,.85) 0%,rgba(11,14,20,.3) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.25rem;transition:background .3s}
+.cat-tile:hover .cat-overlay{background:linear-gradient(to top,rgba(0,168,232,.45) 0%,rgba(0,168,232,.1) 100%)}
+.cat-icon{font-size:2rem;margin-bottom:.5rem}
+.cat-overlay h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:.15rem}
+.cat-overlay span{font-size:.75rem;color:var(--color-text-dim)}
+@media(max-width:768px){.categories-grid{grid-template-columns:repeat(2,1fr)}.cat-tile{height:160px}}
+@media(max-width:480px){.categories-grid{grid-template-columns:1fr}}
+
+/* ─── FEATURED PRODUCTS ─── */
+.featured{padding:5rem 0;background:var(--bg-dark);position:relative}
+.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(var(--bg-page),var(--bg-dark))}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.product-card{background:var(--bg-card);border-radius:10px;overflow:hidden;border:1px solid var(--color-border);transition:transform .3s,box-shadow .3s;position:relative}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,168,232,.12)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--color-primary);transform:scaleX(0);transition:transform .3s}
+.product-card:hover::before{transform:scaleX(1)}
+.product-card img{width:100%;height:200px;object-fit:cover}
+.product-body{padding:1rem}
+.product-body h3{font-family:var(--font-display);font-size:.95rem;font-weight:600;margin-bottom:.25rem;line-height:1.3}
+.product-body .product-brand{font-size:.72rem;color:var(--color-primary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.product-price{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--color-accent);margin-bottom:.15rem}
+.product-emi{font-size:.72rem;color:var(--color-text-dim)}
+.product-rating{display:flex;align-items:center;gap:.25rem;margin-top:.5rem;font-size:.78rem}
+.product-rating .stars{color:var(--color-accent)}
+.product-rating span{color:var(--color-text-dim)}
+@media(max-width:1024px){.products-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.products-grid{grid-template-columns:1fr}}
+
+/* ─── WHY BUY ─── */
+.why-buy{padding:5rem 0;background:var(--bg-surface)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.why-card{text-align:center;padding:2rem 1.25rem;background:var(--bg-card);border-radius:10px;border:1px solid var(--color-border);transition:transform .3s,box-shadow .3s}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,168,232,.1)}
+.why-icon{width:56px;height:56px;background:rgba(0,168,232,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:var(--color-primary);transition:background .3s}
+.why-card:hover .why-icon{background:var(--color-primary);color:#fff}
+.why-icon svg{width:26px;height:26px}
+.why-card h3{font-family:var(--font-display);font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.why-card p{font-size:.85rem;color:var(--color-text-dim);line-height:1.7}
+@media(max-width:768px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.why-grid{grid-template-columns:1fr}}
+
+/* ─── STATS ─── */
+.stats{padding:3.5rem 0;background:linear-gradient(135deg,var(--color-secondary) 0%,#1a2744 100%);position:relative}
+.stats::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300A8E8' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;position:relative;z-index:1}
+.stat-item .stat-number{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--color-primary);border-top:3px solid var(--color-primary);padding-top:.75rem;display:inline-block}
+.stat-item .stat-label{font-size:.85rem;color:var(--color-text-dim);margin-top:.25rem}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}}
+
+/* ─── BRANDS MARQUEE ─── */
+.brands{padding:3.5rem 0;background:var(--bg-page);overflow:hidden;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border)}
+.brands h2{text-align:center;font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-text-dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.marquee{display:flex;animation:marqueeScroll 30s linear infinite}
+.marquee-inner{display:flex;gap:3rem;align-items:center;padding:0 1.5rem}
+.marquee-inner span{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:rgba(236,240,241,.25);letter-spacing:.05em;white-space:nowrap;transition:color .3s}
+.marquee-inner span:hover{color:var(--color-primary)}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{padding:5rem 0;background:var(--bg-surface)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:var(--bg-card);border-radius:10px;padding:2rem;border:1px solid var(--color-border);position:relative;transition:transform .3s}
+.testi-card:hover{transform:translateY(-4px)}
+.testi-card::before{content:'"';position:absolute;top:12px;right:20px;font-family:var(--font-display);font-size:4rem;color:rgba(0,168,232,.12);line-height:1}
+.testi-card p{font-size:.9rem;color:var(--color-text-dim);line-height:1.8;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.75rem}
+.testi-author img{width:42px;height:42px;border-radius:50%}
+.testi-author-info h4{font-family:var(--font-display);font-size:.9rem;font-weight:600}
+.testi-author-info span{font-size:.72rem;color:var(--color-text-dim)}
+@media(max-width:768px){.testi-grid{grid-template-columns:1fr}}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:4rem 0 1.5rem;background:var(--color-secondary);border-top:2px solid var(--color-primary)}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-bottom:2.5rem}
+.footer-col h4{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-primary);margin-bottom:1rem}
+.footer-col p,.footer-col a{font-size:.85rem;color:var(--color-text-dim);line-height:1.9;display:block;transition:color .3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-brand{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--color-primary);margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem}
+.footer-brand svg{width:22px;height:22px}
+.footer-payments{display:flex;gap:.75rem;margin-top:.75rem;flex-wrap:wrap}
+.footer-payments span{font-size:.72rem;color:var(--color-text-dim);background:rgba(255,255,255,.06);padding:.3rem .6rem;border-radius:4px}
+.footer-bottom{text-align:center;font-size:.75rem;color:rgba(236,240,241,.3);padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06)}
+@media(max-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ─── WAVE DIVIDERS ─── */
+.wave-divider{position:relative;overflow:hidden;line-height:0}
+.wave-divider svg{display:block;width:100%}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;box-shadow:0 4px 15px rgba(0,168,232,.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.back-to-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.stagger-children.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.stagger-children.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+.stagger-children.revealed>*:nth-child(7){opacity:1;transform:none;transition-delay:.6s}
+.stagger-children.revealed>*:nth-child(8){opacity:1;transform:none;transition-delay:.7s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+  .hero-product img{transform:rotate(15deg)!important}
+  .hud-label{animation:none!important}
+  .hero-glow{animation:none!important}
+  .marquee{animation:none!important}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    TechZone BD
+  </a>
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="#deals">Flash Deals</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Us</a></li>
+    </ul>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search products..." aria-label="Search products">
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+      <span class="cart-badge">3</span>
+    </div>
+  </div>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#deals">Flash Deals</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#why">Why Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Next-Gen Tech,<br><span>Unbeatable Prices</span></h1>
+      <p class="hero-sub">Bangladesh's most trusted electronics destination. Flagship smartphones, laptops, audio gear & accessories - all with official warranty and EMI options.</p>
+      <div class="hero-price">৳89,990</div>
+      <p class="hero-emi">EMI from ৳7,499/month &middot; 12 months &middot; 0% processing</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Shop Now <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#deals" class="btn-outline">Flash Deals <i class="fas fa-bolt"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="hero-product">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa6?w=400&h=500&fit=crop&auto=format&q=80" alt="Flagship Smartphone - TechZone BD" loading="eager" width="400" height="500">
+        <span class="hud-label"><i class="fas fa-camera"></i> 108MP Camera</span>
+        <span class="hud-label"><i class="fas fa-mobile-screen-button"></i> 6.7" AMOLED</span>
+        <span class="hud-label"><i class="fas fa-battery-full"></i> 5000mAh</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--bg-surface)" d="M0,80 C360,120 1080,20 1440,80 L1440,120 L0,120 Z"/></svg>
+  </div>
+</section>
+
+<!-- FLASH DEALS -->
+<section class="flash-deals" id="deals">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2><i class="fas fa-bolt"></i> Flash <span>Deals</span></h2>
+      <div class="flash-timer" aria-label="Deals end in">
+        <span class="timer-block" id="timerH">06</span><span class="timer-sep">:</span>
+        <span class="timer-block" id="timerM">42</span><span class="timer-sep">:</span>
+        <span class="timer-block" id="timerS">18</span>
+      </div>
+    </div>
+    <div class="flash-scroll stagger-children reveal">
+      <div class="flash-card">
+        <span class="flash-badge">-25%</span>
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop&auto=format&q=80" alt="Wireless Headphones" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>Wireless ANC Headphones</h3>
+          <span class="flash-old">৳8,500</span><span class="flash-new">৳6,375</span>
+        </div>
+      </div>
+      <div class="flash-card">
+        <span class="flash-badge">-30%</span>
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop&auto=format&q=80" alt="Smartwatch" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>Smartwatch Pro X</h3>
+          <span class="flash-old">৳12,000</span><span class="flash-new">৳8,400</span>
+        </div>
+      </div>
+      <div class="flash-card">
+        <span class="flash-badge">-20%</span>
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop&auto=format&q=80" alt="10-inch Tablet" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>10" Tab Ultra</h3>
+          <span class="flash-old">৳35,000</span><span class="flash-new">৳28,000</span>
+        </div>
+      </div>
+      <div class="flash-card">
+        <span class="flash-badge">-15%</span>
+        <img src="https://images.unsplash.com/photo-1593642702821-c8da6fd85c22?w=400&h=300&fit=crop&auto=format&q=80" alt="Mechanical Keyboard" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>Mechanical Keyboard RGB</h3>
+          <span class="flash-old">৳5,500</span><span class="flash-new">৳4,675</span>
+        </div>
+      </div>
+      <div class="flash-card">
+        <span class="flash-badge">-35%</span>
+        <img src="https://images.unsplash.com/photo-1608043152269-7ed05ddcea3c?w=400&h=300&fit=crop&auto=format&q=80" alt="Bluetooth Speaker" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>Portable BT Speaker</h3>
+          <span class="flash-old">৳4,200</span><span class="flash-new">৳2,730</span>
+        </div>
+      </div>
+      <div class="flash-card">
+        <span class="flash-badge">-18%</span>
+        <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=300&fit=crop&auto=format&q=80" alt="Power Bank" loading="lazy" width="400" height="300">
+        <div class="flash-card-body">
+          <h3>20000mAh Power Bank</h3>
+          <span class="flash-old">৳3,200</span><span class="flash-new">৳2,624</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="var(--bg-page)" d="M0,0 C480,80 960,0 1440,60 L1440,80 L0,80 Z"/></svg>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;text-align:center;margin-bottom:2.5rem" class="reveal">Popular <span style="color:var(--color-primary)">Categories</span></h2>
+    <div class="categories-grid stagger-children reveal">
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&h=350&fit=crop&auto=format&q=80" alt="Smartphones" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-mobile-screen-button"></i></span><h3>Smartphones</h3><span>820+ Products</span></div>
+      </div>
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=350&fit=crop&auto=format&q=80" alt="Laptops" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-laptop"></i></span><h3>Laptops</h3><span>450+ Products</span></div>
+      </div>
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1590658268037-6bf12f032f55?w=500&h=350&fit=crop&auto=format&q=80" alt="Audio" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-headphones"></i></span><h3>Audio</h3><span>380+ Products</span></div>
+      </div>
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&h=350&fit=crop&auto=format&q=80" alt="Cameras" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-camera"></i></span><h3>Cameras</h3><span>210+ Products</span></div>
+      </div>
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&h=350&fit=crop&auto=format&q=80" alt="Gaming" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-gamepad"></i></span><h3>Gaming</h3><span>560+ Products</span></div>
+      </div>
+      <div class="cat-tile">
+        <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&h=350&fit=crop&auto=format&q=80" alt="Wearables" loading="lazy" width="500" height="350">
+        <div class="cat-overlay"><span class="cat-icon"><i class="fas fa-clock"></i></span><h3>Wearables</h3><span>190+ Products</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured" id="products">
+  <div class="container" style="position:relative;z-index:2;padding-top:2rem">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;text-align:center;margin-bottom:2.5rem" class="reveal">Featured <span style="color:var(--color-primary)">Products</span></h2>
+    <div class="products-grid stagger-children reveal">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=350&fit=crop&auto=format&q=80" alt="Samsung Galaxy S25 Ultra" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Samsung</span>
+          <h3>Galaxy S25 Ultra 256GB</h3>
+          <div class="product-price">৳1,39,990</div>
+          <div class="product-emi">EMI ৳11,666/mo</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>(342)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=350&fit=crop&auto=format&q=80" alt="MacBook Air M3" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3>MacBook Air M3 - 8/256GB</h3>
+          <div class="product-price">৳1,59,900</div>
+          <div class="product-emi">EMI ৳13,325/mo</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>(218)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&h=350&fit=crop&auto=format&q=80" alt="Sony WH-1000XM5" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Sony</span>
+          <h3>WH-1000XM5 ANC</h3>
+          <div class="product-price">৳32,500</div>
+          <div class="product-emi">EMI ৳2,708/mo</div>
+          <div class="product-rating"><span class="stars">★★★★</span><span>(156)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&h=350&fit=crop&auto=format&q=80" alt="Gaming Monitor 27-inch" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Asus</span>
+          <h3>ROG 27" 165Hz Monitor</h3>
+          <div class="product-price">৳42,000</div>
+          <div class="product-emi">EMI ৳3,500/mo</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>(89)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1590658165737-15a047b7c0a0?w=400&h=350&fit=crop&auto=format&q=80" alt="True Wireless Earbuds" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3>AirPods Pro 2nd Gen</h3>
+          <div class="product-price">৳29,900</div>
+          <div class="product-emi">EMI ৳2,492/mo</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>(412)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=350&fit=crop&auto=format&q=80" alt="Gaming Keyboard" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Keychron</span>
+          <h3>K8 Pro Wireless Mechanical</h3>
+          <div class="product-price">৳12,500</div>
+          <div class="product-emi">EMI ৳1,042/mo</div>
+          <div class="product-rating"><span class="stars">★★★★</span><span>(76)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&h=350&fit=crop&auto=format&q=80" alt="iPad Air" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">Apple</span>
+          <h3>iPad Air M2 - 128GB</h3>
+          <div class="product-price">৳79,990</div>
+          <div class="product-emi">EMI ৳6,666/mo</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>(195)</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&h=350&fit=crop&auto=format&q=80" alt="Camera Drone" loading="lazy" width="400" height="350">
+        <div class="product-body">
+          <span class="product-brand">DJI</span>
+          <h3>Mini 4 Pro - 4K Drone</h3>
+          <div class="product-price">৳89,500</div>
+          <div class="product-emi">EMI ৳7,458/mo</div>
+          <div class="product-rating"><span class="stars">★★★★</span><span>(53)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BUY FROM US -->
+<section class="why-buy" id="why">
+  <div class="container">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;text-align:center;margin-bottom:2.5rem" class="reveal">Why <span style="color:var(--color-primary)">TechZone BD</span></h2>
+    <div class="why-grid stagger-children reveal">
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></div>
+        <h3>100% Genuine Products</h3>
+        <p>Every product sourced directly from authorized distributors. Official warranty on every purchase.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0H6.375c-.621 0-1.125-.504-1.125-1.125V14.25m17.25 0V6.375c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125V14.25"/></svg></div>
+        <h3>Free Nationwide Delivery</h3>
+        <p>Free shipping on orders over ৳5,000. Same-day delivery available in Dhaka. Track your package in real time.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg></div>
+        <h3>Easy EMI Options</h3>
+        <p>0% EMI available on all major bank cards. Split payments with bKash or Nagad. Interest-free up to 12 months.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg></div>
+        <h3>7-Day Easy Returns</h3>
+        <p>Not satisfied? Return within 7 days for a full refund or exchange. No questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid stagger-children reveal">
+      <div class="stat-item">
+        <div class="stat-number" data-target="50000">0</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="8500">0</div>
+        <div class="stat-label">Products Available</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="120">0</div>
+        <div class="stat-label">Brand Partners</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="7">0</div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<section class="brands">
+  <h2 class="reveal">Top Brands We Carry</h2>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>Samsung</span><span>Apple</span><span>Sony</span><span>Xiaomi</span><span>Asus</span><span>Lenovo</span>
+      <span>HP</span><span>Dell</span><span>JBL</span><span>Bose</span><span>DJI</span><span>Canon</span>
+      <span>OnePlus</span><span>Realme</span><span>MSI</span><span>LG</span>
+    </div>
+    <div class="marquee-inner">
+      <span>Samsung</span><span>Apple</span><span>Sony</span><span>Xiaomi</span><span>Asus</span><span>Lenovo</span>
+      <span>HP</span><span>Dell</span><span>JBL</span><span>Bose</span><span>DJI</span><span>Canon</span>
+      <span>OnePlus</span><span>Realme</span><span>MSI</span><span>LG</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;text-align:center;margin-bottom:2.5rem" class="reveal">Customer <span style="color:var(--color-primary)">Reviews</span></h2>
+    <div class="testi-grid stagger-children reveal">
+      <div class="testi-card">
+        <p>"Bought my Galaxy S25 from TechZone BD - genuine product, sealed box, and they set up EMI with City Bank right in the store. Best tech shopping experience in Dhaka."</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Sabbir" alt="Sabbir Ahmed" width="42" height="42">
+          <div class="testi-author-info">
+            <h4>Sabbir Ahmed</h4>
+            <span>Software Developer, Gulshan</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"I've been buying from TechZone for 3 years now. Their after-sales service is unmatched - replaced my faulty headphones within 48 hours. That's rare in Bangladesh."</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Mahfuz" alt="Mahfuz Rahman" width="42" height="42">
+          <div class="testi-author-info">
+            <h4>Mahfuz Rahman</h4>
+            <span>University Student, Dhanmondi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Ordered a MacBook Air online and it arrived next day in Chittagong - perfectly packed. Their free delivery over ৳5,000 is a great deal. Highly recommended!"</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Tahmina" alt="Tahmina Akter" width="42" height="42">
+          <div class="testi-author-info">
+            <h4>Tahmina Akter</h4>
+            <span>Freelance Designer, Chittagong</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          TechZone BD
+        </div>
+        <p>123 Elephant Road<br>Dhaka 1205, Bangladesh<br><a href="tel:+8801XXXXXXXXX">+880 1XXX-XXXXXX</a></p>
+        <div class="footer-payments">
+          <span>bKash</span><span>Nagad</span><span>Visa</span><span>Mastercard</span><span>COD</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Smartphones</a>
+        <a href="#">Laptops & PCs</a>
+        <a href="#">Audio & Headphones</a>
+        <a href="#">Cameras & Drones</a>
+        <a href="#">Gaming</a>
+        <a href="#">Wearables</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Warranty Policy</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Track Order</a>
+        <a href="#">EMI Calculator</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube Reviews</a>
+        <a href="#">Instagram</a>
+        <p style="margin-top:.75rem;font-size:.78rem;color:var(--color-text-dim)">Open: Sat - Thu 10AM - 9PM<br>Friday 3PM - 9PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 TechZone BD - Elephant Road, Dhaka &middot; Trusted since 2019</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── Navbar scroll ── */
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  /* ── Hamburger ── */
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  /* ── Back to top + smooth scroll ── */
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  /* ── Reveal on scroll ── */
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* ── Animated counters ── */
+  const counters=document.querySelectorAll('[data-target]');
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  counters.forEach(c=>cObs.observe(c));
+
+  function animateCounter(el){
+    const target=+el.getAttribute('data-target');
+    const duration=2000;
+    const start=performance.now();
+    function step(now){
+      const elapsed=now-start;
+      const progress=Math.min(elapsed/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      const current=Math.floor(eased*target);
+      el.textContent=current.toLocaleString('en-IN')+( target>=1000?'+':'');
+      if(progress<1) requestAnimationFrame(step);
+      else el.textContent=target.toLocaleString('en-IN')+'+';
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── Flash deal countdown ── */
+  (function(){
+    let total=6*3600+42*60+18;
+    const hEl=document.getElementById('timerH'),mEl=document.getElementById('timerM'),sEl=document.getElementById('timerS');
+    function tick(){
+      if(total<=0) return;
+      total--;
+      const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+      hEl.textContent=String(h).padStart(2,'0');
+      mEl.textContent=String(m).padStart(2,'0');
+      sEl.textContent=String(s).padStart(2,'0');
+    }
+    setInterval(tick,1000);
+  })();
+
+  /* ── Search placeholder cycling ── */
+  (function(){
+    const input=document.querySelector('.nav-search input');
+    if(!input) return;
+    const phrases=['Search smartphones...','Search laptops...','Search headphones...','Search gadgets...'];
+    let i=0;
+    setInterval(()=>{i=(i+1)%phrases.length;input.placeholder=phrases[i]},3000);
+  })();
+
+})();
+</script>
+</body>
+</html>

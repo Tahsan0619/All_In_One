@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RenovateBD - Licensed Home Renovation Contractors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D35400;
+            --primary-dark: #B8470A;
+            --secondary: #FFF8F2;
+            --accent: #1A3C34;
+            --bg: #FFFFFF;
+            --text: #2A2A2A;
+            --text-light: #6B6B6B;
+            --font-display: 'Bitter', serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 0.7rem 2rem;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.6rem;
+            text-decoration: none; color: var(--primary);
+        }
+        .nav-logo svg { width: 34px; height: 34px; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1.4rem; font-weight: 700;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text);
+            font-size: 0.9rem; font-weight: 600; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-cta {
+            background: var(--primary); color: #fff;
+            padding: 0.6rem 1.5rem; border-radius: 6px;
+            font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+        .btn-cta:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-white {
+            background: #fff; color: var(--primary);
+            padding: 0.6rem 1.5rem; border-radius: 6px;
+            font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; border: 2px solid #fff; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-white:hover { background: transparent; color: #fff; }
+        .btn-outline {
+            border: 2px solid var(--primary); color: var(--primary);
+            background: transparent; padding: 0.55rem 1.4rem; border-radius: 6px;
+            font-weight: 700; font-size: 0.9rem; text-decoration: none;
+            cursor: pointer; transition: all 0.3s; display: inline-block;
+        }
+        .btn-outline:hover { background: var(--primary); color: #fff; }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 28px; height: 3px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(255,255,255,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display); font-size: 1.3rem;
+            text-decoration: none; color: var(--text);
+        }
+
+        /* HERO - Cross-dissolve before→after */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            padding: 120px 2rem 60px; overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; z-index: 0; }
+        .hero-bg img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .hero-bg .img-before {
+            z-index: 1;
+            animation: crossDissolve 8s ease-in-out infinite;
+        }
+        .hero-bg .img-after { z-index: 0; }
+        @keyframes crossDissolve {
+            0%, 40% { opacity: 1; }
+            50%, 90% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(211,84,0,0.65) 0%, rgba(26,60,52,0.75) 100%);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative; z-index: 3;
+            max-width: 700px; text-align: center;
+        }
+        .hero-content .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 0.4rem 1.2rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 600; color: #fff;
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            opacity: 0; animation: slideUp 0.8s 0.2s forwards;
+        }
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 800; color: #fff;
+            margin-bottom: 1rem; line-height: 1.15;
+            opacity: 0; animation: slideUp 0.8s 0.3s forwards;
+        }
+        .hero-content p {
+            color: rgba(255,255,255,0.9); font-size: 1.1rem;
+            margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto;
+            opacity: 0; animation: slideUp 0.8s 0.5s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            opacity: 0; animation: slideUp 0.8s 0.7s forwards;
+        }
+        .hero-trust {
+            display: flex; gap: 2rem; justify-content: center; margin-top: 2rem;
+            color: rgba(255,255,255,0.8); font-size: 0.85rem; font-weight: 500;
+            opacity: 0; animation: slideUp 0.8s 0.9s forwards;
+        }
+        .hero-trust span { display: flex; align-items: center; gap: 0.4rem; }
+
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .section-lg { padding: 7rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 1rem; margin-bottom: 3rem; }
+        .text-center { text-align: center; }
+        .bg-warm { background: var(--secondary); }
+
+        /* SERVICE TYPES */
+        .reno-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .reno-card {
+            border-radius: 12px; overflow: hidden;
+            position: relative; cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .reno-card:hover { transform: translateY(-6px); }
+        .reno-card img {
+            width: 100%; height: 280px; object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .reno-card:hover img { transform: scale(1.05); }
+        .reno-card-info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(0deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 2rem 1.5rem 1.5rem;
+        }
+        .reno-card-info h3 {
+            font-family: var(--font-display);
+            color: #fff; font-size: 1.2rem; font-weight: 700;
+        }
+        .reno-card-info p { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+        .reno-card-info .price-tag {
+            display: inline-block; background: var(--primary); color: #fff;
+            padding: 0.2rem 0.8rem; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 700; margin-top: 0.5rem;
+        }
+
+        /* STATS */
+        .stats-bar { background: var(--accent); padding: 3rem 2rem; }
+        .stats-row {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; text-align: center;
+        }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800; color: #fff;
+        }
+        .stat-label { color: rgba(255,255,255,0.7); font-size: 0.85rem; }
+
+        /* PROCESS TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 32px;
+            top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+        .timeline-item {
+            display: flex; gap: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        .timeline-dot {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem; font-weight: 700;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+        .timeline-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem; font-weight: 700;
+            margin-bottom: 0.3rem; color: var(--accent);
+        }
+        .timeline-content p { color: var(--text-light); font-size: 0.95rem; }
+        .timeline-content .duration {
+            display: inline-block;
+            background: var(--secondary); color: var(--primary);
+            padding: 0.2rem 0.6rem; border-radius: 4px;
+            font-size: 0.75rem; font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* GALLERY */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        .gallery-grid img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s, opacity 0.3s;
+            cursor: pointer;
+        }
+        .gallery-grid img:hover { transform: scale(1.03); opacity: 0.9; }
+
+        /* WARRANTY BANNER */
+        .warranty-section {
+            background: linear-gradient(135deg, var(--accent) 0%, #0D2520 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .warranty-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(211,84,0,0.1) 0%, transparent 50%);
+        }
+        .warranty-shield {
+            width: 80px; height: 80px;
+            margin: 0 auto 1.5rem;
+        }
+        .warranty-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: #fff; margin-bottom: 0.5rem;
+            position: relative;
+        }
+        .warranty-section p {
+            color: rgba(255,255,255,0.75);
+            max-width: 600px; margin: 0 auto 2rem;
+            position: relative;
+        }
+        .warranty-features {
+            display: flex; gap: 3rem; justify-content: center;
+            flex-wrap: wrap; margin-bottom: 2rem;
+            position: relative;
+        }
+        .warranty-features span {
+            color: rgba(255,255,255,0.85); font-size: 0.95rem; font-weight: 500;
+        }
+
+        /* TESTIMONIALS */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .test-card {
+            background: #fff; border-radius: 10px;
+            padding: 2rem; border: 1px solid #eee;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .test-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+        .test-stars { color: #F4A62A; font-size: 1rem; margin-bottom: 0.8rem; }
+        .test-card p { font-style: italic; margin-bottom: 1.2rem; color: var(--text); }
+        .test-author { display: flex; align-items: center; gap: 1rem; }
+        .test-author img { width: 44px; height: 44px; border-radius: 50%; background: var(--secondary); }
+        .test-author strong { display: block; font-size: 0.9rem; }
+        .test-author span { color: var(--text-light); font-size: 0.8rem; }
+
+        /* CTA */
+        .cta-section {
+            background: var(--primary);
+            padding: 4rem 2rem; text-align: center;
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: #fff; margin-bottom: 1rem;
+        }
+        .cta-section p { color: rgba(255,255,255,0.85); margin-bottom: 2rem; }
+
+        /* FOOTER */
+        .footer {
+            background: var(--accent); padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 {
+            font-family: var(--font-display); color: #fff;
+            font-size: 1.1rem; margin-bottom: 1rem;
+        }
+        .footer p, .footer a {
+            color: rgba(255,255,255,0.6); font-size: 0.9rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .reno-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .btn-cta.nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .reno-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .timeline::before { left: 28px; }
+            .timeline-dot { width: 56px; height: 56px; font-size: 1rem; }
+            .hero { padding: 100px 1.5rem 40px; }
+            .warranty-features { flex-direction: column; gap: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .hero-bg .img-before { animation: none; opacity: 1; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 34 34" fill="none">
+                <path d="M4 30L17 4L30 30H4Z" stroke="#D35400" stroke-width="3" fill="none"/>
+                <path d="M12 30V20H22V30" stroke="#D35400" stroke-width="2.5" fill="none"/>
+            </svg>
+            <span>RenovateBD</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+        </ul>
+        <a href="#cta" class="btn-cta nav-cta">Get Free Quote</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#cta" class="btn-cta">Get Free Quote</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img class="img-after" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&h=900&fit=crop&auto=format&q=80" alt="After renovation" loading="eager" width="1600" height="900">
+            <img class="img-before" src="https://images.unsplash.com/photo-1504615755583-2916b52192a3?w=1600&h=900&fit=crop&auto=format&q=80" alt="Before renovation" loading="eager" width="1600" height="900">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="badge" style="opacity:0; transform:translateY(20px);">Licensed Contractors · 5-Year Warranty</span>
+            <h1 style="opacity:0; transform:translateY(20px);">Your Home, Rebuilt Better</h1>
+            <p style="opacity:0; transform:translateY(20px);">From bathroom remodels to full-floor renovations. Licensed contractors, transparent pricing, and a 5-year craftsmanship warranty on every project.</p>
+            <div class="hero-btns" style="opacity:0; transform:translateY(20px);">
+                <a href="#cta" class="btn-cta" style="padding: 0.8rem 2rem;">Get Free Estimate</a>
+                <a href="#gallery" class="btn-white">See Our Work</a>
+            </div>
+            <div class="hero-trust" style="opacity:0; transform:translateY(20px);">
+                <span>✓ 1,200+ Homes Done</span>
+                <span>✓ Licensed & Insured</span>
+                <span>✓ 4.9★ Rating</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section-lg bg-warm" id="services">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Renovation Services</h2>
+            <p class="section-subtitle text-center reveal">Expert craftsmanship for every room in your home</p>
+            <div class="reno-grid">
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=400&fit=crop&auto=format&q=80" alt="Kitchen renovation" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Kitchen Remodel</h3>
+                        <p>Modern cabinets, countertops & appliances</p>
+                        <span class="price-tag">From ৳4.5 Lakh</span>
+                    </div>
+                </div>
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&h=400&fit=crop&auto=format&q=80" alt="Bathroom renovation" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Bathroom Remodel</h3>
+                        <p>Tiling, fixtures, vanities & waterproofing</p>
+                        <span class="price-tag">From ৳2.5 Lakh</span>
+                    </div>
+                </div>
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&h=400&fit=crop&auto=format&q=80" alt="Living room renovation" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Living Space</h3>
+                        <p>Flooring, walls, lighting & built-ins</p>
+                        <span class="price-tag">From ৳3 Lakh</span>
+                    </div>
+                </div>
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&h=400&fit=crop&auto=format&q=80" alt="Full floor renovation" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Full Floor Renovation</h3>
+                        <p>Complete overhaul - demolition to handover</p>
+                        <span class="price-tag">From ৳12 Lakh</span>
+                    </div>
+                </div>
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=500&h=400&fit=crop&auto=format&q=80" alt="Flooring work" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Flooring & Tiling</h3>
+                        <p>Marble, wood, PVC & imported tiles</p>
+                        <span class="price-tag">From ৳1.5 Lakh</span>
+                    </div>
+                </div>
+                <div class="reno-card reveal">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&h=400&fit=crop&auto=format&q=80" alt="Office renovation" loading="lazy" width="500" height="400">
+                    <div class="reno-card-info">
+                        <h3>Office Fit-Out</h3>
+                        <p>Partitions, wiring, ceilings & flooring</p>
+                        <span class="price-tag">From ৳6 Lakh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+        <div class="stats-row">
+            <div class="reveal">
+                <div class="stat-num" data-target="1247">0</div>
+                <div class="stat-label">Homes Renovated</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="98">0</div>
+                <div class="stat-label">% On-Time Delivery</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="45">0</div>
+                <div class="stat-label">Licensed Contractors</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="5">0</div>
+                <div class="stat-label">Year Warranty</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROCESS -->
+    <section class="section-lg" id="process">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Our Renovation Process</h2>
+            <p class="section-subtitle text-center reveal">Transparent, predictable, and stress-free - every time</p>
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">1</div>
+                    <div class="timeline-content">
+                        <h3>Free Site Inspection</h3>
+                        <p>Our project manager visits your home, takes measurements, discusses your vision, and photographs the existing space.</p>
+                        <span class="duration">Day 1-2</span>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">2</div>
+                    <div class="timeline-content">
+                        <h3>Detailed Quote & Design</h3>
+                        <p>Receive a line-item quotation with no hidden costs. 3D renderings of the proposed design included free.</p>
+                        <span class="duration">Day 3-5</span>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">3</div>
+                    <div class="timeline-content">
+                        <h3>Material Selection</h3>
+                        <p>Visit our showroom or browse our catalogue. We source from 50+ trusted vendors. All materials come with warranty.</p>
+                        <span class="duration">Day 5-8</span>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">4</div>
+                    <div class="timeline-content">
+                        <h3>Construction</h3>
+                        <p>Licensed contractors execute with daily supervision. Weekly photo updates via WhatsApp. Minimal disruption guaranteed.</p>
+                        <span class="duration">2-6 Weeks</span>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot">5</div>
+                    <div class="timeline-content">
+                        <h3>Final Walkthrough & Handover</h3>
+                        <p>Joint inspection with punch list. Deep cleaning included. 5-year craftsmanship warranty certificate issued.</p>
+                        <span class="duration">Final Day</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section bg-warm" id="gallery">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Before & After Gallery</h2>
+            <p class="section-subtitle text-center reveal">Real transformations from real Dhaka homes</p>
+            <div class="gallery-grid reveal">
+                <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&h=300&fit=crop&auto=format&q=80" alt="Before renovation 1" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&h=300&fit=crop&auto=format&q=80" alt="After renovation 1" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1504615755583-2916b52192a3?w=400&h=300&fit=crop&auto=format&q=80" alt="Before renovation 2" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop&auto=format&q=80" alt="After renovation 2" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop&auto=format&q=80" alt="Before renovation 3" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop&auto=format&q=80" alt="After renovation 3" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop&auto=format&q=80" alt="Before renovation 4" loading="lazy" width="400" height="300">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop&auto=format&q=80" alt="After renovation 4" loading="lazy" width="400" height="300">
+            </div>
+        </div>
+    </section>
+
+    <!-- WARRANTY -->
+    <section class="warranty-section">
+        <svg class="warranty-shield" viewBox="0 0 80 80" fill="none">
+            <path d="M40 8L12 22V40C12 56 24 68 40 72C56 68 68 56 68 40V22L40 8Z" fill="none" stroke="#D35400" stroke-width="3"/>
+            <path d="M30 42L37 49L52 34" stroke="#D35400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="reveal">5-Year Craftsmanship Warranty</h2>
+        <p class="reveal">Every RenovateBD project comes with our industry-leading warranty. If anything we built fails, we fix it free.</p>
+        <div class="warranty-features reveal">
+            <span><i class="fas fa-wrench"></i> Free Repairs</span>
+            <span><i class="fas fa-clipboard-list"></i> Written Certificate</span>
+            <span><i class="fas fa-helmet-safety"></i> Licensed Contractors</span>
+            <span><i class="fas fa-phone"></i> 24/7 Support Line</span>
+        </div>
+        <a href="#cta" class="btn-cta reveal" style="position: relative;">Request Warranty Details</a>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section-lg" id="reviews">
+        <div class="container">
+            <h2 class="section-title text-center reveal">Homeowner Reviews</h2>
+            <p class="section-subtitle text-center reveal">Don't take our word for it - hear from our clients</p>
+            <div class="testimonial-grid">
+                <div class="test-card reveal">
+                    <div class="test-stars">★★★★★</div>
+                    <p>"They renovated our entire 1,800 sqft flat in Dhanmondi in just 5 weeks. The kitchen is completely transformed!"</p>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Rafiq" alt="Rafiq" width="44" height="44">
+                        <div>
+                            <strong>Rafiq Ahmed</strong>
+                            <span>Dhanmondi · Kitchen + 2 Bathroom Remodel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <div class="test-stars">★★★★★</div>
+                    <p>"Transparent pricing, no surprise costs. The 3D design was exactly what was built. Highly professional team."</p>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Rumana" alt="Rumana" width="44" height="44">
+                        <div>
+                            <strong>Rumana Begum</strong>
+                            <span>Gulshan · Full Floor Renovation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <div class="test-stars">★★★★★</div>
+                    <p>"Used the 5-year warranty when a tile cracked after 8 months. Team came within 2 days and replaced it free."</p>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Kamal" alt="Kamal" width="44" height="44">
+                        <div>
+                            <strong>Kamal Hossain</strong>
+                            <span>Uttara · Bathroom Remodel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="cta">
+        <h2 class="reveal">Get Your Free Renovation Estimate</h2>
+        <p class="reveal">Tell us about your project. Our team will visit, inspect, and provide a detailed quote within 48 hours.</p>
+        <div class="reveal" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#" class="btn-white">Call 01700-RENOVATE</a>
+            <a href="#" class="btn-outline" style="border-color: #fff; color: #fff;">WhatsApp Us</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>RenovateBD</h4>
+                <p>Licensed home renovation contractors serving all Dhaka districts. Transparent pricing, 5-year warranty.</p>
+                <p style="margin-top: 1rem;"><i class="fas fa-location-dot"></i> House 15, Road 5, Dhanmondi<br>Dhaka-1205, Bangladesh</p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <a href="#">Kitchen Remodel</a>
+                <a href="#">Bathroom Remodel</a>
+                <a href="#">Full Floor Renovation</a>
+                <a href="#">Flooring & Tiling</a>
+                <a href="#">Office Fit-Out</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Our Team</a>
+                <a href="#">Warranty</a>
+                <a href="#">Careers</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#">Get Quote</a>
+                <a href="#">FAQs</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 RenovateBD. All rights reserved. · Licensed Contractor #BD-REN-2019-4521
+        </div>
+    </footer>
+
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.1 }).observe(hero);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Counter animation
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(ease * target).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Scroll reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => animateCounter(c));
+                    if (entry.target.hasAttribute('data-target')) animateCounter(entry.target);
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    </script>
+</body>
+</html>

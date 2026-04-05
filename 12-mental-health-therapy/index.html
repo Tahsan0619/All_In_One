@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanti Mind Clinic | Healing Starts With One Conversation</title>
+<meta name="description" content="Shanti Mind Clinic - Gulshan-1, Dhaka. Compassionate therapy for anxiety, depression, burnout &amp; more. In-person &amp; online sessions. ৳1,500/session. Book confidentially.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-primary: #7B8E63;
+  --color-primary-dark: #667A50;
+  --color-primary-rgb: 123,142,99;
+  --color-secondary: #F5F1EB;
+  --color-accent: #C17F59;
+  --color-accent-dark: #A86B48;
+  --bg-page: #FDFBF7;
+  --bg-surface: #F5F1EB;
+  --bg-primary: #7B8E63;
+  --bg-dark: #2C3324;
+  --color-text: #3D3D3D;
+  --color-text-dim: #7A7A7A;
+  --color-text-light: #E8E4DE;
+  --color-border: rgba(123,142,99,0.12);
+  --nav-scrolled-bg: #FFFFFF;
+  --font-display: 'Source Serif 4', serif;
+  --font-body: 'Lato', sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1100px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:600;line-height:1.15;color:#fff;margin:0.75rem 0}
+.hero-label{font-size:0.875rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0.75;color:#fff;font-weight:300}
+.hero-subtext{font-size:1.125rem;line-height:1.8;opacity:0.9;max-width:520px;color:#fff;font-weight:300}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:600;line-height:1.25;color:var(--color-text);margin-bottom:0.75rem}
+.section-subtitle{font-size:1.06rem;color:var(--color-text-dim);max-width:540px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+.label{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;color:var(--color-primary)}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border-radius:2rem;font-family:var(--font-body);font-size:0.95rem;font-weight:700;transition:all 0.3s ease;cursor:pointer;border:none}
+.btn-primary{background:var(--color-accent);color:#fff}
+.btn-primary:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(193,127,89,0.25)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4)}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:#fff}
+.btn-outline{background:transparent;color:var(--color-accent);border:1.5px solid var(--color-accent)}
+.btn-outline:hover{background:var(--color-accent);color:#fff}
+.btn:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 2rem;transition:background 0.4s ease,box-shadow 0.4s ease,padding 0.3s;background:transparent}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,0.06);padding:0.875rem 2rem}
+.navbar.scrolled .nav-logo{color:var(--color-primary)}
+.navbar.scrolled .nav-logo svg{color:var(--color-primary)}
+.navbar.scrolled .nav-links a{color:var(--color-text-dim)}
+.navbar.scrolled .nav-links a:hover{color:var(--color-primary)}
+.navbar.scrolled .hamburger span{background:var(--color-text)}
+.nav-container{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.nav-logo{font-family:var(--font-display);font-size:1.2rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:0.5rem}
+.nav-logo svg{width:22px;height:22px;color:#fff;transition:color 0.3s}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.88rem;font-weight:400;color:rgba(255,255,255,0.8);transition:color 0.3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-size:0.82rem;font-weight:700;color:#fff;background:var(--color-accent);padding:0.6rem 1.4rem;border-radius:2rem;transition:background 0.3s,transform 0.3s}
+.nav-cta:hover{background:var(--color-accent-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:1px;transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;color:#fff;font-weight:400}
+.mobile-menu .nav-cta{font-size:1rem;padding:0.9rem 2rem;margin-top:1rem}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO - crossfading calm nature */
+.hero{min-height:100vh;padding-top:80px;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(44,51,36,0.72) 0%,rgba(61,61,61,0.45) 100%)}
+.hero-content{position:relative;z-index:1;max-width:640px;margin:0 auto;text-align:center;padding:3rem 0}
+.hero-affirmation{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.5rem);font-weight:400;font-style:italic;color:#fff;line-height:1.3;margin-bottom:2rem;min-height:3.5em;display:flex;align-items:center;justify-content:center;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:0.85}50%{transform:scale(1.02);opacity:1}}
+.hero .btn-primary{margin-top:0}
+
+/* WAVE */
+.section-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+
+/* STATS STRIP */
+.stats-strip{padding:3.5rem 0;background:var(--bg-dark);text-align:center}
+.stats-row{display:flex;justify-content:center;flex-wrap:wrap;gap:2.5rem}
+.stat-item{min-width:120px}
+.stat-number{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.5rem);font-weight:400;color:#fff}
+.stat-label{font-family:var(--font-body);font-size:.78rem;color:rgba(255,255,255,.65);margin-top:.25rem}
+
+/* ISSUES CARDS - organic layout */
+.issues-grid{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.5rem}
+.issue-card{background:var(--bg-surface);border:1px solid var(--color-border);border-radius:1.25rem;padding:1.5rem 1.75rem;display:flex;align-items:center;gap:0.75rem;transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;min-width:220px;flex:0 1 auto}
+.issue-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(var(--color-primary-rgb),0.1);border-color:var(--color-primary)}
+.issue-icon{width:36px;height:36px;border-radius:50%;background:rgba(var(--color-primary-rgb),0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-primary)}
+.issue-icon svg{width:18px;height:18px}
+.issue-card h3{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-text)}
+.issue-card p{font-size:0.82rem;color:var(--color-text-dim)}
+@media(max-width:480px){.issue-card{min-width:100%}}
+
+/* TIMELINE */
+.timeline{max-width:600px;margin:3rem auto 0;position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--color-primary);opacity:0.25}
+.timeline-step{position:relative;margin-bottom:2.5rem}
+.timeline-step:last-child{margin-bottom:0}
+.timeline-dot{position:absolute;left:-2.5rem;top:0.25rem;width:16px;height:16px;border-radius:50%;background:var(--color-primary);border:3px solid var(--bg-page);transform:translateX(-7px)}
+.timeline-step h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--color-text);margin-bottom:0.35rem}
+.timeline-step p{font-size:0.92rem;color:var(--color-text-dim);line-height:1.7}
+
+/* THERAPISTS */
+.therapist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.therapist-card{background:var(--bg-page);border:1px solid var(--color-border);border-radius:1.25rem;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.therapist-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.06)}
+.therapist-photo{height:200px;overflow:hidden}
+.therapist-photo img{width:100%;height:100%;object-fit:cover}
+.therapist-body{padding:1.25rem}
+.therapist-body h3{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--color-text);margin-bottom:0.15rem}
+.therapist-specialty{font-size:0.82rem;color:var(--color-primary);font-weight:700;margin-bottom:0.5rem}
+.therapist-quote{font-family:var(--font-display);font-size:0.88rem;font-style:italic;color:var(--color-text-dim);line-height:1.6}
+@media(max-width:1024px){.therapist-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.therapist-grid{grid-template-columns:1fr}}
+
+/* CONFIDENTIALITY */
+.conf-box{max-width:680px;margin:0 auto;text-align:center;background:var(--bg-surface);border-radius:1.5rem;padding:3rem 2.5rem}
+.conf-icon{width:64px;height:64px;border-radius:50%;background:rgba(var(--color-primary-rgb),0.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:var(--color-primary)}
+.conf-icon svg{width:32px;height:32px}
+.conf-box p{font-size:1.05rem;color:var(--color-text);line-height:1.8;max-width:500px;margin:0 auto}
+
+/* RESOURCES */
+.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.resource-card{background:var(--bg-page);border:1px solid var(--color-border);border-radius:1rem;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.resource-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.resource-img{height:180px;overflow:hidden}
+.resource-img img{width:100%;height:100%;object-fit:cover}
+.resource-body{padding:1.25rem}
+.resource-body h3{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--color-text);margin-bottom:0.5rem;line-height:1.35}
+.resource-link{font-size:0.85rem;color:var(--color-accent);font-weight:700;display:inline-flex;align-items:center;gap:0.3rem;transition:gap 0.3s}
+.resource-link:hover{gap:0.6rem}
+@media(max-width:768px){.resources-grid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}}
+
+/* FOOTER */
+.footer{background:var(--bg-page);border-top:2px solid var(--color-border);padding-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+.footer-brand h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--color-primary);margin-bottom:0.5rem}
+.footer-brand p{font-size:0.88rem;color:var(--color-text-dim);line-height:1.8}
+.footer-col h4{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-text);margin-bottom:0.75rem}
+.footer-col ul li{margin-bottom:0.4rem}
+.footer-col ul a,.footer-col p{font-size:0.85rem;color:var(--color-text-dim);transition:color 0.3s}
+.footer-col ul a:hover{color:var(--color-primary)}
+.footer-crisis{background:rgba(var(--color-primary-rgb),0.06);border-radius:0.75rem;padding:0.75rem 1rem;margin-top:1rem}
+.footer-crisis p{font-size:0.82rem;color:var(--color-text);line-height:1.6}
+.footer-crisis strong{color:var(--color-primary)}
+.footer-bottom{margin-top:2.5rem;border-top:1px solid var(--color-border);padding:1rem 0;display:flex;justify-content:space-between;font-size:0.75rem;color:var(--color-text-dim)}
+.footer-gentle{font-family:var(--font-display);font-style:italic;font-size:0.88rem;color:var(--color-primary);text-align:center;margin-top:1.5rem;opacity:0.8}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:44px;height:44px;background:var(--color-accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s,background 0.3s;pointer-events:none;border:none;cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.12s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.24s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.36s}
+.reveal-stagger.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:0.48s}
+.reveal-stagger.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:0.6s}
+.reveal-stagger.revealed>*:nth-child(7){opacity:1;transform:none;transition-delay:0.72s}
+.reveal-stagger.revealed>*:nth-child(8){opacity:1;transform:none;transition-delay:0.84s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}.reveal-stagger>*{opacity:1;transform:none}.animate-in{opacity:1}.hero-affirmation{animation:none}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="Shanti Mind Clinic - Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 007.92 12.446A9 9 0 1112 2.992z"/></svg>
+      Shanti Mind
+    </a>
+    <ul class="nav-links">
+      <li><a href="#issues">About Therapy</a></li>
+      <li><a href="#therapists">Our Therapists</a></li>
+      <li><a href="#resources">Resources</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Session</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+  <a href="#issues">About Therapy</a><a href="#therapists">Our Therapists</a><a href="#resources">Resources</a>
+  <a href="#contact" class="nav-cta">Book a Session</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1600&h=900&fit=crop&auto=format&q=80" alt="" loading="eager" width="1600" height="900">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content" style="position:relative;z-index:1;">
+    <span class="hero-label" style="display:block;margin-bottom:0.5rem;">Mental Health · Gulshan-1, Dhaka</span>
+    <div class="hero-affirmation" id="heroAffirmation">It's okay to not be okay.</div>
+    <p class="hero-subtext" style="margin:0 auto 2rem;text-align:center;max-width:460px;">Compassionate, confidential therapy for anxiety, depression, burnout, and more. You deserve to be heard.</p>
+    <a href="#contact" class="btn btn-primary">Begin Your Journey</a>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+  <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60Z" fill="var(--bg-page)"/>
+</svg>
+
+<!-- WHAT WE HELP WITH -->
+<section id="issues" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">What We Help With</span>
+      <h2 class="section-title">You're Not Alone in This</h2>
+      <p class="section-subtitle">Whatever you're facing, there's a path forward. These are some of the things our therapists can help with.</p>
+    </div>
+    <div class="issues-grid reveal-stagger reveal">
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg></div><div><h3>Anxiety</h3><p>Worry, panic, restlessness</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.182 16.318A4.486 4.486 0 0012.016 15a4.486 4.486 0 00-3.198 1.318M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg></div><div><h3>Depression</h3><p>Sadness, low energy, hopelessness</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg></div><div><h3>Relationship Issues</h3><p>Communication, conflict, trust</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/></svg></div><div><h3>Burnout</h3><p>Exhaustion, detachment, overwhelm</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636"/></svg></div><div><h3>Grief &amp; Loss</h3><p>Bereavement, coping with change</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg></div><div><h3>Adolescent Therapy</h3><p>Academic stress, identity, peer pressure</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg></div><div><h3>Self-Esteem</h3><p>Confidence, self-worth, body image</p></div></div>
+      <div class="issue-card"><div class="issue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg></div><div><h3>Anger Management</h3><p>Frustration, emotional regulation</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THERAPY WORKS -->
+<section class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">The Process</span>
+      <h2 class="section-title">How Therapy Works Here</h2>
+      <p class="section-subtitle">Three gentle steps. No judgment. Just support.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <h3>1. Reach Out</h3>
+        <p>Fill out a brief, confidential form or call us. Share as much or as little as you're comfortable with. There's no wrong way to start.</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <h3>2. Match With a Therapist</h3>
+        <p>We'll pair you with a therapist who specializes in your area of concern. Gender preference, language, and therapy style - we consider everything.</p>
+      </div>
+      <div class="timeline-step">
+        <div class="timeline-dot"></div>
+        <h3>3. Begin Healing</h3>
+        <p>Attend sessions in-person at our Gulshan-1 clinic or from the comfort of home via secure video call. ৳1,500 per session - no hidden fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<svg class="section-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" style="background:var(--bg-surface)">
+  <path d="M0,20 C360,60 1080,0 1440,30 L1440,60 L0,60Z" fill="var(--bg-page)"/>
+</svg>
+
+<!-- THERAPISTS -->
+<section id="therapists" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Our Team</span>
+      <h2 class="section-title">Meet Our Therapists</h2>
+      <p class="section-subtitle">Warm, approachable professionals who listen without judgment.</p>
+    </div>
+    <div class="therapist-grid reveal-stagger reveal">
+      <div class="therapist-card">
+        <div class="therapist-photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop&auto=format&q=80" alt="Nabila Ahmed" loading="lazy" width="400" height="500"></div>
+        <div class="therapist-body">
+          <h3>Nabila Ahmed</h3>
+          <div class="therapist-specialty">Anxiety · Depression · M.Phil Psychology</div>
+          <p class="therapist-quote">"I believe everyone deserves to be heard without judgment."</p>
+        </div>
+      </div>
+      <div class="therapist-card">
+        <div class="therapist-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=500&fit=crop&auto=format&q=80" alt="Dr. Rafiq Chowdhury" loading="lazy" width="400" height="500"></div>
+        <div class="therapist-body">
+          <h3>Dr. Rafiq Chowdhury</h3>
+          <div class="therapist-specialty">Burnout · Relationships · PhD Clinical</div>
+          <p class="therapist-quote">"Healing doesn't mean the damage never existed. It means it no longer controls you."</p>
+        </div>
+      </div>
+      <div class="therapist-card">
+        <div class="therapist-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=500&fit=crop&auto=format&q=80" alt="Priya Sen" loading="lazy" width="400" height="500"></div>
+        <div class="therapist-body">
+          <h3>Priya Sen</h3>
+          <div class="therapist-specialty">Adolescents · Self-Esteem · M.Sc Counseling</div>
+          <p class="therapist-quote">"Young minds need a safe space to grow. I help create that."</p>
+        </div>
+      </div>
+      <div class="therapist-card">
+        <div class="therapist-photo"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&auto=format&q=80" alt="Tanvir Hossain" loading="lazy" width="400" height="500"></div>
+        <div class="therapist-body">
+          <h3>Tanvir Hossain</h3>
+          <div class="therapist-specialty">Grief · Anger · M.Phil Clinical Psychology</div>
+          <p class="therapist-quote">"Your feelings are valid. Let's work through them together."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-row reveal">
+      <div class="stat-item"><div class="stat-number" data-target="5000">0</div><div class="stat-label">Sessions Conducted</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="8">0</div><div class="stat-label">Licensed Therapists</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="96">0</div><div class="stat-label">% Client Satisfaction</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="7">0</div><div class="stat-label">Years of Service</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENTIALITY -->
+<section class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="conf-box reveal">
+      <div class="conf-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </div>
+      <h2 class="section-title" style="font-size:1.5rem;">Your Privacy Is Sacred</h2>
+      <p>Everything you share is 100% confidential. We follow APA and WHO ethical guidelines. Your sessions, your records, your story - protected by law and by our promise to you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" class="section-lg" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label">Learn More</span>
+      <h2 class="section-title">Resources</h2>
+      <p class="section-subtitle">Understanding your mental health is the first step toward improving it.</p>
+    </div>
+    <div class="resources-grid reveal-stagger reveal">
+      <div class="resource-card">
+        <div class="resource-img"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&h=400&fit=crop&auto=format&q=80" alt="Understanding anxiety" loading="lazy" width="600" height="400"></div>
+        <div class="resource-body">
+          <h3>Understanding Anxiety in Bangladesh</h3>
+          <a href="#" class="resource-link">Read Article →</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop&auto=format&q=80" alt="When to seek therapy" loading="lazy" width="600" height="400"></div>
+        <div class="resource-body">
+          <h3>When to Seek Therapy: Signs You Shouldn't Ignore</h3>
+          <a href="#" class="resource-link">Read Article →</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-img"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop&auto=format&q=80" alt="Breaking the stigma" loading="lazy" width="600" height="400"></div>
+        <div class="resource-body">
+          <h3>Breaking the Stigma: A Bangladeshi Perspective</h3>
+          <a href="#" class="resource-link">Read Article →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="section-md" style="background:var(--bg-dark);color:#fff">
+  <div class="container">
+    <div class="text-center reveal">
+      <h2 class="section-title" style="color:#fff">Ready to Take the First Step?</h2>
+      <p class="section-subtitle" style="color:var(--color-text-light);margin-bottom:2rem">Book a confidential session - in-person or online. ৳1,500 per session. No referral needed.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn-primary">Book a Session</a>
+        <a href="#" class="btn btn-ghost">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Shanti Mind Clinic</h3>
+        <p>House 15, Road 103, Gulshan-1<br>Dhaka 1212, Bangladesh</p>
+        <p style="margin-top:0.5rem"><a href="#" style="color:var(--color-accent);font-weight:700;font-size:0.85rem">WhatsApp: +880 1XXX-XXXXXXX</a></p>
+        <div class="footer-crisis">
+          <p><strong>Crisis Helpline:</strong> Kaan Pete Roi - <strong>01779-554391</strong><br>Available for emotional support, anytime.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#issues">Individual Therapy</a></li>
+          <li><a href="#issues">Couples Counseling</a></li>
+          <li><a href="#issues">Adolescent Therapy</a></li>
+          <li><a href="#issues">Online Sessions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="mailto:hello@shantimind.com.bd">hello@shantimind.com.bd</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-gentle">You've taken the first step by being here. <i class="fas fa-leaf"></i></p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Shanti Mind Clinic. All rights reserved.</span>
+      <span>Gulshan-1 &middot; Dhaka &middot; Bangladesh</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Breathing affirmations
+  const affirmations=['It\'s okay to not be okay.','Healing starts with one conversation.','You don\'t have to carry this alone.','Your feelings are valid.'];
+  let idx=0;const el=document.getElementById('heroAffirmation');
+  if(el&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    setInterval(()=>{el.style.opacity='0';setTimeout(()=>{idx=(idx+1)%affirmations.length;el.textContent=affirmations[idx];el.style.opacity='1'},800)},5000);
+    el.style.transition='opacity 0.8s ease';
+  }
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Animated counters
+  const counters=document.querySelectorAll('[data-target]');
+  if(counters.length){
+    const motionOk=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateC(e.target);cObs.unobserve(e.target)}})},{threshold:.4});
+    counters.forEach(c=>cObs.observe(c));
+    function animateC(el){
+      const t=+el.dataset.target;
+      if(!motionOk){el.textContent=t>=1000?t.toLocaleString():t;return}
+      const dur=1600;let s=null;
+      function step(ts){if(!s)s=ts;const p=Math.min((ts-s)/dur,1);const ease=1-Math.pow(1-p,3);const v=Math.floor(ease*t);el.textContent=v>=1000?v.toLocaleString():v;if(p<1)requestAnimationFrame(step);else el.textContent=t>=1000?t.toLocaleString():t}
+      requestAnimationFrame(step);
+    }
+  }
+})();
+</script>
+</body>
+</html>

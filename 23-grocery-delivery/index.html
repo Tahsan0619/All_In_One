@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SabziBD - Fresh Groceries Delivered in 45 Minutes</title>
+<meta name="description" content="SabziBD - Dhaka &amp; Chattogram's fastest grocery delivery. Fresh fruits, fish, meat, rice &amp; dairy at your door in 45 minutes. Min order ৳300.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#43AA8B;--color-primary-dark:#369C7E;--color-primary-rgb:67,170,139;
+  --color-secondary:#FFE66D;--color-accent:#FF4D6D;
+  --bg-page:#FFFFFF;--bg-surface:#F4FAF7;--bg-card:#FFFFFF;--bg-dark:#1A3129;
+  --color-text:#1A3129;--color-text-dim:#5A7A6E;--color-border:rgba(67,170,139,.15);
+  --nav-scrolled-bg:#FFFFFF;
+  --font-display:'Rubik',sans-serif;--font-body:'Hind Siliguri',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1200px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ─── PROMO BANNER ─── */
+.promo-banner{background:var(--color-primary);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.82rem;font-weight:600}
+.promo-banner span{color:var(--color-secondary)}
+
+/* ─── NAVBAR ─── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:65px;display:flex;align-items:center;justify-content:space-between;background:transparent;transition:background .5s,box-shadow .5s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(26,49,41,.08)}
+.nav-brand{font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--color-primary);display:flex;align-items:center;gap:.4rem}
+.nav-brand svg{width:28px;height:28px}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--color-text-dim);transition:color .3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-loc{font-size:.78rem;color:var(--color-text-dim);display:flex;align-items:center;gap:.25rem}
+.nav-cart{position:relative;color:var(--color-text-dim);cursor:pointer;transition:color .3s}
+.nav-cart:hover{color:var(--color-primary)}
+.nav-cart svg{width:22px;height:22px}
+.cart-badge{position:absolute;top:-6px;right:-8px;width:18px;height:18px;background:var(--color-accent);color:#fff;font-size:.65rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-primary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--color-primary)}
+@media(max-width:768px){.nav-links,.nav-loc{display:none}.hamburger{display:flex}.mobile-menu{display:flex}.navbar{padding:0 1.25rem}}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:100vh;padding-top:80px;display:flex;align-items:center;background:var(--bg-surface);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(67,170,139,.08) 0%,transparent 60%)}
+.hero-grid{width:min(1200px,90vw);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.hero-text h1{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.15;margin-bottom:1rem}
+.hero-text h1 span{color:var(--color-primary)}
+.hero-text p{font-size:1rem;color:var(--color-text-dim);max-width:440px;margin-bottom:.5rem;line-height:1.8}
+.hero-delivery{display:inline-flex;align-items:center;gap:.5rem;background:rgba(67,170,139,.1);border:1px solid rgba(67,170,139,.2);padding:.4rem 1rem;border-radius:20px;font-size:.82rem;font-weight:600;color:var(--color-primary);margin-bottom:1.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 2rem;background:var(--color-primary);color:#fff;font-family:var(--font-display);font-size:.95rem;font-weight:700;border-radius:30px;transition:background .3s,transform .2s,box-shadow .3s}
+.btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(67,170,139,.25)}
+.btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 2rem;border:2px solid var(--color-primary);color:var(--color-primary);font-family:var(--font-display);font-size:.95rem;font-weight:700;border-radius:30px;transition:background .3s,color .3s}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+.phone-mockup{width:240px;height:480px;background:#fff;border-radius:32px;box-shadow:0 20px 60px rgba(26,49,41,.15);border:3px solid #e0e0e0;overflow:hidden;position:relative;z-index:2}
+.phone-screen{width:100%;height:100%;background:linear-gradient(135deg,var(--bg-surface) 0%,#fff 100%);display:flex;flex-direction:column;align-items:center;padding:2rem 1rem;gap:.75rem}
+.phone-screen .ps-logo{font-family:var(--font-display);font-size:1.1rem;font-weight:800;color:var(--color-primary)}
+.phone-screen .ps-search{width:100%;padding:.5rem;background:rgba(67,170,139,.08);border-radius:8px;font-size:.7rem;color:var(--color-text-dim);text-align:center}
+.phone-screen .ps-cats{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.phone-screen .ps-cat{width:50px;height:50px;background:rgba(67,170,139,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.phone-screen .ps-title{font-size:.72rem;font-weight:700;color:var(--color-text)}
+.orbit-item{position:absolute;z-index:3;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.75rem;animation:orbit 12s linear infinite;background:rgba(255,255,255,.9);box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.orbit-item:nth-child(1){top:10%;left:5%;animation-delay:0s}
+.orbit-item:nth-child(2){top:5%;right:10%;animation-delay:-2.4s}
+.orbit-item:nth-child(3){top:50%;right:0;animation-delay:-4.8s}
+.orbit-item:nth-child(4){bottom:10%;right:15%;animation-delay:-7.2s}
+.orbit-item:nth-child(5){bottom:15%;left:5%;animation-delay:-9.6s}
+@keyframes orbit{0%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(3deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(12px) rotate(-3deg)}100%{transform:translateY(0) rotate(0deg)}}
+.hero-wave{position:absolute;bottom:-2px;left:0;right:0;z-index:3}
+.hero-wave svg{display:block;width:100%}
+@media(max-width:768px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-text p{margin:0 auto .5rem}.hero-delivery{margin:0 auto 1.5rem}.hero-btns{justify-content:center}.hero-visual{min-height:350px;margin-top:2rem}.phone-mockup{width:200px;height:400px}.orbit-item{width:48px;height:48px;font-size:1.3rem}}
+
+/* ─── CATEGORIES ─── */
+.categories{padding:4rem 0;background:var(--bg-page)}
+.cat-scroll{display:flex;gap:1.5rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-circle{flex-shrink:0;text-align:center;cursor:pointer;scroll-snap-align:center;transition:transform .3s}
+.cat-circle:hover{transform:translateY(-4px)}
+.cat-circle .cat-img{width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto .5rem;border:3px solid transparent;transition:border-color .3s}
+.cat-circle:hover .cat-img{border-color:var(--color-primary)}
+.cat-circle .cat-img img{width:100%;height:100%;object-fit:cover}
+.cat-circle span{font-size:.82rem;font-weight:600;color:var(--color-text)}
+@media(max-width:768px){.cat-circle .cat-img{width:72px;height:72px}}
+
+/* ─── TODAY'S DEALS ─── */
+.deals{padding:5rem 0;background:var(--bg-surface);position:relative}
+.deals::before{content:'';position:absolute;top:-1px;left:0;right:0;height:50px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%)}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title span{font-size:.82rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:.25rem}
+.section-title h2{font-family:var(--font-display);font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:800}
+.deals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.deal-card{background:var(--bg-card);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(26,49,41,.06);transition:transform .3s,box-shadow .3s;position:relative}
+.deal-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(26,49,41,.12)}
+.deal-badge{position:absolute;top:12px;right:12px;background:var(--color-accent);color:#fff;font-size:.7rem;font-weight:700;padding:.25rem .6rem;border-radius:12px;z-index:2}
+.deal-card img{width:100%;height:180px;object-fit:cover}
+.deal-body{padding:1rem}
+.deal-body h3{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:.25rem}
+.deal-body .deal-weight{font-size:.78rem;color:var(--color-text-dim)}
+.deal-prices{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.deal-prices .old{font-size:.85rem;color:var(--color-text-dim);text-decoration:line-through}
+.deal-prices .new{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-primary)}
+.deal-add{display:inline-flex;align-items:center;justify-content:center;margin-top:.75rem;width:100%;padding:.5rem;background:var(--color-primary);color:#fff;font-size:.85rem;font-weight:700;border-radius:10px;transition:background .3s}
+.deal-add:hover{background:var(--color-primary-dark)}
+@media(max-width:1024px){.deals-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.deals-grid{grid-template-columns:1fr}}
+
+/* ─── HOW IT WORKS ─── */
+.how{padding:5rem 0;background:var(--bg-page)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.how-step{text-align:center;padding:2rem 1.5rem}
+.how-icon{width:72px;height:72px;border-radius:50%;background:rgba(67,170,139,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem}
+.how-step h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.how-step p{font-size:.88rem;color:var(--color-text-dim);max-width:280px;margin:0 auto;line-height:1.7}
+@media(max-width:768px){.how-grid{grid-template-columns:1fr}}
+
+/* ─── FRESHNESS PROMISE ─── */
+.freshness{padding:4rem 0;background:var(--color-secondary);position:relative}
+.freshness::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-page);clip-path:polygon(0 0,100% 0,50% 100%)}
+.freshness-inner{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;text-align:center}
+.fresh-badge{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.fresh-badge .fb-icon{width:56px;height:56px;background:rgba(26,49,41,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.fresh-badge h4{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--color-text)}
+.fresh-badge p{font-size:.78rem;color:var(--color-text-dim);max-width:160px}
+
+/* ─── FAVORITES SCROLL ─── */
+.favorites{padding:5rem 0;background:var(--bg-surface)}
+.fav-scroll{display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent;scroll-snap-type:x mandatory}
+.fav-scroll::-webkit-scrollbar{height:4px}
+.fav-scroll::-webkit-scrollbar-thumb{background:var(--color-primary);border-radius:2px}
+.fav-card{flex-shrink:0;width:180px;background:var(--bg-card);border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(26,49,41,.06);transition:transform .3s;scroll-snap-align:start}
+.fav-card:hover{transform:translateY(-4px)}
+.fav-card img{width:100%;height:140px;object-fit:cover}
+.fav-card-body{padding:.75rem}
+.fav-card-body h4{font-family:var(--font-display);font-size:.88rem;font-weight:700}
+.fav-card-body .fav-price{font-size:.85rem;font-weight:700;color:var(--color-primary);margin-top:.25rem}
+.fav-card-body .fav-unit{font-size:.72rem;color:var(--color-text-dim)}
+
+/* ─── STATS ─── */
+.stats{padding:3.5rem 0;background:var(--color-primary);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800}
+.stat-label{font-size:.85rem;opacity:.85}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{padding:5rem 0;background:var(--bg-page)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.testi-card{background:var(--bg-card);border-radius:14px;padding:2rem;box-shadow:0 4px 20px rgba(26,49,41,.06);border:1px solid var(--color-border);position:relative;transition:transform .3s}
+.testi-card:hover{transform:translateY(-4px)}
+.testi-card::before{content:'"';position:absolute;top:12px;right:20px;font-family:var(--font-display);font-size:3.5rem;color:rgba(67,170,139,.12);line-height:1}
+.testi-card p{font-size:.9rem;color:var(--color-text-dim);line-height:1.8;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.75rem}
+.testi-author img{width:42px;height:42px;border-radius:50%}
+.testi-info h4{font-family:var(--font-display);font-size:.9rem;font-weight:700}
+.testi-info span{font-size:.72rem;color:var(--color-text-dim)}
+@media(max-width:768px){.testi-grid{grid-template-columns:1fr}}
+
+/* ─── FOOTER ─── */
+.site-footer{padding:4rem 0 1.5rem;background:var(--bg-dark);color:#fff}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-bottom:2.5rem}
+.footer-col h4{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--color-primary);margin-bottom:1rem}
+.footer-col p,.footer-col a{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.9;display:block;transition:color .3s}
+.footer-col a:hover{color:var(--color-primary)}
+.footer-brand{font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--color-primary);margin-bottom:.5rem}
+.footer-bottom{text-align:center;font-size:.75rem;color:rgba(255,255,255,.25);padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ─── UTILITIES ─── */
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none;cursor:pointer;box-shadow:0 4px 15px rgba(67,170,139,.3)}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark);transform:translateY(-2px)}
+.back-to-top svg{width:18px;height:18px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.revealed{opacity:1;transform:none}
+.stagger-children>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.stagger-children.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.stagger-children.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:.1s}
+.stagger-children.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:.2s}
+.stagger-children.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:.3s}
+.stagger-children.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:.4s}
+.stagger-children.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:.5s}
+.stagger-children.revealed>*:nth-child(7){opacity:1;transform:none;transition-delay:.6s}
+.stagger-children.revealed>*:nth-child(8){opacity:1;transform:none;transition-delay:.7s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.stagger-children>*{opacity:1;transform:none}
+  .orbit-item{animation:none!important}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner"><i class="fas fa-leaf"></i> Free delivery on orders over <span>৳500</span> - Use code <span>FRESH50</span> for ৳50 off!</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+    SabziBD
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-loc"><i class="fas fa-location-dot"></i> Dhanmondi, Dhaka</span>
+    <div class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+      <span class="cart-badge">5</span>
+    </div>
+  </div>
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#categories">Categories</a><a href="#deals">Deals</a><a href="#how">How It Works</a><a href="#footer">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1>Fresh Groceries,<br><span>Delivered Fast</span></h1>
+      <p>From farm to your kitchen in 45 minutes. Fresh fruits, vegetables, fish, meat, rice & dairy - all at market prices.</p>
+      <div class="hero-delivery"><i class="fas fa-stopwatch"></i> Average delivery: 45 minutes &middot; Min order ৳300</div>
+      <div class="hero-btns">
+        <a href="#deals" class="btn-primary">Order Now <i class="fas fa-cart-shopping"></i></a>
+        <a href="#categories" class="btn-outline">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-item"><i class="fas fa-apple-whole"></i></div>
+      <div class="orbit-item"><i class="fas fa-fish"></i></div>
+      <div class="orbit-item"><i class="fas fa-seedling"></i></div>
+      <div class="orbit-item"><i class="fas fa-bowl-rice"></i></div>
+      <div class="orbit-item"><i class="fas fa-glass-water"></i></div>
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="ps-logo">SabziBD</div>
+          <div class="ps-search"><i class="fas fa-magnifying-glass"></i> Search groceries...</div>
+          <div class="ps-title">Categories</div>
+          <div class="ps-cats">
+            <div class="ps-cat"><i class="fas fa-leaf"></i></div>
+            <div class="ps-cat"><i class="fas fa-apple-whole"></i></div>
+            <div class="ps-cat"><i class="fas fa-fish"></i></div>
+            <div class="ps-cat"><i class="fas fa-drumstick-bite"></i></div>
+            <div class="ps-cat"><i class="fas fa-bowl-rice"></i></div>
+            <div class="ps-cat"><i class="fas fa-glass-water"></i></div>
+          </div>
+          <div class="ps-title">Popular Items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="var(--bg-page)" d="M0,40 C360,100 720,0 1080,60 C1260,80 1380,30 1440,50 L1440,100 L0,100 Z"/></svg>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-title reveal"><span>Shop by Category</span><h2>What are you looking for?</h2></div>
+    <div class="cat-scroll stagger-children reveal">
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=200&h=200&fit=crop&auto=format&q=80" alt="Fruits" loading="lazy" width="200" height="200"></div><span>Fruits</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=200&h=200&fit=crop&auto=format&q=80" alt="Vegetables" loading="lazy" width="200" height="200"></div><span>Vegetables</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1534482421-dfcd2bc2a0ca?w=200&h=200&fit=crop&auto=format&q=80" alt="Fish & Seafood" loading="lazy" width="200" height="200"></div><span>Fish & Seafood</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=200&h=200&fit=crop&auto=format&q=80" alt="Meat" loading="lazy" width="200" height="200"></div><span>Meat</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=200&h=200&fit=crop&auto=format&q=80" alt="Rice & Grains" loading="lazy" width="200" height="200"></div><span>Rice & Grains</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200&h=200&fit=crop&auto=format&q=80" alt="Dairy & Eggs" loading="lazy" width="200" height="200"></div><span>Dairy & Eggs</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1596040033229-a9821eec3c9f?w=200&h=200&fit=crop&auto=format&q=80" alt="Spices" loading="lazy" width="200" height="200"></div><span>Spices</span></div>
+      <div class="cat-circle"><div class="cat-img"><img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=200&h=200&fit=crop&auto=format&q=80" alt="Snacks" loading="lazy" width="200" height="200"></div><span>Snacks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TODAY'S DEALS -->
+<section class="deals" id="deals">
+  <div class="container" style="position:relative;z-index:1;padding-top:2rem">
+    <div class="section-title reveal"><span>Save Big Today</span><h2>Today's Best Deals <i class="fas fa-fire"></i></h2></div>
+    <div class="deals-grid stagger-children reveal">
+      <div class="deal-card">
+        <span class="deal-badge">-30%</span>
+        <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop&auto=format&q=80" alt="Fresh Mangoes" loading="lazy" width="400" height="300">
+        <div class="deal-body">
+          <h3>Rajshahi Langra Mango</h3>
+          <span class="deal-weight">1 kg</span>
+          <div class="deal-prices"><span class="old">৳180</span><span class="new">৳126</span></div>
+          <a href="#" class="deal-add">Add to Cart</a>
+        </div>
+      </div>
+      <div class="deal-card">
+        <span class="deal-badge">-25%</span>
+        <img src="https://images.unsplash.com/photo-1534482421-dfcd2bc2a0ca?w=400&h=300&fit=crop&auto=format&q=80" alt="Hilsa Fish" loading="lazy" width="400" height="300">
+        <div class="deal-body">
+          <h3>Padma Hilsa (Medium)</h3>
+          <span class="deal-weight">per piece (~800g)</span>
+          <div class="deal-prices"><span class="old">৳800</span><span class="new">৳600</span></div>
+          <a href="#" class="deal-add">Add to Cart</a>
+        </div>
+      </div>
+      <div class="deal-card">
+        <span class="deal-badge">-20%</span>
+        <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=400&h=300&fit=crop&auto=format&q=80" alt="Farm Fresh Chicken" loading="lazy" width="400" height="300">
+        <div class="deal-body">
+          <h3>Deshi Chicken (Whole)</h3>
+          <span class="deal-weight">~1.2 kg</span>
+          <div class="deal-prices"><span class="old">৳480</span><span class="new">৳384</span></div>
+          <a href="#" class="deal-add">Add to Cart</a>
+        </div>
+      </div>
+      <div class="deal-card">
+        <span class="deal-badge">-15%</span>
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop&auto=format&q=80" alt="Miniket Rice" loading="lazy" width="400" height="300">
+        <div class="deal-body">
+          <h3>Miniket Rice (Premium)</h3>
+          <span class="deal-weight">5 kg</span>
+          <div class="deal-prices"><span class="old">৳450</span><span class="new">৳383</span></div>
+          <a href="#" class="deal-add">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-title reveal"><span>Simple & Fast</span><h2>How SabziBD Works</h2></div>
+    <div class="how-grid stagger-children reveal">
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-mobile-screen-button"></i></div>
+        <h3>Browse & Add</h3>
+        <p>Explore categories, pick your fresh items, and add them to your cart. Minimum order just ৳300.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-motorcycle"></i></div>
+        <h3>We Pick & Pack</h3>
+        <p>Our trained pickers select the freshest produce from partner farms and local markets. Quality guaranteed.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon"><i class="fas fa-house"></i></div>
+        <h3>Delivered to You</h3>
+        <p>Track your order live. Average delivery in 45 minutes across Dhaka and Chattogram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRESHNESS PROMISE -->
+<section class="freshness">
+  <div class="container" style="padding-top:2rem">
+    <h2 style="text-align:center;font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:2rem" class="reveal">Our Freshness Promise <i class="fas fa-leaf"></i></h2>
+    <div class="freshness-inner stagger-children reveal">
+      <div class="fresh-badge">
+        <div class="fb-icon"><i class="fas fa-temperature-low"></i></div>
+        <h4>Cold Chain Delivery</h4>
+        <p>Temperature-controlled bags keep items fresh during transit</p>
+      </div>
+      <div class="fresh-badge">
+        <div class="fb-icon"><i class="fas fa-circle-check"></i></div>
+        <h4>Quality Checked</h4>
+        <p>Every item inspected before packing - we reject substandard produce</p>
+      </div>
+      <div class="fresh-badge">
+        <div class="fb-icon"><i class="fas fa-arrows-rotate"></i></div>
+        <h4>Easy Returns</h4>
+        <p>Not happy? Get full refund or replacement within 2 hours of delivery</p>
+      </div>
+      <div class="fresh-badge">
+        <div class="fb-icon"><i class="fas fa-wheat-awn"></i></div>
+        <h4>Farm Direct</h4>
+        <p>Sourced from 200+ local farms across Bangladesh for peak freshness</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER FAVORITES -->
+<section class="favorites">
+  <div class="container">
+    <div class="section-title reveal"><span>Customer Picks</span><h2>What People Are Buying <i class="fas fa-cart-shopping"></i></h2></div>
+    <div class="fav-scroll stagger-children reveal">
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=250&fit=crop&auto=format&q=80" alt="Deshi Banana" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Deshi Banana</h4><span class="fav-unit">1 dozen</span><div class="fav-price">৳60</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1546470427-0d4db154ceb8?w=300&h=250&fit=crop&auto=format&q=80" alt="Tomato" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Red Tomato</h4><span class="fav-unit">1 kg</span><div class="fav-price">৳80</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=300&h=250&fit=crop&auto=format&q=80" alt="Onion" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Red Onion</h4><span class="fav-unit">1 kg</span><div class="fav-price">৳55</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1518977676601-b28d93a24ea1?w=300&h=250&fit=crop&auto=format&q=80" alt="Potato" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Diamond Potato</h4><span class="fav-unit">2 kg</span><div class="fav-price">৳70</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&h=250&fit=crop&auto=format&q=80" alt="Farm Eggs" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Farm Eggs</h4><span class="fav-unit">12 pcs</span><div class="fav-price">৳160</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300&h=250&fit=crop&auto=format&q=80" alt="Fresh Milk" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Fresh Cow Milk</h4><span class="fav-unit">1 litre</span><div class="fav-price">৳90</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1540148426945-6cf22a6b2571?w=300&h=250&fit=crop&auto=format&q=80" alt="Garlic" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Deshi Garlic</h4><span class="fav-unit">500g</span><div class="fav-price">৳120</div></div></div>
+      <div class="fav-card"><img src="https://images.unsplash.com/photo-1590502593747-42a996133562?w=300&h=250&fit=crop&auto=format&q=80" alt="Lemon" loading="lazy" width="300" height="250"><div class="fav-card-body"><h4>Sylheti Lemon</h4><span class="fav-unit">6 pcs</span><div class="fav-price">৳40</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid stagger-children reveal">
+      <div><div class="stat-num" data-target="85000">0</div><div class="stat-label">Orders Delivered</div></div>
+      <div><div class="stat-num" data-target="200">0</div><div class="stat-label">Partner Farms</div></div>
+      <div><div class="stat-num" data-target="45">0</div><div class="stat-label">Min Avg Delivery</div></div>
+      <div><div class="stat-num" data-target="4">0</div><div class="stat-label">Cities Covered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-title reveal"><span>Happy Customers</span><h2>What People Say <i class="fas fa-comment"></i></h2></div>
+    <div class="testi-grid stagger-children reveal">
+      <div class="testi-card">
+        <p>"Finally a grocery service that delivers genuinely fresh fish! The Padma Hilsa I got was incredible. No more fighting the Karwan Bazar crowd on weekends."</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Mazeda" alt="Mazeda Khatun" width="42" height="42">
+          <div class="testi-info"><h4>Mazeda Khatun</h4><span>Homemaker, Dhanmondi</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"I order weekly for my restaurant prep. SabziBD's bulk pricing and consistent quality save me time and money. Delivery to Uttara is always under an hour."</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Faruk" alt="Faruk Hossain" width="42" height="42">
+          <div class="testi-info"><h4>Faruk Hossain</h4><span>Restaurant Owner, Uttara</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Super easy app, great selection, and the delivery guys are always polite. I love the freshness guarantee - they replaced my bruised mangoes without any fuss!"</p>
+        <div class="testi-author">
+          <img src="https://api.dicebear.com/7.x/personas/svg?seed=Shiuly" alt="Shiuly Akter" width="42" height="42">
+          <div class="testi-info"><h4>Shiuly Akter</h4><span>Working Mom, Mirpur</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">SabziBD <i class="fas fa-leaf"></i></div>
+        <p>Delivering fresh groceries<br>across Dhaka & Chattogram<br>Every day 7AM - 11PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#">Fruits & Vegetables</a>
+        <a href="#">Fish & Meat</a>
+        <a href="#">Rice & Grains</a>
+        <a href="#">Dairy & Eggs</a>
+        <a href="#">Snacks & Beverages</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Delivery Areas</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Become a Rider</a>
+      </div>
+      <div class="footer-col">
+        <h4>Payment</h4>
+        <p>bKash · Nagad · Visa · Mastercard · Cash on Delivery</p>
+        <p style="margin-top:.75rem"><a href="#">Facebook</a> · <a href="#">Instagram</a></p>
+        <p style="margin-top:.5rem;font-size:.78rem;opacity:.4">Hotline: 16XXX</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 SabziBD - Fresh from farm to your door &middot; Dhaka & Chattogram</div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  const navObs=new IntersectionObserver(([e])=>{
+    const past=!e.isIntersecting;
+    navbar.classList.toggle('scrolled',past);
+    btt.classList.toggle('visible',past);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  const counters=document.querySelectorAll('[data-target]');
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  counters.forEach(c=>cObs.observe(c));
+
+  function animateCounter(el){
+    const target=+el.getAttribute('data-target');
+    const duration=2000;const start=performance.now();
+    const suffix=target<10?'':'+';
+    function step(now){
+      const elapsed=now-start;const progress=Math.min(elapsed/duration,1);
+      const eased=1-Math.pow(1-progress,3);
+      el.textContent=Math.floor(eased*target).toLocaleString('en-IN')+suffix;
+      if(progress<1) requestAnimationFrame(step);
+      else el.textContent=target.toLocaleString('en-IN')+suffix;
+    }
+    requestAnimationFrame(step);
+  }
+})();
+</script>
+</body>
+</html>

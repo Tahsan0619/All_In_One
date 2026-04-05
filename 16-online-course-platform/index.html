@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillForge | Master Skills That Matter - Online Courses by Industry Experts</title>
+<meta name="description" content="SkillForge - Bangladesh's premium online learning platform. 500+ courses in Tech, Design &amp; Business. Built by industry experts. Start learning free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#6C63FF;--color-primary-dark:#5A52E0;--color-primary-rgb:108,99,255;
+  --color-secondary:#F8F7FF;--color-accent:#00D9A6;--color-accent-dark:#00B88C;
+  --bg-page:#0E0E1A;--bg-surface:#16162A;--bg-card:#1C1C34;--bg-dark:#08081A;
+  --color-text:#E8E8F0;--color-text-dim:#9898B0;--color-border:rgba(108,99,255,0.12);
+  --nav-scrolled-bg:#12121A;
+  --font-display:'Space Grotesk',sans-serif;--font-body:'Fira Sans',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1200px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;line-height:1.2;margin-bottom:0.75rem}
+.section-subtitle{font-size:1rem;color:var(--color-text-dim);max-width:520px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+.label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;color:var(--color-accent)}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;border-radius:0.5rem;font-family:var(--font-display);font-size:0.92rem;font-weight:600;transition:all 0.3s;cursor:pointer;border:none}
+.btn-accent{background:var(--color-accent);color:#0E0E1A}
+.btn-accent:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,217,166,0.2)}
+.btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary)}
+.btn-outline:hover{background:rgba(var(--color-primary-rgb),0.1)}
+.btn-ghost{background:transparent;color:var(--color-text-dim);border:1.5px solid rgba(255,255,255,0.1)}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.25);color:#fff}
+.btn:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;transition:background 0.4s,box-shadow 0.4s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,0.4)}
+.nav-container{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--color-primary);display:flex;align-items:center;gap:0.4rem}
+.nav-logo svg{width:24px;height:24px}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.88rem;font-weight:500;color:var(--color-text-dim);transition:color 0.3s}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-size:0.82rem;font-weight:700;color:#0E0E1A;background:var(--color-accent);padding:0.55rem 1.25rem;border-radius:0.4rem;transition:background 0.3s,transform 0.3s}
+.nav-cta:hover{background:var(--color-accent-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-text);transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-dark);display:none;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;color:#fff}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;padding-top:80px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-text .label{margin-bottom:0.75rem;display:block}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1;color:#fff;margin-bottom:1rem}
+.hero-headline span{color:var(--color-accent)}
+.hero-sub{font-size:1.05rem;color:var(--color-text-dim);margin-bottom:2rem;max-width:460px;line-height:1.8}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* HERO MOCKUP */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.mockup{background:var(--bg-surface);border:1px solid rgba(var(--color-primary-rgb),0.15);border-radius:1rem;padding:1.25rem;width:100%;max-width:480px;transform:perspective(1000px) rotateY(-5deg) rotateX(2deg);box-shadow:0 40px 80px rgba(0,0,0,0.4),0 0 60px rgba(var(--color-primary-rgb),0.08)}
+.mockup-bar{display:flex;gap:0.35rem;margin-bottom:1rem}
+.mockup-dot{width:8px;height:8px;border-radius:50%}
+.mockup-card{background:var(--bg-card);border-radius:0.5rem;padding:0.75rem;margin-bottom:0.6rem;display:flex;gap:0.75rem;align-items:center}
+.mockup-thumb{width:48px;height:48px;border-radius:0.35rem;flex-shrink:0}
+.mockup-info h4{font-size:0.78rem;color:#fff;font-weight:600;margin-bottom:0.15rem}
+.mockup-info p{font-size:0.65rem;color:var(--color-text-dim)}
+.mockup-progress{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:0.35rem}
+.mockup-progress-fill{height:100%;background:var(--color-accent);border-radius:2px;width:0;transition:width 1.5s ease}
+.orbit{position:absolute;width:16px;height:16px;border:1.5px solid rgba(var(--color-primary-rgb),0.3);animation:orbit 12s linear infinite;opacity:0.6}
+.orbit:nth-child(2){width:12px;height:12px;border-color:rgba(0,217,166,0.3);animation-duration:16s;animation-direction:reverse}
+.orbit:nth-child(3){width:20px;height:20px;border-color:rgba(var(--color-primary-rgb),0.2);animation-duration:20s}
+@keyframes orbit{from{transform:rotate(0deg) translateX(120px) rotate(0deg)}to{transform:rotate(360deg) translateX(120px) rotate(-360deg)}}
+@media(max-width:768px){.hero-grid{grid-template-columns:1fr}.hero-visual{margin-top:2rem}.mockup{transform:none;max-width:360px;margin:0 auto}.orbit{display:none}}
+
+/* COURSES */
+.course-strip{display:flex;gap:1rem;overflow-x:auto;margin-top:2rem;padding-bottom:1rem;scrollbar-width:none}
+.course-strip::-webkit-scrollbar{display:none}
+.course-card{flex-shrink:0;width:260px;background:var(--bg-surface);border:1px solid var(--color-border);border-top:3px solid var(--color-primary);border-radius:0.75rem;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.course-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(var(--color-primary-rgb),0.12)}
+.course-thumb{height:140px;overflow:hidden;position:relative}
+.course-thumb img{width:100%;height:100%;object-fit:cover}
+.free-badge{position:absolute;top:0.5rem;right:0.5rem;background:var(--color-accent);color:#0E0E1A;font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:0.25rem;letter-spacing:0.06em;text-transform:uppercase}
+.course-body{padding:1rem}
+.course-body h3{font-family:var(--font-display);font-size:0.92rem;font-weight:600;color:#fff;margin-bottom:0.35rem;line-height:1.3}
+.course-meta{display:flex;gap:0.75rem;font-size:0.75rem;color:var(--color-text-dim);margin-bottom:0.5rem;flex-wrap:wrap}
+.course-meta span{display:flex;align-items:center;gap:0.25rem}
+.course-instructor{font-size:0.78rem;color:var(--color-text-dim)}
+.course-price{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--color-accent);margin-top:0.5rem}
+
+/* PATHS */
+.paths-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.path-card{background:var(--bg-surface);border:1px solid var(--color-border);border-radius:0.75rem;padding:1.75rem;transition:transform 0.3s,box-shadow 0.3s}
+.path-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.path-icon{width:48px;height:48px;border-radius:0.75rem;background:rgba(var(--color-primary-rgb),0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--color-primary)}
+.path-icon svg{width:24px;height:24px}
+.path-card h3{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:0.35rem}
+.path-detail{font-size:0.82rem;color:var(--color-text-dim);margin-bottom:1rem}
+.path-progress{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;margin-bottom:0.5rem}
+.path-progress-fill{height:100%;background:var(--color-accent);border-radius:3px;width:0;transition:width 1.5s ease}
+.path-label{font-size:0.72rem;color:var(--color-accent);font-weight:600}
+@media(max-width:768px){.paths-grid{grid-template-columns:1fr}}
+
+/* HOW IT WORKS */
+.steps-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.5rem}
+.flow-step{text-align:center;position:relative}
+.flow-num{width:56px;height:56px;border-radius:50%;border:2px solid var(--color-primary);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-primary);transition:background 0.3s,color 0.3s}
+.flow-step.active .flow-num{background:var(--color-primary);color:#fff}
+.flow-step h3{font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:#fff;margin-bottom:0.3rem}
+.flow-step p{font-size:0.85rem;color:var(--color-text-dim);line-height:1.6}
+@media(max-width:768px){.steps-flow{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:480px){.steps-flow{grid-template-columns:1fr}}
+
+/* INSTRUCTORS */
+.instructor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.instructor-card{background:var(--bg-surface);border:1px solid var(--color-border);border-radius:0.75rem;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.instructor-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.instructor-photo{height:220px;overflow:hidden}
+.instructor-photo img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.instructor-card:hover .instructor-photo img{transform:scale(1.04)}
+.instructor-body{padding:1.25rem}
+.instructor-body h3{font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:#fff;margin-bottom:0.1rem}
+.instructor-role{font-size:0.78rem;color:var(--color-primary);font-weight:600;margin-bottom:0.5rem}
+.instructor-stats{font-size:0.78rem;color:var(--color-text-dim)}
+@media(max-width:1024px){.instructor-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.instructor-grid{grid-template-columns:1fr}}
+
+/* SUCCESS */
+.success-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:3rem;margin-top:2.5rem;align-items:center}
+.testimonial-card{background:var(--bg-card);border-radius:0.75rem;padding:2rem;position:relative}
+.testimonial-card::before{content:'"';position:absolute;top:0.5rem;left:1.25rem;font-family:var(--font-display);font-size:4rem;color:var(--color-primary);opacity:0.2;line-height:1}
+.testimonial-card p{font-size:1.05rem;line-height:1.8;color:var(--color-text);margin-bottom:1rem;padding-top:1.5rem}
+.testimonial-author{display:flex;align-items:center;gap:0.75rem}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden}
+.testimonial-avatar img{width:100%;height:100%;object-fit:cover}
+.testimonial-name{font-family:var(--font-display);font-size:0.88rem;font-weight:600;color:#fff}
+.testimonial-role{font-size:0.78rem;color:var(--color-text-dim)}
+.success-stats{display:flex;flex-direction:column;gap:1.5rem}
+.success-stat{background:var(--bg-surface);border-radius:0.75rem;padding:1.5rem;border-left:3px solid var(--color-accent)}
+.success-stat .stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--color-accent)}
+.success-stat .stat-label{font-size:0.85rem;color:var(--color-text-dim);margin-top:0.15rem}
+@media(max-width:768px){.success-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{background:var(--bg-dark);border-top:1px solid rgba(255,255,255,0.04);padding-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem}
+.footer-brand p{font-size:0.85rem;color:var(--color-text-dim);line-height:1.8;margin-top:0.5rem}
+.footer-tagline{font-family:var(--font-display);font-size:0.85rem;color:var(--color-primary);margin-top:1rem;font-weight:600}
+.footer-col h4{font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:0.75rem}
+.footer-col ul li{margin-bottom:0.35rem}
+.footer-col a{font-size:0.82rem;color:var(--color-text-dim);transition:color 0.3s}
+.footer-col a:hover{color:var(--color-accent)}
+.footer-bottom{text-align:center;font-size:0.72rem;color:rgba(255,255,255,0.3);border-top:1px solid rgba(255,255,255,0.04);padding:1rem 0;margin-top:2.5rem}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}.
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-accent);color:#0E0E1A;display:flex;align-items:center;justify-content:center;border-radius:0.5rem;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none;border:none;cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-accent-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.1s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.2s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.3s}
+.reveal-stagger.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:0.4s}
+.reveal-stagger.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:0.5s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}.orbit{display:none}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="SkillForge - Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/></svg>
+      SkillForge
+    </a>
+    <ul class="nav-links">
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#paths">Paths</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Start Learning Free</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#courses">Courses</a><a href="#paths">Paths</a><a href="#pricing">Pricing</a>
+  <a href="#" class="nav-cta" style="margin-top:1rem">Start Learning Free</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="label">Online Learning Platform · Bangladesh</span>
+        <h1 class="hero-headline">Master Skills<br>That <span>Matter.</span></h1>
+        <p class="hero-sub">500+ courses in Tech, Design &amp; Business - built by industry experts from Bangladesh and beyond. Learn at your pace.</p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-accent">Explore Courses</a>
+          <a href="#" class="btn btn-outline">Try Free for 7 Days</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit" style="top:10%;left:10%" aria-hidden="true"></div>
+        <div class="orbit" style="top:60%;right:5%" aria-hidden="true"></div>
+        <div class="orbit" style="bottom:15%;left:20%" aria-hidden="true"></div>
+        <div class="mockup" id="mockup">
+          <div class="mockup-bar"><span class="mockup-dot" style="background:#FF5F57"></span><span class="mockup-dot" style="background:#FFBD2E"></span><span class="mockup-dot" style="background:#27C93F"></span></div>
+          <div class="mockup-card">
+            <div class="mockup-thumb" style="background:linear-gradient(135deg,#6C63FF,#00D9A6)"></div>
+            <div class="mockup-info"><h4>Python for Data Science</h4><p>Mehedi Hasan · 12 hours</p><div class="mockup-progress"><div class="mockup-progress-fill" data-width="72"></div></div></div>
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-thumb" style="background:linear-gradient(135deg,#FF6B35,#FFD23F)"></div>
+            <div class="mockup-info"><h4>UI/UX Design Fundamentals</h4><p>Rumana Akter · 8 hours</p><div class="mockup-progress"><div class="mockup-progress-fill" data-width="45"></div></div></div>
+          </div>
+          <div class="mockup-card">
+            <div class="mockup-thumb" style="background:linear-gradient(135deg,#00D9A6,#6C63FF)"></div>
+            <div class="mockup-info"><h4>Digital Marketing Masterclass</h4><p>Zahir Uddin · 15 hours</p><div class="mockup-progress"><div class="mockup-progress-fill" data-width="18"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="section-lg" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="reveal"><span class="label">Popular Courses</span><h2 class="section-title">Trending Right Now</h2></div>
+    <div class="course-strip">
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aec2?w=400&h=280&fit=crop&auto=format&q=80" alt="Python" loading="lazy" width="400" height="280"></div><div class="course-body"><h3>Python for Data Science</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.8</span><span>12 hrs</span><span>3,400+ enrolled</span></div><p class="course-instructor">Mehedi Hasan · Data Lead, Grameenphone</p><div class="course-price">৳1,500</div></div></div>
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&h=280&fit=crop&auto=format&q=80" alt="UI/UX" loading="lazy" width="400" height="280"></div><div class="course-body"><h3>UI/UX Design Fundamentals</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.9</span><span>8 hrs</span><span>2,100+ enrolled</span></div><p class="course-instructor">Rumana Akter · Design Lead, Pathao</p><div class="course-price">৳1,200</div></div></div>
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=400&h=280&fit=crop&auto=format&q=80" alt="Marketing" loading="lazy" width="400" height="280"><span class="free-badge">Free</span></div><div class="course-body"><h3>Digital Marketing Essentials</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.7</span><span>6 hrs</span><span>5,200+ enrolled</span></div><p class="course-instructor">Zahir Uddin · CMO, Sheba.xyz</p><div class="course-price" style="color:var(--color-primary)">Free</div></div></div>
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=280&fit=crop&auto=format&q=80" alt="React" loading="lazy" width="400" height="280"></div><div class="course-body"><h3>React.js - Build Modern UIs</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.8</span><span>14 hrs</span><span>1,800+ enrolled</span></div><p class="course-instructor">Akash Mahmud · Frontend Dev, bKash</p><div class="course-price">৳1,800</div></div></div>
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=280&fit=crop&auto=format&q=80" alt="English" loading="lazy" width="400" height="280"></div><div class="course-body"><h3>Business English for Professionals</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.6</span><span>10 hrs</span><span>4,000+ enrolled</span></div><p class="course-instructor">Farzana Rahman · IELTS Trainer</p><div class="course-price">৳800</div></div></div>
+      <div class="course-card"><div class="course-thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=280&fit=crop&auto=format&q=80" alt="Excel" loading="lazy" width="400" height="280"></div><div class="course-body"><h3>Advanced Excel &amp; Data Analysis</h3><div class="course-meta"><span><i class="fas fa-star"></i> 4.7</span><span>9 hrs</span><span>2,800+ enrolled</span></div><p class="course-instructor">Rafiq Chowdhury · Analyst, BRAC</p><div class="course-price">৳900</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING PATHS -->
+<section id="paths" class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Career Paths</span><h2 class="section-title">Structured Learning, Real Outcomes</h2><p class="section-subtitle">Follow a guided path - complete courses in order, build real projects, and earn a verified certificate.</p></div>
+    <div class="paths-grid reveal-stagger reveal">
+      <div class="path-card">
+        <div class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg></div>
+        <h3>Frontend Developer Path</h3>
+        <p class="path-detail">6 courses · 3 months · HTML, CSS, JavaScript, React</p>
+        <div class="path-progress"><div class="path-progress-fill" data-width="65"></div></div>
+        <span class="path-label">1,200+ enrolled</span>
+      </div>
+      <div class="path-card">
+        <div class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg></div>
+        <h3>Digital Marketing Pro</h3>
+        <p class="path-detail">5 courses · 2 months · SEO, Ads, Content, Analytics</p>
+        <div class="path-progress"><div class="path-progress-fill" data-width="48"></div></div>
+        <span class="path-label">900+ enrolled</span>
+      </div>
+      <div class="path-card">
+        <div class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg></div>
+        <h3>Data Analyst</h3>
+        <p class="path-detail">7 courses · 4 months · Python, SQL, Excel, Tableau</p>
+        <div class="path-progress"><div class="path-progress-fill" data-width="33"></div></div>
+        <span class="path-label">750+ enrolled</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">How It Works</span><h2 class="section-title">From Curious to Certified</h2></div>
+    <div class="steps-flow reveal-stagger reveal">
+      <div class="flow-step active"><div class="flow-num">1</div><h3>Choose</h3><p>Browse 500+ courses or follow a guided career path.</p></div>
+      <div class="flow-step"><div class="flow-num">2</div><h3>Learn</h3><p>Watch HD videos, complete interactive exercises, code along.</p></div>
+      <div class="flow-step"><div class="flow-num">3</div><h3>Build</h3><p>Apply skills to real-world projects with mentor feedback.</p></div>
+      <div class="flow-step"><div class="flow-num">4</div><h3>Certify</h3><p>Earn a verified certificate recognized by top employers.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<section class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Instructors</span><h2 class="section-title">Learn from the Best</h2><p class="section-subtitle">Industry professionals from Bangladesh's top companies - teaching what they practice every day.</p></div>
+    <div class="instructor-grid reveal-stagger reveal">
+      <div class="instructor-card">
+        <div class="instructor-photo"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&auto=format&q=80" alt="Mehedi Hasan" loading="lazy" width="400" height="400"></div>
+        <div class="instructor-body"><h3>Mehedi Hasan</h3><div class="instructor-role">Senior Data Engineer, Grameenphone</div><p class="instructor-stats">4 courses · 8,400 students</p></div>
+      </div>
+      <div class="instructor-card">
+        <div class="instructor-photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&auto=format&q=80" alt="Rumana Akter" loading="lazy" width="400" height="400"></div>
+        <div class="instructor-body"><h3>Rumana Akter</h3><div class="instructor-role">Design Lead, Pathao</div><p class="instructor-stats">3 courses · 5,200 students</p></div>
+      </div>
+      <div class="instructor-card">
+        <div class="instructor-photo"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&auto=format&q=80" alt="Zahir Uddin" loading="lazy" width="400" height="400"></div>
+        <div class="instructor-body"><h3>Zahir Uddin</h3><div class="instructor-role">CMO, Sheba.xyz</div><p class="instructor-stats">5 courses · 12,000 students</p></div>
+      </div>
+      <div class="instructor-card">
+        <div class="instructor-photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop&auto=format&q=80" alt="Akash Mahmud" loading="lazy" width="400" height="400"></div>
+        <div class="instructor-body"><h3>Akash Mahmud</h3><div class="instructor-role">Frontend Developer, bKash</div><p class="instructor-stats">2 courses · 3,600 students</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT SUCCESS -->
+<section id="pricing" class="section-lg" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="reveal"><span class="label">Success Stories</span><h2 class="section-title">Real People, Real Results</h2></div>
+    <div class="success-grid reveal">
+      <div class="testimonial-card">
+        <p>"I completed the Frontend Developer Path in 3 months while working full-time. Two weeks later, I got hired at bKash as a junior developer. SkillForge changed my career."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Akash" alt="Sakib" width="44" height="44"></div>
+          <div><div class="testimonial-name">Sakib Al Hasan</div><div class="testimonial-role">Junior Developer, bKash · Age 24</div></div>
+        </div>
+      </div>
+      <div class="success-stats reveal-stagger">
+        <div class="success-stat"><div class="stat-num counter" data-target="45000">0</div><div class="stat-label">Active Students</div></div>
+        <div class="success-stat"><div class="stat-num">92%</div><div class="stat-label">Completion Rate</div></div>
+        <div class="success-stat"><div class="stat-num">78%</div><div class="stat-label">Report Career Impact</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-md" style="background:linear-gradient(135deg,var(--color-primary),#4C3FCC)">
+  <div class="container text-center reveal">
+    <h2 class="section-title" style="color:#fff">Start Learning Today. For Free.</h2>
+    <p style="font-size:1rem;color:rgba(255,255,255,0.7);max-width:420px;margin:0 auto 2rem">No credit card. No commitment. Just 7 days of unlimited access to every course on SkillForge.</p>
+    <a href="#" class="btn btn-accent">Start Your Free Trial</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-primary);margin-bottom:0.5rem">SkillForge</p>
+        <p>Bangladesh's premium online learning platform. 500+ courses in Tech, Design &amp; Business.</p>
+        <p class="footer-tagline">Made in Bangladesh Bangladesh for the world.</p>
+      </div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li></ul></div>
+      <div class="footer-col"><h4>Popular Courses</h4><ul><li><a href="#">Python for Data Science</a></li><li><a href="#">UI/UX Design</a></li><li><a href="#">Digital Marketing</a></li><li><a href="#">React.js</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Teach on SkillForge</a></li><li><a href="#">For Teams</a></li><li><a href="#">Certificates</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 SkillForge. All rights reserved. Dhaka, Bangladesh.</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Mockup progress bars
+  const mObs=new IntersectionObserver(([e])=>{if(e.isIntersecting){document.querySelectorAll('.mockup-progress-fill, .path-progress-fill').forEach(b=>{b.style.width=b.dataset.width+'%'});mObs.unobserve(e.target)}},{threshold:0.3});
+  mObs.observe(document.getElementById('mockup'));
+
+  // Path progress
+  const pObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.path-progress-fill').forEach(b=>{b.style.width=b.dataset.width+'%'});pObs.unobserve(e.target)}})},{threshold:0.3});
+  document.querySelectorAll('.path-card').forEach(el=>pObs.observe(el));
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Counters
+  function animateCounter(el){const t=+el.getAttribute('data-target');if(!t)return;let c=0;const step=Math.ceil(t/50);const iv=setInterval(()=>{c+=step;if(c>=t){el.textContent=t.toLocaleString()+'+';clearInterval(iv)}else{el.textContent=c.toLocaleString()}},40)}
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+})();
+</script>
+</body>
+</html>

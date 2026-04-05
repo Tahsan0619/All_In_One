@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eastern University Bangladesh | Shaping Leaders Since 2001</title>
+<meta name="description" content="Eastern University Bangladesh - 24 departments, 12,000+ students, 96.5% employment rate. Accredited by UGC. Undergraduate &amp; graduate programs in Engineering, Business &amp; Arts. Apply now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-primary:#8B0000;--color-primary-dark:#6E0000;--color-primary-rgb:139,0,0;
+  --color-secondary:#F5F0E8;--color-accent:#C8A951;--color-accent-dark:#B0923E;
+  --bg-page:#FFFDF8;--bg-surface:#F5F0E8;--bg-primary:#8B0000;--bg-dark:#1C0000;
+  --color-text:#1C1C1C;--color-text-dim:#5A5A5A;--color-text-light:#D4C8B8;
+  --color-border:rgba(139,0,0,0.1);--nav-scrolled-bg:#FFFFFF;
+  --font-display:'Crimson Text',serif;--font-body:'Noto Sans',sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-page);color:var(--color-text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}img{max-width:100%;display:block}
+.container{width:min(1140px,90vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.text-center{text-align:center}
+.section-sm{padding:3rem 0}.section-md{padding:5rem 0}.section-lg{padding:7rem 0}
+.section-title{font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;line-height:1.25;margin-bottom:0.75rem}
+.section-subtitle{font-size:0.95rem;color:var(--color-text-dim);max-width:530px;line-height:1.8}
+.text-center .section-subtitle{margin:0 auto}
+.label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;color:var(--color-accent)}
+
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 2rem;font-family:var(--font-body);font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.3s;cursor:pointer;border:none}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(var(--color-primary-rgb),0.25)}
+.btn-gold{background:var(--color-accent);color:#1C1C1C}
+.btn-gold:hover{background:var(--color-accent-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary)}
+.btn-outline:hover{background:var(--color-primary);color:#fff}
+.btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4)}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+.btn:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+
+/* TOP BAR */
+.top-bar{background:var(--color-primary);color:rgba(255,255,255,0.8);font-size:0.75rem;padding:0.3rem 0;text-align:center}
+.top-bar a{color:var(--color-accent);font-weight:700;margin-left:0.5rem}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:1000;padding:0.65rem 2rem;background:var(--bg-page);border-bottom:1px solid var(--color-border);transition:background 0.4s,box-shadow 0.4s}
+.navbar.scrolled{background:var(--nav-scrolled-bg);box-shadow:0 2px 20px rgba(0,0,0,0.06)}
+.nav-container{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--color-primary);display:flex;align-items:center;gap:0.5rem}
+.nav-crest{width:36px;height:36px;border:2px solid var(--color-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:0.75rem;font-weight:700;color:var(--color-primary)}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:0.82rem;font-weight:600;color:var(--color-text-dim);transition:color 0.3s}
+.nav-links a:hover{color:var(--color-primary)}
+.nav-cta{font-size:0.78rem;font-weight:700;color:#fff;background:var(--color-primary);padding:0.5rem 1.25rem;letter-spacing:0.08em;text-transform:uppercase;transition:background 0.3s}
+.nav-cta:hover{background:var(--color-primary-dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:4px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2px;background:var(--color-text);transition:transform 0.3s,opacity 0.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:999;background:var(--bg-page);display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;color:var(--color-text)}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden}
+.hero-photo{min-height:65vh;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;min-height:65vh}
+.hero-overlay{position:absolute;inset:0;background:rgba(var(--color-primary-rgb),0.55)}
+.hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1;padding:2rem}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:0.75rem}
+.hero-motto{font-family:var(--font-display);font-size:clamp(1rem,2vw,1.3rem);font-weight:400;font-style:italic;color:var(--color-accent);margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+
+/* STATS EMERGE */
+.hero-stats{background:var(--bg-page);padding:3rem 0;position:relative;z-index:2}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.stat-item{border-left:2px solid var(--color-accent);padding-left:1.5rem;text-align:left}
+.stat-item:first-child{border:none;padding-left:0;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:clamp(2.5rem,4vw,3.5rem);font-weight:700;color:var(--color-primary);line-height:1}
+.stat-label{font-size:0.85rem;color:var(--color-text-dim);margin-top:0.25rem}
+@media(max-width:768px){.stats-grid{grid-template-columns:1fr;gap:1.5rem}.stat-item{border-left:none;border-bottom:1px solid var(--color-border);padding:0 0 1rem;text-align:center}.stat-item:first-child{text-align:center}}
+
+/* FACULTIES */
+.faculty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+.faculty-card{background:var(--bg-page);border:1px solid var(--color-border);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.faculty-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.06)}
+.faculty-header{background:var(--color-primary);color:#fff;padding:1.5rem}
+.faculty-header h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:0.25rem}
+.faculty-header p{font-size:0.82rem;color:rgba(255,255,255,0.7)}
+.faculty-body{padding:1.5rem}
+.faculty-dept{font-size:0.85rem;color:var(--color-text-dim);margin-bottom:0.3rem;padding-left:0.75rem;border-left:2px solid var(--color-accent)}
+.faculty-link{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.82rem;font-weight:700;color:var(--color-primary);margin-top:1rem;transition:gap 0.3s}
+.faculty-link:hover{gap:0.6rem}
+@media(max-width:768px){.faculty-grid{grid-template-columns:1fr}}
+
+/* WHY BLOCKS */
+.why-block{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:4rem}
+.why-block:nth-child(even){direction:rtl}.why-block:nth-child(even)>*{direction:ltr}
+.why-photo{border-radius:0.25rem;overflow:hidden;position:relative}
+.why-photo img{width:100%;height:320px;object-fit:cover}
+.why-photo::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--color-primary)}
+.why-text h3{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--color-text);margin-bottom:0.75rem}
+.why-text p{font-size:0.95rem;color:var(--color-text-dim);line-height:1.8}
+@media(max-width:768px){.why-block,.why-block:nth-child(even){grid-template-columns:1fr;direction:ltr}.why-block:nth-child(even)>*{direction:ltr}.why-photo img{height:240px}}
+
+/* CAMPUS GRID */
+.campus-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:1rem;margin-top:2rem}
+.campus-item{position:relative;overflow:hidden;border-radius:0.25rem}
+.campus-item img{width:100%;height:100%;object-fit:cover;min-height:200px;transition:transform 0.5s}
+.campus-item:hover img{transform:scale(1.04)}
+.campus-item:first-child{grid-row:span 2}
+.campus-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.6));color:#fff;padding:1rem;font-size:0.85rem;font-weight:600}
+@media(max-width:768px){.campus-grid{grid-template-columns:1fr 1fr}.campus-item:first-child{grid-row:auto}}
+
+/* ALUMNI */
+.alumni-strip{display:flex;gap:1rem;overflow-x:auto;margin-top:2rem;padding-bottom:1rem;scrollbar-width:none}
+.alumni-strip::-webkit-scrollbar{display:none}
+.alumni-card{flex-shrink:0;width:280px;background:var(--bg-page);border:1px solid var(--color-border);border-bottom:3px solid var(--color-accent);padding:1.5rem;transition:transform 0.3s}
+.alumni-card:hover{transform:translateY(-3px)}
+.alumni-card h3{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.15rem}
+.alumni-year{font-size:0.78rem;color:var(--color-accent);font-weight:700;margin-bottom:0.5rem}
+.alumni-role{font-size:0.85rem;color:var(--color-text-dim)}
+
+/* ADMISSION */
+.admission-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.admission-dates h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1.25rem}
+.date-item{display:flex;gap:1rem;margin-bottom:1.25rem;align-items:flex-start}
+.date-icon{width:40px;height:40px;border-radius:50%;background:rgba(var(--color-primary-rgb),0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-primary)}
+.date-icon svg{width:18px;height:18px}
+.date-item h4{font-size:0.92rem;font-weight:700;color:var(--color-text)}
+.date-item p{font-size:0.82rem;color:var(--color-text-dim)}
+.admission-form{background:var(--bg-surface);padding:2rem;border:1px solid var(--color-border)}
+.admission-form h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1.25rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;margin-bottom:0.3rem;color:var(--color-text)}
+.form-group input,.form-group select{width:100%;padding:0.65rem 0.75rem;border:1.5px solid var(--color-border);font-family:inherit;font-size:0.88rem;outline:none;transition:border-color 0.3s;background:var(--bg-page)}
+.form-group input:focus,.form-group select:focus{border-color:var(--color-primary)}
+.admission-form .btn{width:100%;justify-content:center;margin-top:0.5rem}
+@media(max-width:768px){.admission-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+.footer{background:var(--bg-primary);color:#fff;padding-top:3rem}
+.footer-seal{text-align:center;margin-bottom:2rem}
+.footer-seal .crest{width:60px;height:60px;border:2px solid var(--color-accent);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--color-accent)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem}
+.footer-brand p{font-size:0.85rem;color:rgba(255,255,255,0.65);line-height:1.8}
+.footer-col h4{font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:0.75rem}
+.footer-col ul li{margin-bottom:0.35rem}
+.footer-col a{font-size:0.82rem;color:rgba(255,255,255,0.6);transition:color 0.3s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{text-align:center;font-size:0.72rem;color:rgba(255,255,255,0.35);border-top:1px solid rgba(255,255,255,0.08);padding:1rem 0;margin-top:2.5rem}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ─── SECTION DIVIDERS ─── */
+.section-wave{display:block;width:100%;line-height:0;margin-top:-1px}
+.section-md[style*="bg-surface"]{position:relative}
+.section-md[style*="bg-surface"]::before,.section-lg[style*="bg-surface"]::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-page);clip-path:ellipse(55% 100% at 50% 0%);z-index:2}
+.section-lg[style*="bg-surface"]{position:relative}
+.footer{position:relative}
+.footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:40px;background:var(--bg-surface);clip-path:ellipse(55% 100% at 50% 0%);z-index:2}
+
+.back-to-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;pointer-events:none;border:none;cursor:pointer}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--color-primary-dark)}
+.back-to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.revealed{opacity:1;transform:none}
+.reveal-stagger>*{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.reveal-stagger.revealed>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.reveal-stagger.revealed>*:nth-child(2){opacity:1;transform:none;transition-delay:0.12s}
+.reveal-stagger.revealed>*:nth-child(3){opacity:1;transform:none;transition-delay:0.24s}
+.reveal-stagger.revealed>*:nth-child(4){opacity:1;transform:none;transition-delay:0.36s}
+.reveal-stagger.revealed>*:nth-child(5){opacity:1;transform:none;transition-delay:0.48s}
+.reveal-stagger.revealed>*:nth-child(6){opacity:1;transform:none;transition-delay:0.6s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal,.reveal-stagger>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">Student Portal: <a href="#">Login</a> | Emergency: <a href="tel:+8801XXXXXXXXX">01XXX-XXXXXX</a></div>
+
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" aria-label="Eastern University Bangladesh - Home">
+      <span class="nav-crest">EU</span>
+      Eastern University Bangladesh
+    </a>
+    <ul class="nav-links">
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#why">Why EU</a></li>
+      <li><a href="#campus">Campus</a></li>
+      <li><a href="#admission">Admissions</a></li>
+    </ul>
+    <a href="#admission" class="nav-cta">Apply Now</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <a href="#academics">Academics</a><a href="#why">Why EU</a><a href="#campus">Campus</a><a href="#admission">Admissions</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1600&h=900&fit=crop&auto=format&q=80" alt="" loading="eager" width="1600" height="900">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline">Shaping Leaders<br>Since 2001</h1>
+      <p class="hero-motto">"Scientia et Virtus - Knowledge and Virtue"</p>
+      <div class="hero-actions">
+        <a href="#admission" class="btn btn-gold">Apply Now</a>
+        <a href="#campus" class="btn btn-outline-white">Campus Tour</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-num counter" data-target="24">0</div><div class="stat-label">Departments</div></div>
+        <div class="stat-item"><div class="stat-num counter" data-target="12000">0</div><div class="stat-label">Students &amp; Counting</div></div>
+        <div class="stat-item"><div class="stat-num">96.5%</div><div class="stat-label">Graduate Employment Rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Academics</span><h2 class="section-title">Three Faculties. Infinite Possibilities.</h2></div>
+    <div class="faculty-grid reveal-stagger reveal">
+      <div class="faculty-card">
+        <div class="faculty-header"><h3>Faculty of Engineering &amp; Technology</h3><p>Dean: Prof. Dr. Anisur Rahman</p></div>
+        <div class="faculty-body">
+          <p class="faculty-dept">Computer Science &amp; Engineering</p>
+          <p class="faculty-dept">Electrical &amp; Electronic Engineering</p>
+          <p class="faculty-dept">Civil Engineering</p>
+          <p class="faculty-dept">Architecture</p>
+          <p class="faculty-dept">Textile Engineering</p>
+          <a href="#" class="faculty-link">Explore Programs →</a>
+        </div>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-header"><h3>Faculty of Business</h3><p>Dean: Prof. Salma Begum, PhD</p></div>
+        <div class="faculty-body">
+          <p class="faculty-dept">Bachelor of Business Administration</p>
+          <p class="faculty-dept">MBA Program</p>
+          <p class="faculty-dept">Accounting &amp; Finance</p>
+          <p class="faculty-dept">Marketing</p>
+          <a href="#" class="faculty-link">Explore Programs →</a>
+        </div>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-header"><h3>Faculty of Arts &amp; Social Sciences</h3><p>Dean: Prof. Nadim Hossain</p></div>
+        <div class="faculty-body">
+          <p class="faculty-dept">English Language &amp; Literature</p>
+          <p class="faculty-dept">Law &amp; Justice</p>
+          <p class="faculty-dept">Economics</p>
+          <p class="faculty-dept">Media &amp; Communication</p>
+          <p class="faculty-dept">Public Administration</p>
+          <a href="#" class="faculty-link">Explore Programs →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY EU -->
+<section id="why" class="section-lg" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:3rem"><span class="label">Why Eastern University</span><h2 class="section-title">More Than a Degree</h2></div>
+    <div class="why-block reveal">
+      <div class="why-photo"><img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&h=400&fit=crop&auto=format&q=80" alt="World-class faculty" loading="lazy" width="600" height="400"></div>
+      <div class="why-text"><h3>World-Class Faculty</h3><p>160+ PhD-holding professors from top universities worldwide. Our faculty-to-student ratio of 1:15 ensures personal mentoring and academic excellence for every student.</p></div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-photo"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&h=400&fit=crop&auto=format&q=80" alt="Industry partnerships" loading="lazy" width="600" height="400"></div>
+      <div class="why-text"><h3>Industry Partnerships</h3><p>Strategic collaborations with Grameenphone, bKash, BRAC, Unilever, and 40+ organizations. Every student completes a real industry internship before graduation.</p></div>
+    </div>
+    <div class="why-block reveal">
+      <div class="why-photo"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&h=400&fit=crop&auto=format&q=80" alt="Research excellence" loading="lazy" width="600" height="400"></div>
+      <div class="why-text"><h3>Research Excellence</h3><p>350+ published papers in international journals. Our nanomaterials lab and AI research center are among the most cited in South Asia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS LIFE -->
+<section id="campus" class="section-md" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Campus Life</span><h2 class="section-title">A Campus That Inspires</h2></div>
+    <div class="campus-grid reveal">
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=500&h=600&fit=crop&auto=format&q=80" alt="Central Library" loading="lazy" width="500" height="600"><div class="campus-label">Central Library - 80,000+ Volumes</div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&h=300&fit=crop&auto=format&q=80" alt="Sports Complex" loading="lazy" width="500" height="300"><div class="campus-label">Sports Complex</div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=500&h=300&fit=crop&auto=format&q=80" alt="Student Cafeteria" loading="lazy" width="500" height="300"><div class="campus-label">Cafeteria &amp; Food Court</div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&h=300&fit=crop&auto=format&q=80" alt="Student Clubs" loading="lazy" width="500" height="300"><div class="campus-label">42 Student Clubs</div></div>
+      <div class="campus-item"><img src="https://images.unsplash.com/photo-1555854877-bab0e5641440?w=500&h=300&fit=crop&auto=format&q=80" alt="Dormitory" loading="lazy" width="500" height="300"><div class="campus-label">Residential Halls</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUMNI -->
+<section class="section-md" style="background:var(--bg-page)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Alumni</span><h2 class="section-title">Where Our Graduates Lead</h2></div>
+    <div class="alumni-strip">
+      <div class="alumni-card"><h3>Mehreen Sultana</h3><div class="alumni-year">BBA '12</div><p class="alumni-role">Country Director, Unilever Bangladesh</p></div>
+      <div class="alumni-card"><h3>Imran Hossain</h3><div class="alumni-year">CSE '14</div><p class="alumni-role">Senior Engineer, Google Singapore</p></div>
+      <div class="alumni-card"><h3>Farjana Akhter</h3><div class="alumni-year">Law '15</div><p class="alumni-role">Associate, Karim &amp; Karim Law Chambers</p></div>
+      <div class="alumni-card"><h3>Tanvir Ahmed</h3><div class="alumni-year">EEE '10</div><p class="alumni-role">CTO, ShopUp</p></div>
+      <div class="alumni-card"><h3>Nusrat Jahan</h3><div class="alumni-year">English '16</div><p class="alumni-role">Correspondent, BBC Bangla</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="section-lg" style="background:var(--bg-surface)">
+  <div class="container">
+    <div class="text-center reveal"><span class="label">Admissions</span><h2 class="section-title">Begin Your Journey</h2><p class="section-subtitle">Applications for Fall 2027 are now open. Secure your place at one of Bangladesh's leading private universities.</p></div>
+    <div class="admission-grid reveal">
+      <div class="admission-dates">
+        <h3>Key Dates</h3>
+        <div class="date-item"><div class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><h4>Application Deadline</h4><p>March 31, 2027</p></div></div>
+        <div class="date-item"><div class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></div><div><h4>Admission Test</h4><p>April 15, 2027</p></div></div>
+        <div class="date-item"><div class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347"/></svg></div><div><h4>Classes Begin</h4><p>September 1, 2027</p></div></div>
+      </div>
+      <form class="admission-form" onsubmit="return false">
+        <h3>Quick Inquiry</h3>
+        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" placeholder="Your name" required></div>
+        <div class="form-group"><label for="program">Program of Interest</label><select id="program"><option value="">Select a program</option><option>Computer Science &amp; Engineering</option><option>Electrical &amp; Electronic Engineering</option><option>BBA</option><option>MBA</option><option>English Literature</option><option>Law</option></select></div>
+        <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="01XXX-XXXXXXX" required></div>
+        <button class="btn btn-primary" type="submit">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-seal"><span class="crest">EU</span></div>
+    <div class="footer-grid">
+      <div class="footer-brand"><p>Eastern University Bangladesh<br>Plot 1/A, Road 4, Block J<br>Bashundhara R/A, Dhaka 1229<br>Bangladesh</p></div>
+      <div class="footer-col"><h4>Academics</h4><ul><li><a href="#">Undergraduate</a></li><li><a href="#">Graduate</a></li><li><a href="#">Research</a></li><li><a href="#">Academic Calendar</a></li></ul></div>
+      <div class="footer-col"><h4>Student Life</h4><ul><li><a href="#">Clubs &amp; Societies</a></li><li><a href="#">Sports</a></li><li><a href="#">Residential Life</a></li><li><a href="#">Career Services</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li><li><a href="mailto:admissions@eu.edu.bd">admissions@eu.edu.bd</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">Accredited by the University Grants Commission of Bangladesh &middot; &copy; 2026 Eastern University Bangladesh</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.getElementById('navbar'),hero=document.querySelector('.hero'),btt=document.getElementById('backToTop');
+  const navObs=new IntersectionObserver(([e])=>{navbar.classList.toggle('scrolled',!e.isIntersecting);btt.classList.toggle('visible',!e.isIntersecting)},{threshold:0.1});
+  navObs.observe(hero);
+
+  const hamburger=document.querySelector('.hamburger'),mm=document.getElementById('mobileMenu');
+  hamburger.addEventListener('click',()=>{const o=mm.classList.toggle('open');hamburger.classList.toggle('active');hamburger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hamburger.classList.remove('active');hamburger.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+
+  // Reveal
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');rObs.unobserve(e.target)}})},{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  // Counters
+  function animateCounter(el){const t=+el.getAttribute('data-target');if(!t)return;let c=0;const step=Math.ceil(t/50);const iv=setInterval(()=>{c+=step;if(c>=t){el.textContent=t.toLocaleString()+'+';clearInterval(iv)}else{el.textContent=c.toLocaleString()}},40)}
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCounter(e.target);cObs.unobserve(e.target)}})},{threshold:0.5});
+  document.querySelectorAll('.counter').forEach(el=>cObs.observe(el));
+})();
+</script>
+</body>
+</html>

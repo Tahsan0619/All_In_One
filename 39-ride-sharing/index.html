@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoRide - Get There Faster, Pay Less | Dhaka Ride-Sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFBE0B;
+            --primary-dark: #E6A800;
+            --secondary: #2D2D2D;
+            --accent: #14B8A6;
+            --bg: #FFFDF5;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --text-light: #5A5A5A;
+            --font-display: 'Exo 2', sans-serif;
+            --font-body: 'Nunito Sans', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 0.9rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(255,253,245,0.95);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+            border-bottom: 2px solid var(--primary);
+        }
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.5rem;
+            text-decoration: none;
+        }
+        .nav-logo svg { width: 32px; height: 32px; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1.2rem; font-weight: 800;
+            color: var(--primary);
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light);
+            font-size: 0.85rem; font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .btn-yellow {
+            background: var(--primary); color: var(--text);
+            padding: 0.55rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-yellow:hover {
+            background: var(--primary-dark); transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,190,11,0.3);
+        }
+        .btn-teal {
+            background: var(--accent); color: #fff;
+            padding: 0.55rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-teal:hover {
+            background: #0E9A89; transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(20,184,166,0.3);
+        }
+        .btn-teal-outline {
+            background: transparent; color: var(--accent);
+            padding: 0.5rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: 2px solid var(--accent);
+            transition: all 0.3s; display: inline-block; cursor: pointer;
+        }
+        .btn-teal-outline:hover { background: rgba(20,184,166,0.06); }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--text); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(255,253,245,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display); font-size: 1rem;
+            text-decoration: none; color: var(--text); font-weight: 700;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 2rem 60px;
+            position: relative; overflow: hidden;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto;
+            text-align: center;
+        }
+        .hero-map {
+            max-width: 700px; margin: 0 auto 2rem;
+            position: relative;
+        }
+        .hero-map svg { width: 100%; height: auto; }
+        .route-path {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: drawRoute 2.5s 0.5s forwards ease-in-out;
+        }
+        @keyframes drawRoute { to { stroke-dashoffset: 0; } }
+        .car-dot {
+            animation: moveCar 2.5s 0.5s forwards ease-in-out;
+            opacity: 0;
+        }
+        @keyframes moveCar {
+            0% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+        .hero-fare {
+            font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 700;
+            color: var(--text);
+            background: var(--surface);
+            display: inline-block; padding: 0.6rem 1.5rem;
+            border-radius: 10px; border: 2px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(255,190,11,0.15);
+            margin-bottom: 2rem;
+            opacity: 0; animation: fadeUp 0.6s 2.5s forwards;
+        }
+        .hero-fare .fare-amount { color: var(--primary); font-size: 1.3rem; }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900; color: var(--text);
+            margin-bottom: 1rem;
+        }
+        .hero h1 .yellow { color: var(--primary); }
+        .hero .hero-sub {
+            color: var(--text-light); font-size: 1rem;
+            max-width: 500px; margin: 0 auto 2rem;
+        }
+        .hero-btns {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .app-badges {
+            display: flex; gap: 0.8rem; justify-content: center;
+            opacity: 0; animation: fadeUp 0.6s 1s forwards;
+        }
+        .app-badge {
+            background: var(--secondary); color: #fff;
+            padding: 0.5rem 1.2rem; border-radius: 8px;
+            font-size: 0.7rem; font-weight: 600;
+            text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+            transition: all 0.3s;
+        }
+        .app-badge:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800; color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 0.95rem; margin-bottom: 3rem; }
+        .text-center { text-align: center; }
+        .yellow-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--primary);
+            margin: 0 auto 1rem;
+        }
+
+        /* HOW IT WORKS */
+        .steps-row {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid #F0ECE0;
+            transition: all 0.3s;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255,190,11,0.12);
+        }
+        .step-num {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 800; font-size: 1.1rem;
+            color: var(--text); margin: 0 auto 1rem;
+        }
+        .step-card h3 {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700;
+            color: var(--text); margin-bottom: 0.3rem;
+        }
+        .step-card p { color: var(--text-light); font-size: 0.9rem; }
+        .ride-types {
+            display: flex; gap: 1rem; justify-content: center;
+            margin-top: 0.8rem;
+        }
+        .ride-type {
+            font-size: 0.7rem; font-weight: 700;
+            padding: 0.3rem 0.6rem; border-radius: 6px;
+            background: rgba(255,190,11,0.1);
+            color: var(--text);
+        }
+
+        /* FARE COMPARISON */
+        .fare-section {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .fare-header {
+            font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 700;
+            margin-bottom: 1.5rem; text-align: center;
+        }
+        .fare-row {
+            display: grid; grid-template-columns: 1fr auto;
+            gap: 1rem; align-items: center;
+            padding: 0.8rem 1rem; border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .fare-row.highlight {
+            background: rgba(255,190,11,0.12);
+            border: 1px solid rgba(255,190,11,0.3);
+        }
+        .fare-name {
+            font-weight: 700; font-size: 0.9rem;
+        }
+        .fare-price {
+            font-family: var(--font-display);
+            font-weight: 800; font-size: 1.2rem;
+        }
+        .fare-note {
+            text-align: center; margin-top: 1rem;
+            font-size: 0.8rem; color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* FOR DRIVERS */
+        .drivers-section {
+            background: var(--secondary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 3rem;
+        }
+        .drivers-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+        }
+        .drivers-text h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 800;
+            color: var(--accent); margin-bottom: 1rem;
+        }
+        .drivers-text p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+        .driver-benefits {
+            display: grid; grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .benefit-card {
+            display: flex; gap: 1rem; align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px; padding: 1rem;
+        }
+        .benefit-icon {
+            width: 40px; height: 40px; border-radius: 8px;
+            background: rgba(20,184,166,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+        }
+        .benefit-card h4 {
+            font-family: var(--font-display);
+            font-size: 0.85rem; font-weight: 700; color: #fff;
+        }
+        .benefit-card p { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+        .driver-stat {
+            font-size: 0.85rem; color: rgba(255,255,255,0.5);
+            margin-top: 1.5rem;
+        }
+        .driver-stat strong { color: var(--accent); }
+
+        /* SAFETY */
+        .safety-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .safety-card {
+            background: var(--secondary);
+            border-radius: 12px; padding: 1.5rem;
+            text-align: center; color: #fff;
+            transition: all 0.3s;
+        }
+        .safety-card:hover { transform: translateY(-4px); }
+        .safety-icon {
+            font-size: 1.8rem; margin-bottom: 0.8rem;
+        }
+        .safety-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.8rem; font-weight: 700;
+            color: var(--primary); margin-bottom: 0.3rem;
+        }
+        .safety-card p { color: rgba(255,255,255,0.6); font-size: 0.82rem; }
+
+        /* TESTIMONIALS */
+        .test-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .test-card {
+            background: var(--surface);
+            border: 1px solid #F0ECE0;
+            border-radius: 12px; padding: 2rem;
+        }
+        .test-card blockquote {
+            font-size: 0.95rem; color: var(--text);
+            font-style: italic; margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .test-author {
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .test-author img {
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+        .test-author-name { font-weight: 700; font-size: 0.85rem; }
+        .test-author-role { font-size: 0.75rem; color: var(--text-light); }
+
+        /* APP DOWNLOAD CTA */
+        .download-cta {
+            background: var(--primary);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .download-cta h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 800;
+            color: var(--text); margin-bottom: 1rem;
+        }
+        .download-cta p {
+            color: rgba(0,0,0,0.6); margin-bottom: 2rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--secondary);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 {
+            font-family: var(--font-display);
+            color: var(--primary); font-size: 0.8rem; font-weight: 700;
+            margin-bottom: 1rem; letter-spacing: 1px;
+        }
+        .footer p, .footer a {
+            color: rgba(255,255,255,0.5); font-size: 0.85rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            color: rgba(255,255,255,0.4); font-size: 0.75rem;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .drivers-inner { grid-template-columns: 1fr; }
+            .safety-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .steps-row { grid-template-columns: 1fr; }
+            .safety-grid { grid-template-columns: 1fr; }
+            .test-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero { padding: 110px 1.5rem 40px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .route-path { stroke-dashoffset: 0; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="#FFBE0B" stroke-width="2"/>
+                <path d="M10 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#FFBE0B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="20" r="2" fill="#FFBE0B"/>
+                <circle cx="20" cy="20" r="2" fill="#FFBE0B"/>
+                <rect x="10" y="12" width="12" height="6" rx="3" fill="#FFBE0B" opacity="0.3"/>
+            </svg>
+            <span>GoRide</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#how-it-works">Ride</a></li>
+            <li><a href="#drivers">Drive</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+            <a href="#" class="btn-yellow">Download App</a>
+            <a href="#" class="btn-teal-outline">Become a Driver</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#how-it-works">Ride</a>
+        <a href="#drivers">Drive</a>
+        <a href="#safety">Safety</a>
+        <a href="#download">Download</a>
+        <a href="#" class="btn-yellow" style="margin-top:1rem;">Download App</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <div class="hero-map">
+                <svg viewBox="0 0 700 320" fill="none">
+                    <!-- Simplified Dhaka map background -->
+                    <rect width="700" height="320" fill="none"/>
+                    <!-- Roads grid -->
+                    <line x1="100" y1="50" x2="600" y2="50" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="100" y1="120" x2="600" y2="120" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="100" y1="190" x2="600" y2="190" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="100" y1="260" x2="600" y2="260" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="150" y1="20" x2="150" y2="300" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="300" y1="20" x2="300" y2="300" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="450" y1="20" x2="450" y2="300" stroke="#E8E0D0" stroke-width="1"/>
+                    <line x1="550" y1="20" x2="550" y2="300" stroke="#E8E0D0" stroke-width="1"/>
+                    <!-- River (Buriganga) -->
+                    <path d="M0 280 C150 260, 300 290, 500 270 S650 285, 700 275" stroke="#B8D4E8" stroke-width="8" fill="none" opacity="0.4"/>
+                    <!-- Location labels -->
+                    <text x="120" y="80" fill="#5A5A5A" font-size="11" font-family="Exo 2" font-weight="600">Mirpur</text>
+                    <text x="280" y="60" fill="#5A5A5A" font-size="11" font-family="Exo 2" font-weight="600">Farmgate</text>
+                    <text x="450" y="80" fill="#5A5A5A" font-size="11" font-family="Exo 2" font-weight="600">Gulshan</text>
+                    <text x="540" y="160" fill="#5A5A5A" font-size="11" font-family="Exo 2" font-weight="600">Motijheel</text>
+                    <!-- Route -->
+                    <path class="route-path" d="M140 95 C200 95, 250 80, 310 75 C380 70, 430 85, 470 95 C510 105, 540 130, 555 150" stroke="#FFBE0B" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <!-- Start pin -->
+                    <circle cx="140" cy="95" r="8" fill="#FFBE0B"/>
+                    <circle cx="140" cy="95" r="3" fill="#fff"/>
+                    <!-- End pin -->
+                    <circle cx="555" cy="150" r="8" fill="#14B8A6"/>
+                    <circle cx="555" cy="150" r="3" fill="#fff"/>
+                    <!-- Car icon on route (positioned at end - animated via CSS) -->
+                    <g class="car-dot">
+                        <circle cx="555" cy="150" r="14" fill="rgba(255,190,11,0.2)">
+                            <animate attributeName="r" values="14;20;14" dur="1.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                </svg>
+            </div>
+            <div class="hero-fare">
+                12.3 km - <span class="fare-amount">৳145</span> - ETA 28 min
+            </div>
+            <h1>Get There <span class="yellow">Faster</span>. Pay Less.</h1>
+            <p class="hero-sub">Bangladesh's most affordable ride-sharing platform. Bike, Car, and CNG rides across Dhaka, Chittagong, and Sylhet.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-yellow" style="padding:0.7rem 2rem;">Ride Now</a>
+                <a href="#" class="btn-teal" style="padding:0.7rem 2rem;">Drive &amp; Earn</a>
+            </div>
+            <div class="app-badges">
+                <a href="#" class="app-badge"><i class="fas fa-apple-whole"></i> App Store</a>
+                <a href="#" class="app-badge">▶ Google Play</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="text-center">
+                <div class="yellow-dot reveal"></div>
+                <h2 class="section-title reveal">How It Works</h2>
+                <p class="section-subtitle reveal">Get a ride in 3 simple steps</p>
+            </div>
+            <div class="steps-row">
+                <div class="step-card reveal">
+                    <div class="step-num">1</div>
+                    <h3>Set Your Pickup</h3>
+                    <p>Drop a pin or type your address. GPS auto-detects your location in Dhaka.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">2</div>
+                    <h3>Choose Your Ride</h3>
+                    <p>Pick the vehicle that fits your budget and timeline.</p>
+                    <div class="ride-types">
+                        <span class="ride-type"><i class="fas fa-motorcycle"></i> Bike ৳5/km</span>
+                        <span class="ride-type"><i class="fas fa-car"></i> Car ৳12/km</span>
+                        <span class="ride-type"><i class="fas fa-taxi"></i> CNG ৳8/km</span>
+                    </div>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-num">3</div>
+                    <h3>Arrive Safe</h3>
+                    <p>Tracked ride with real-time GPS, ride sharing with family, and SOS emergency button.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FARE COMPARISON -->
+    <section class="section" style="background:#fff;">
+        <div class="container">
+            <div class="text-center">
+                <div class="yellow-dot reveal"></div>
+                <h2 class="section-title reveal">Save on Every Ride</h2>
+                <p class="section-subtitle reveal">Dhanmondi to Gulshan - fare comparison</p>
+            </div>
+            <div class="fare-section reveal">
+                <div class="fare-header">Route: Dhanmondi → Gulshan (8.5 km)</div>
+                <div class="fare-row highlight">
+                    <div class="fare-name"><i class="fas fa-car"></i> GoRide Car</div>
+                    <div class="fare-price" style="color:var(--primary);">৳120</div>
+                </div>
+                <div class="fare-row">
+                    <div class="fare-name"><i class="fas fa-taxi"></i> Traditional CNG</div>
+                    <div class="fare-price">৳200</div>
+                </div>
+                <div class="fare-row">
+                    <div class="fare-name"><i class="fas fa-motorcycle"></i> GoRide Bike</div>
+                    <div class="fare-price" style="color:var(--accent);">৳55</div>
+                </div>
+                <div class="fare-row">
+                    <div class="fare-name"><i class="fas fa-bus"></i> Bus (Estimated)</div>
+                    <div class="fare-price">৳30 <span style="font-size:0.7rem;color:var(--text-light);font-weight:400;">(but 90 min)</span></div>
+                </div>
+                <div class="fare-note">Save up to 40% compared to traditional CNGs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOR DRIVERS -->
+    <section class="section" id="drivers">
+        <div class="container">
+            <div class="drivers-section reveal">
+                <div class="drivers-inner">
+                    <div class="drivers-text">
+                        <h2>Drive &amp; Earn ৳25,000-40,000/month</h2>
+                        <p>Join 10,000+ active drivers in Dhaka. Flexible hours, weekly payments, and insurance coverage.</p>
+                        <a href="#" class="btn-teal" style="padding:0.7rem 2rem;">Start Driving Today</a>
+                        <div class="driver-stat"><strong>10,000+</strong> active drivers in Dhaka</div>
+                    </div>
+                    <div class="driver-benefits">
+                        <div class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>Flexible Hours</h4>
+                                <p>Drive when you want, earn on your schedule</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-credit-card"></i></div>
+                            <div>
+                                <h4>Weekly Payments via bKash</h4>
+                                <p>Get paid every Thursday directly to your wallet</p>
+                            </div>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon"><i class="fas fa-shield"></i></div>
+                            <div>
+                                <h4>Insurance Coverage</h4>
+                                <p>Accident and health insurance for all active drivers</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFETY -->
+    <section class="section" id="safety">
+        <div class="container">
+            <div class="text-center">
+                <div class="yellow-dot reveal"></div>
+                <h2 class="section-title reveal">Your Safety, Our Priority</h2>
+                <p class="section-subtitle reveal">Industry-leading safety features on every ride</p>
+            </div>
+            <div class="safety-grid">
+                <div class="safety-card reveal">
+                    <div class="safety-icon"><i class="fas fa-location-dot"></i></div>
+                    <h3>Real-Time GPS</h3>
+                    <p>Every ride tracked in real-time. Share your route with family and friends.</p>
+                </div>
+                <div class="safety-card reveal">
+                    <div class="safety-icon"><i class="fas fa-circle-exclamation"></i></div>
+                    <h3>SOS Button</h3>
+                    <p>One-tap emergency button connects you to our safety team and local authorities.</p>
+                </div>
+                <div class="safety-card reveal">
+                    <div class="safety-icon"><i class="fas fa-users"></i></div>
+                    <h3>Ride Sharing</h3>
+                    <p>Share your live ride status with up to 5 trusted contacts automatically.</p>
+                </div>
+                <div class="safety-card reveal">
+                    <div class="safety-icon"><i class="fas fa-circle-check"></i></div>
+                    <h3>Verified Drivers</h3>
+                    <p>NID verification + police background check for every driver on our platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="background:#fff;">
+        <div class="container">
+            <div class="text-center">
+                <div class="yellow-dot reveal"></div>
+                <h2 class="section-title reveal">What Riders &amp; Drivers Say</h2>
+                <p class="section-subtitle reveal">Real stories from the GoRide community</p>
+            </div>
+            <div class="test-grid">
+                <div class="test-card reveal">
+                    <blockquote>"GoRide is how I get to my garment factory job every morning. ৳60 instead of ৳150 by CNG. It's changed my daily budget completely."</blockquote>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Fatema" alt="Fatema" width="40" height="40">
+                        <div>
+                            <div class="test-author-name">Fatema Begum</div>
+                            <div class="test-author-role">Rider, Savar</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <blockquote>"I earn ৳35,000/month driving part-time after my day job. The bKash payments are always on time, every Thursday without fail."</blockquote>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=Robiul" alt="Robiul" width="40" height="40">
+                        <div>
+                            <div class="test-author-name">Robiul Islam</div>
+                            <div class="test-author-role">GoRide Driver, Uttara</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="section" id="download">
+        <div class="container">
+            <div class="download-cta reveal">
+                <h2>Download GoRide &amp; Start Saving</h2>
+                <p>Available on iOS and Android. Your first ride is on us - use code GORIDE50.</p>
+                <div class="app-badges" style="opacity:1;">
+                    <a href="#" class="app-badge" style="font-size:0.85rem;padding:0.7rem 1.5rem;"><i class="fas fa-apple-whole"></i> Download on App Store</a>
+                    <a href="#" class="app-badge" style="font-size:0.85rem;padding:0.7rem 1.5rem;">▶ Get it on Google Play</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>GoRide</h4>
+                <p>Moving Bangladesh forward - one ride at a time. Affordable, safe, and reliable transportation for everyone.</p>
+                <p style="margin-top:1rem;"><i class="fas fa-phone"></i> Hotline: 09666-GORIDE</p>
+            </div>
+            <div>
+                <h4>Ride</h4>
+                <a href="#">Book a Ride</a>
+                <a href="#">Fare Estimate</a>
+                <a href="#">Safety</a>
+                <a href="#">GoRide Business</a>
+            </div>
+            <div>
+                <h4>Drive</h4>
+                <a href="#">Become a Driver</a>
+                <a href="#">Driver Benefits</a>
+                <a href="#">Vehicle Requirements</a>
+                <a href="#">Driver FAQ</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 GoRide - Moving Bangladesh Forward <i class="fas fa-car"></i>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.05 }).observe(hero);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Counter
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            if (isNaN(target)) return;
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(ease * target).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => animateCounter(c));
+                    if (entry.target.hasAttribute('data-target')) animateCounter(entry.target);
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    </script>
+</body>
+</html>

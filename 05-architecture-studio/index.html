@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA Studio | Architecture & Design - Dhaka</title>
+<meta name="description" content="FORMA Studio - Award-winning architecture and interior design practice in Dhaka, Bangladesh. Designing spaces that shape how people live, work, and feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Red+Hat+Text:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #2C2C2C;
+  --secondary: #F5F5F0;
+  --accent: #B8860B;
+  --bg: #111111;
+  --text: #F0F0F0;
+  --text-dim: #8A8A8A;
+  --card-bg: rgba(44,44,44,0.3);
+  --card-border: rgba(245,245,240,0.06);
+  --bg-alt: #181818;
+  --surface: rgba(44,44,44,0.5);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.3);
+  --shadow-md: 0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body: 'Red Hat Text', sans-serif;
+  --nav-height: 72px;
+  --section-pad: clamp(80px, 12vw, 140px);
+  --container: min(1280px, 90vw);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;border:none;background:none}ul{list-style:none}
+.container{width:var(--container);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}.rd5{transition-delay:.5s}
+
+/* NAVBAR - hidden by default, reveals on scroll */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-height);display:flex;align-items:center;transform:translateY(-100%);transition:transform .5s ease,background .4s ease;background:rgba(17,17,17,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.navbar.visible{transform:translateY(0)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-display);font-size:1.1rem;color:var(--secondary);letter-spacing:4px;z-index:1001}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hamburger{display:none;flex-direction:column;gap:5px;width:24px;z-index:1001;padding:4px}
+.hamburger span{display:block;width:100%;height:1.5px;background:var(--secondary);transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(17,17,17,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-display);font-size:1.4rem;color:var(--secondary);letter-spacing:3px}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.mobile-menu{display:flex}}
+
+/* HERO - Full-bleed CSS art with tiny studio name */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hero-art{position:absolute;inset:0;z-index:0}
+.hero-art-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600&q=80') center/cover no-repeat}
+.hero-art-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.4) 0%,rgba(17,17,17,.15) 40%,rgba(17,17,17,.88) 100%)}
+.hero-art-lines{position:absolute;inset:0}
+.hero-art-lines::before{content:'';position:absolute;top:25%;left:10%;width:1px;height:50%;background:linear-gradient(180deg,transparent,rgba(184,134,11,.3),transparent)}
+.hero-art-lines::after{content:'';position:absolute;top:30%;right:15%;width:1px;height:40%;background:linear-gradient(180deg,transparent,rgba(245,245,240,.08),transparent)}
+.hero-corner{position:absolute;bottom:48px;left:48px;z-index:2}
+.hero-studio{font-family:var(--font-display);font-size:.65rem;letter-spacing:6px;text-transform:uppercase;color:var(--accent);opacity:0;animation:fadeIn 1.5s ease .5s forwards}
+.hero-tagline{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);color:var(--secondary);line-height:1.3;margin-top:10px;max-width:500px;opacity:0;animation:fadeIn 1.5s ease 1s forwards}
+.hero-scroll{position:absolute;bottom:48px;right:48px;z-index:2;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);writing-mode:vertical-rl;opacity:0;animation:fadeIn 1.5s ease 1.5s forwards}
+.hero-scroll::after{content:'';display:block;width:1px;height:40px;background:var(--accent);margin-top:12px;margin-left:auto;margin-right:auto;animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* PROJECTS */
+section{padding:var(--section-pad) 0}
+.section-label{font-size:.65rem;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--secondary);margin-bottom:16px;line-height:1.2}
+
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:200px;gap:16px;margin-top:48px}
+.project-card{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--card-border)}
+.project-card .project-bg{width:100%;height:100%;transition:transform .6s ease}
+.project-card:hover .project-bg{transform:scale(1.05)}
+.project-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(17,17,17,.9) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity .4s ease}
+.project-card:hover .project-overlay{opacity:1}
+.project-type{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.project-name{font-family:var(--font-display);font-size:1rem;color:var(--secondary)}
+.project-loc{font-size:.8rem;color:var(--text-dim);margin-top:2px}
+.p-tall{grid-row:span 2}
+.p-wide{grid-column:span 2}
+@media(max-width:768px){.masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}.p-wide{grid-column:span 1}}
+@media(max-width:480px){.masonry{grid-template-columns:1fr}.p-tall{grid-row:span 1}}
+
+/* PHILOSOPHY */
+.philosophy{position:relative}
+.philosophy .container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.phil-text h2{font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--secondary);margin-bottom:24px;line-height:1.2}
+.phil-text p{color:var(--text-dim);line-height:1.9;margin-bottom:16px}
+.phil-visual{height:400px;overflow:hidden;border:1px solid var(--card-border);position:relative}
+.phil-visual img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+@media(max-width:1024px){.philosophy .container{grid-template-columns:1fr}.phil-visual{height:280px}}
+
+/* AWARDS */
+.awards-row{display:flex;gap:48px;margin-top:32px;flex-wrap:wrap}
+.award{display:flex;align-items:center;gap:12px}
+.award-icon{width:40px;height:40px;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.award-icon svg{width:20px;height:20px}
+.award-text{font-size:.85rem;color:var(--text-dim)}
+.award-text strong{color:var(--secondary);display:block;font-size:.9rem}
+
+/* STATS */
+.stats-section{background:linear-gradient(180deg,var(--bg),rgba(44,44,44,.15),var(--bg))}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;text-align:center}
+.stat-big{font-family:var(--font-display);font-size:clamp(3rem,6vw,5rem);color:var(--accent);line-height:1}
+.stat-desc{font-size:.85rem;color:var(--text-dim);margin-top:8px;letter-spacing:1px}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr}}
+
+/* TEAM */
+.team-scroll{display:flex;gap:24px;overflow-x:auto;padding:24px 0 40px;margin-top:32px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--accent) var(--card-bg)}
+.team-scroll::-webkit-scrollbar{height:3px}
+.team-scroll::-webkit-scrollbar-track{background:var(--card-bg)}
+.team-scroll::-webkit-scrollbar-thumb{background:var(--accent)}
+.team-card{flex:0 0 240px;text-align:center}
+.team-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;overflow:hidden;border:2px solid var(--accent)}
+.team-avatar img{width:100%;height:100%;object-fit:cover}
+.team-card h3{font-family:var(--font-display);font-size:.85rem;color:var(--secondary);letter-spacing:1px}
+.team-role{font-size:.78rem;color:var(--accent);margin-top:2px}
+.team-bio{font-size:.78rem;color:var(--text-dim);margin-top:6px;line-height:1.5}
+
+/* FOOTER - ultra minimal */
+.footer{border-top:1px solid var(--card-border);padding:48px 0}
+.footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-left{display:flex;flex-direction:column;gap:4px}
+.footer-logo{font-family:var(--font-display);font-size:.85rem;letter-spacing:4px;color:var(--secondary)}
+.footer-addr{font-size:.8rem;color:var(--text-dim)}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.footer-right a{font-size:.8rem;color:var(--text-dim);transition:color .3s}
+.footer-right a:hover{color:var(--accent)}
+.footer-copy{width:100%;text-align:center;font-size:.72rem;color:var(--text-dim);padding-top:32px;border-top:1px solid var(--card-border);margin-top:24px}
+@media(max-width:768px){.footer .container{flex-direction:column;align-items:flex-start}.footer-right{align-items:flex-start}}
+
+.back-to-top{position:fixed;bottom:28px;right:24px;width:40px;height:40px;background:transparent;border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;z-index:997;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s,background .3s;pointer-events:none}
+.back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.back-to-top:hover{background:var(--accent);color:var(--bg)}
+.back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.back-to-top svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR (hidden, reveals on scroll) -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo">FORMA</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#awards">Awards</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#projects">Projects</a>
+  <a href="#philosophy">Philosophy</a>
+  <a href="#awards">Awards</a>
+  <a href="#team">Team</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-art">
+    <div class="hero-art-bg"></div>
+    <div class="hero-art-overlay"></div>
+    <div class="hero-art-lines"></div>
+  </div>
+  <div class="hero-corner">
+    <div class="hero-studio">FORMA Studio - Dhaka</div>
+    <div class="hero-tagline">Architecture<br>that breathes<br>with its city.</div>
+  </div>
+  <div class="hero-scroll">Scroll<span></span></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">Selected Projects</p>
+    <h2 class="section-title reveal rd1">Work That Defines Spaces</h2>
+    <div class="masonry">
+      <div class="project-card p-tall reveal rd1">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Residential</span><span class="project-name">The Monsoon House</span><span class="project-loc">Gulshan, Dhaka</span></div>
+      </div>
+      <div class="project-card p-wide reveal rd2">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Commercial</span><span class="project-name">Vertex Tower</span><span class="project-loc">Banani, Dhaka</span></div>
+      </div>
+      <div class="project-card reveal rd3">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Interior</span><span class="project-name">Café Noir</span><span class="project-loc">Dhanmondi, Dhaka</span></div>
+      </div>
+      <div class="project-card reveal rd1">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Cultural</span><span class="project-name">Bengal Arts Pavilion</span><span class="project-loc">Hatirjheel, Dhaka</span></div>
+      </div>
+      <div class="project-card p-tall reveal rd2">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Hospitality</span><span class="project-name">The Silk Route Hotel</span><span class="project-loc">Cox's Bazar</span></div>
+      </div>
+      <div class="project-card reveal rd3">
+        <div class="project-bg" style="background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=75') center/cover;width:100%;height:100%"></div>
+        <div class="project-overlay"><span class="project-type">Institutional</span><span class="project-name">BRAC Learning Center</span><span class="project-loc">Savar, Dhaka</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy" style="background:var(--bg-alt);padding:7rem 0">
+  <div class="container">
+    <div class="phil-text reveal">
+      <p class="section-label">Studio Philosophy</p>
+      <h2>We design for the way Bangladesh actually lives - not the way textbooks imagine it.</h2>
+      <p>Every project begins with listening: to the land, the light, the monsoon patterns, and the people who will inhabit our spaces. We reject imported aesthetics in favor of solutions born from the richness of our own context.</p>
+      <p>Founded in 2012, FORMA has grown to a team of 28 architects, designers, and urban planners operating from our studio in old Dhaka. Our work spans residential towers, cultural centres, boutique hotels, and corporate headquarters across Bangladesh and beyond.</p>
+    </div>
+    <div class="phil-visual reveal rd2">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="FORMA Studio workspace">
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <p class="section-label reveal">Recognition</p>
+    <h2 class="section-title reveal rd1">Awards &amp; Honors</h2>
+    <div class="awards-row">
+      <div class="award reveal rd1">
+        <div class="award-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6L10 15l-5 2.5 1-6-4-4 5.5-1z"/></svg></div>
+        <div class="award-text"><strong>Aga Khan Award</strong>Shortlisted 2024</div>
+      </div>
+      <div class="award reveal rd2">
+        <div class="award-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6L10 15l-5 2.5 1-6-4-4 5.5-1z"/></svg></div>
+        <div class="award-text"><strong>IAB Gold Medal</strong>Best Residential 2023</div>
+      </div>
+      <div class="award reveal rd3">
+        <div class="award-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6L10 15l-5 2.5 1-6-4-4 5.5-1z"/></svg></div>
+        <div class="award-text"><strong>Architzer A+ Award</strong>Cultural Category 2022</div>
+      </div>
+      <div class="award reveal rd4">
+        <div class="award-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.5 5.5L18 7.5l-4 4 1 6L10 15l-5 2.5 1-6-4-4 5.5-1z"/></svg></div>
+        <div class="award-text"><strong>ArchDaily Building of the Year</strong>Nominated 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal rd1">
+        <div class="stat-big" data-count="64">0</div>
+        <div class="stat-desc">Projects Completed</div>
+      </div>
+      <div class="reveal rd2">
+        <div class="stat-big" data-count="28">0</div>
+        <div class="stat-desc">Architects &amp; Designers</div>
+      </div>
+      <div class="reveal rd3">
+        <div class="stat-big" data-count="12">0</div>
+        <div class="stat-desc">Years of Practice</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background:var(--bg-alt)">
+  <div class="container">
+    <p class="section-label reveal">The Studio</p>
+    <h2 class="section-title reveal rd1">Our People</h2>
+    <div class="team-scroll">
+      <div class="team-card reveal rd1">
+        <div class="team-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Aftab" alt="Aftab Rahman"></div>
+        <h3>Ar. Aftab Rahman</h3>
+        <div class="team-role">Founder &amp; Principal Architect</div>
+        <p class="team-bio">AA Dip, RIBA. 18 years designing award-winning spaces across South Asia.</p>
+      </div>
+      <div class="team-card reveal rd2">
+        <div class="team-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Nafisa" alt="Nafisa Islam"></div>
+        <h3>Ar. Nafisa Islam</h3>
+        <div class="team-role">Co-Founder &amp; Design Director</div>
+        <p class="team-bio">MIT MArch. Leads interior and experiential design across all projects.</p>
+      </div>
+      <div class="team-card reveal rd3">
+        <div class="team-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Sohel" alt="Sohel Khan"></div>
+        <h3>Ar. Sohel Khan</h3>
+        <div class="team-role">Senior Architect</div>
+        <p class="team-bio">IIT Kharagpur. Specialist in sustainable and climate-responsive design.</p>
+      </div>
+      <div class="team-card reveal rd4">
+        <div class="team-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Tasneem" alt="Tasneem Reza"></div>
+        <h3>Tasneem Reza</h3>
+        <div class="team-role">Head of Urban Planning</div>
+        <p class="team-bio">UCL MPhil. Leads masterplanning and urban design engagements.</p>
+      </div>
+      <div class="team-card reveal rd5">
+        <div class="team-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Mahbub" alt="Mahbub Hossain"></div>
+        <h3>Mahbub Hossain</h3>
+        <div class="team-role">Project Director</div>
+        <p class="team-bio">10 years managing large-scale commercial and institutional projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-left">
+      <div class="footer-logo">FORMA</div>
+      <div class="footer-addr">23/A Shahid Syed Nazrul Islam Sarani<br>Old Dhaka 1100, Bangladesh</div>
+    </div>
+    <div class="footer-right">
+      <a href="mailto:studio@forma.com.bd">studio@forma.com.bd</a>
+      <a href="tel:+8801955678901">+880-1955-678901</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 FORMA Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+  const navbar=document.querySelector('.navbar'),hero=document.getElementById('hero'),btt=document.getElementById('backToTop');
+
+  /* Navbar reveals after scrolling past hero */
+  const navObs=new IntersectionObserver(([e])=>{
+    navbar.classList.toggle('visible',!e.isIntersecting);
+    btt.classList.toggle('visible',!e.isIntersecting);
+  },{threshold:0.05});
+  navObs.observe(hero);
+
+  /* Reveal */
+  const rObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');rObs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+  /* Counter */
+  const cObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);let c=0;const dur=2000,st=performance.now();function tick(n){const p=Math.min((n-st)/dur,1);c=Math.floor(t*(1-Math.pow(1-p,3)));el.textContent=c;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);cObs.unobserve(el)}})},{threshold:.5});
+  document.querySelectorAll('.stat-big[data-count]').forEach(c=>cObs.observe(c));
+
+  /* Hamburger */
+  const hb=document.querySelector('.hamburger'),mm=document.querySelector('.mobile-menu');
+  hb.addEventListener('click',()=>{const o=mm.classList.toggle('open');hb.classList.toggle('active');hb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');hb.classList.remove('active');hb.setAttribute('aria-expanded','false');document.body.style.overflow=''}));
+
+  btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})}})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftParcel - Bangladesh's Most Reliable Delivery Partner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361EE;
+            --primary-dark: #3651D4;
+            --secondary: #F72585;
+            --accent: #4CC9F0;
+            --bg: #F8F9FA;
+            --surface: #FFFFFF;
+            --text: #212529;
+            --text-light: #6C757D;
+            --font-display: 'Titillium Web', sans-serif;
+            --font-body: 'Barlow', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 0.9rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.5rem;
+            text-decoration: none;
+        }
+        .nav-logo svg { width: 30px; height: 30px; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1.15rem; font-weight: 700;
+            color: var(--primary);
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light);
+            font-size: 0.85rem; font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-blue {
+            background: var(--primary); color: #fff;
+            padding: 0.55rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-blue:hover {
+            background: var(--primary-dark); transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(67,97,238,0.3);
+        }
+        .btn-blue-outline {
+            background: transparent; color: var(--primary);
+            padding: 0.5rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: 2px solid var(--primary);
+            transition: all 0.3s; display: inline-block; cursor: pointer;
+        }
+        .btn-blue-outline:hover { background: rgba(67,97,238,0.05); }
+        .btn-pink {
+            background: var(--secondary); color: #fff;
+            padding: 0.55rem 1.3rem; border-radius: 8px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-pink:hover {
+            background: #E01F72; transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(247,37,133,0.3);
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--text); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(248,249,250,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a {
+            font-family: var(--font-display); font-size: 1rem;
+            text-decoration: none; color: var(--text); font-weight: 700;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 2rem 60px;
+            position: relative; overflow: hidden;
+            min-height: 90vh;
+            display: flex; align-items: center;
+        }
+        .conveyor-bg {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 80px; overflow: hidden;
+            background: #E8ECF0;
+        }
+        .conveyor-belt {
+            display: flex; gap: 0;
+            animation: slideBelt 8s linear infinite;
+            width: 200%;
+        }
+        .conveyor-segment {
+            width: 100px; height: 80px;
+            border-right: 2px dashed #D0D5DD;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .package-box {
+            width: 30px; height: 25px;
+            background: var(--primary);
+            border-radius: 3px;
+            opacity: 0.3;
+            position: relative;
+        }
+        .package-box::after {
+            content: ''; position: absolute;
+            top: 50%; left: 2px; right: 2px;
+            height: 1px; background: rgba(255,255,255,0.4);
+        }
+        .package-box.pink { background: var(--secondary); }
+        .package-box.cyan { background: var(--accent); }
+        @keyframes slideBelt {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto;
+            width: 100%; position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+        }
+        .hero-text h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 2.8rem);
+            font-weight: 900; color: var(--text);
+            line-height: 1.2; margin-bottom: 1rem;
+        }
+        .hero-text h1 span { color: var(--primary); }
+        .hero-text .hero-sub {
+            color: var(--text-light); font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-stats {
+            display: flex; gap: 2rem; flex-wrap: wrap;
+        }
+        .hero-stat {
+            font-family: var(--font-display);
+        }
+        .hero-stat .num {
+            font-size: 1.3rem; font-weight: 900; color: var(--primary);
+        }
+        .hero-stat .lbl {
+            font-size: 0.7rem; color: var(--text-light); font-weight: 600;
+        }
+
+        /* BOOKING WIDGET */
+        .booking-widget {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(67,97,238,0.1);
+            border: 1px solid rgba(67,97,238,0.1);
+            overflow: hidden;
+        }
+        .widget-tabs {
+            display: flex;
+        }
+        .widget-tab {
+            flex: 1; padding: 0.8rem;
+            font-family: var(--font-display);
+            font-weight: 700; font-size: 0.85rem;
+            text-align: center; cursor: pointer;
+            background: #F0F2F5; color: var(--text-light);
+            border: none; transition: all 0.3s;
+        }
+        .widget-tab.active {
+            background: var(--primary); color: #fff;
+        }
+        .widget-body { padding: 1.5rem; }
+        .widget-panel { display: none; }
+        .widget-panel.active { display: block; }
+        .widget-input {
+            width: 100%; padding: 0.7rem 1rem;
+            border: 2px solid #E8ECF0;
+            border-radius: 8px; font-family: var(--font-body);
+            font-size: 0.9rem; margin-bottom: 0.8rem;
+            transition: border-color 0.3s;
+            background: var(--bg);
+        }
+        .widget-input:focus {
+            outline: none; border-color: var(--primary);
+        }
+        .widget-input::placeholder { color: #ADB5BD; }
+        .widget-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .widget-select {
+            width: 100%; padding: 0.7rem 1rem;
+            border: 2px solid #E8ECF0;
+            border-radius: 8px; font-family: var(--font-body);
+            font-size: 0.9rem; margin-bottom: 0.8rem;
+            background: var(--bg); cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236C757D' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+        .widget-select:focus { outline: none; border-color: var(--primary); }
+        .type-toggle {
+            display: flex; gap: 0.5rem; margin-bottom: 0.8rem;
+        }
+        .type-btn {
+            flex: 1; padding: 0.5rem;
+            font-family: var(--font-display);
+            font-weight: 600; font-size: 0.75rem;
+            text-align: center; cursor: pointer;
+            background: #F0F2F5; color: var(--text-light);
+            border: 2px solid #E8ECF0;
+            border-radius: 8px; transition: all 0.3s;
+        }
+        .type-btn.active {
+            border-color: var(--primary);
+            background: rgba(67,97,238,0.06);
+            color: var(--primary);
+        }
+        .type-btn.express {
+            position: relative;
+        }
+        .express-badge {
+            position: absolute; top: -6px; right: -6px;
+            background: var(--secondary); color: #fff;
+            font-size: 0.5rem; padding: 0.1rem 0.3rem;
+            border-radius: 4px; font-weight: 700;
+        }
+        .widget-btn {
+            width: 100%; padding: 0.7rem;
+            background: var(--primary); color: #fff;
+            border: none; border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 700; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s;
+        }
+        .widget-btn:hover { background: var(--primary-dark); }
+        .track-result {
+            display: none; margin-top: 1rem;
+            padding: 1rem; background: rgba(76,201,240,0.1);
+            border: 1px solid rgba(76,201,240,0.2);
+            border-radius: 8px; font-size: 0.85rem;
+        }
+        .track-result .status {
+            font-family: var(--font-display);
+            font-weight: 700; color: var(--accent);
+        }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 900; color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 0.95rem; margin-bottom: 3rem; }
+        .text-center { text-align: center; }
+        .blue-line {
+            width: 40px; height: 3px; border-radius: 2px;
+            background: var(--primary); margin: 0 auto 1rem;
+        }
+
+        /* WHY US */
+        .why-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .why-card {
+            background: var(--surface);
+            border: 1px solid #E8ECF0;
+            border-radius: 12px; padding: 1.5rem;
+            text-align: center; transition: all 0.3s;
+        }
+        .why-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(67,97,238,0.08);
+        }
+        .why-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+        .why-num {
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 900;
+            color: var(--primary);
+        }
+        .why-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.8rem; font-weight: 700;
+            color: var(--text); margin-top: 0.2rem;
+        }
+        .why-card p { color: var(--text-light); font-size: 0.82rem; margin-top: 0.3rem; }
+
+        /* SERVICE TIERS */
+        .tiers-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .tier-card {
+            background: var(--surface);
+            border: 1px solid #E8ECF0;
+            border-radius: 12px; overflow: hidden;
+            transition: all 0.3s;
+        }
+        .tier-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .tier-header {
+            padding: 1.5rem; text-align: center; color: #fff;
+        }
+        .tier-header.standard { background: var(--primary); }
+        .tier-header.express { background: var(--secondary); }
+        .tier-header.sameday {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        .tier-header h3 {
+            font-family: var(--font-display);
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .tier-header .tier-time {
+            font-size: 0.8rem; opacity: 0.8;
+        }
+        .tier-header .tier-price {
+            font-family: var(--font-display);
+            font-size: 1.8rem; font-weight: 900;
+            margin-top: 0.3rem;
+        }
+        .tier-body {
+            padding: 1.5rem;
+        }
+        .tier-body ul {
+            list-style: none;
+        }
+        .tier-body li {
+            padding: 0.4rem 0;
+            font-size: 0.85rem; color: var(--text-light);
+            border-bottom: 1px solid #F0F2F5;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .tier-body li::before {
+            content: '✓';
+            color: var(--primary); font-weight: 700;
+        }
+        .tier-express-badge {
+            display: inline-block;
+            background: var(--secondary); color: #fff;
+            font-size: 0.6rem; font-weight: 700;
+            padding: 0.15rem 0.4rem; border-radius: 4px;
+            animation: pulseBadge 2s infinite;
+        }
+        @keyframes pulseBadge {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* FOR BUSINESS */
+        .business-section {
+            background: var(--primary);
+            border-radius: 16px;
+            padding: 3rem;
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 3rem; align-items: center;
+            color: #fff;
+        }
+        .business-text h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem; font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        .business-text p { opacity: 0.85; margin-bottom: 1.5rem; }
+        .business-benefits {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .biz-benefit {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px; padding: 0.8rem;
+            font-size: 0.82rem; font-weight: 600;
+        }
+        .business-logos {
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .biz-logo {
+            font-family: var(--font-display);
+            font-weight: 700; font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* HOW IT WORKS */
+        .how-steps {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .how-step {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .how-num {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(67,97,238,0.08);
+            border: 2px solid var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 900; font-size: 1.1rem;
+            color: var(--primary); margin: 0 auto 1rem;
+        }
+        .how-step h3 {
+            font-family: var(--font-display);
+            font-size: 0.85rem; font-weight: 700;
+            color: var(--text); margin-bottom: 0.3rem;
+        }
+        .how-step p { color: var(--text-light); font-size: 0.82rem; }
+
+        /* COVERAGE */
+        .coverage-section {
+            background: var(--surface);
+            border: 1px solid #E8ECF0;
+            border-radius: 16px; padding: 3rem;
+            text-align: center;
+        }
+        .coverage-section h2 {
+            font-family: var(--font-display);
+            font-size: 1.3rem; font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        .hub-cities {
+            display: flex; gap: 1rem; justify-content: center;
+            flex-wrap: wrap; margin-top: 1.5rem;
+        }
+        .hub-city {
+            background: rgba(67,97,238,0.06);
+            border: 1px solid rgba(67,97,238,0.15);
+            padding: 0.5rem 1rem; border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 700; font-size: 0.8rem;
+            color: var(--primary);
+        }
+        .hub-city.main {
+            background: var(--primary); color: #fff;
+            border-color: var(--primary);
+        }
+        .coverage-note {
+            color: var(--text-light); font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* TESTIMONIALS */
+        .test-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .test-card {
+            background: var(--surface);
+            border: 1px solid #E8ECF0;
+            border-radius: 12px; padding: 2rem;
+        }
+        .test-card blockquote {
+            font-size: 0.95rem; color: var(--text);
+            font-style: italic; margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .test-author {
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .test-author img {
+            width: 40px; height: 40px; border-radius: 50%;
+        }
+        .test-author-name { font-weight: 700; font-size: 0.85rem; }
+        .test-author-role { font-size: 0.75rem; color: var(--text-light); }
+
+        /* CTA */
+        .cta-section {
+            background: rgba(67,97,238,0.04);
+            border-radius: 16px; padding: 3.5rem 2rem;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+            font-weight: 900; color: var(--text);
+            margin-bottom: 1rem;
+        }
+        .cta-section p { color: var(--text-light); margin-bottom: 2rem; }
+        .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .cta-contact {
+            margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-light);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 {
+            font-family: var(--font-display);
+            color: var(--primary); font-size: 0.8rem; font-weight: 700;
+            margin-bottom: 1rem; letter-spacing: 0.5px;
+        }
+        .footer p, .footer a {
+            color: var(--text-light); font-size: 0.85rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E8ECF0;
+            text-align: center;
+            color: var(--text-light); font-size: 0.75rem;
+        }
+        .license-badge {
+            display: inline-block;
+            font-size: 0.6rem; color: var(--text-light);
+            border: 1px solid #E8ECF0;
+            padding: 0.15rem 0.5rem; border-radius: 4px;
+            margin-top: 0.3rem;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .tiers-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .business-section { grid-template-columns: 1fr; }
+            .how-steps { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .hero { padding: 110px 1.5rem 40px; }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .how-steps { grid-template-columns: 1fr; }
+            .test-grid { grid-template-columns: 1fr; }
+            .business-benefits { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .conveyor-bg { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 30 30" fill="none">
+                <rect x="4" y="8" width="18" height="14" rx="2" stroke="#4361EE" stroke-width="2"/>
+                <path d="M22 12h4l3 5v5h-7" stroke="#4361EE" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="10" cy="24" r="2.5" fill="#4361EE"/>
+                <circle cx="24" cy="24" r="2.5" fill="#4361EE"/>
+                <path d="M8 12h6" stroke="#4CC9F0" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>SwiftParcel</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#rates">Rates</a></li>
+            <li><a href="#business">Business</a></li>
+            <li><a href="#coverage">Coverage</a></li>
+        </ul>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+            <a href="#" class="btn-blue-outline">Track Parcel</a>
+            <a href="#" class="btn-blue">Book Now</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#services">Services</a>
+        <a href="#rates">Rates</a>
+        <a href="#business">Business</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#" class="btn-blue" style="margin-top:1rem;">Book Now</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="conveyor-bg">
+            <div class="conveyor-belt">
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box pink"></div></div>
+                <div class="conveyor-segment"><div class="package-box cyan"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+                <div class="conveyor-segment"><div class="package-box pink"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box cyan"></div></div>
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box pink"></div></div>
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+                <div class="conveyor-segment"><div class="package-box cyan"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+                <div class="conveyor-segment"><div class="package-box pink"></div></div>
+                <div class="conveyor-segment"></div>
+                <div class="conveyor-segment"><div class="package-box cyan"></div></div>
+                <div class="conveyor-segment"><div class="package-box"></div></div>
+            </div>
+        </div>
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Bangladesh's Most <span>Reliable</span> Delivery Partner</h1>
+                <p class="hero-sub">Ship parcels to all 64 districts. Standard, Express, and Same-Day delivery with real-time tracking and Cash on Delivery.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="num" data-target="200000">0</div>
+                        <div class="lbl">Parcels/Month</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">64</div>
+                        <div class="lbl">Districts Covered</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">99.2%</div>
+                        <div class="lbl">On-Time Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOKING/TRACKING WIDGET -->
+            <div class="booking-widget">
+                <div class="widget-tabs">
+                    <button class="widget-tab active" data-tab="track"><i class="fas fa-box"></i> Track</button>
+                    <button class="widget-tab" data-tab="book"><i class="fas fa-pencil"></i> Book</button>
+                </div>
+                <div class="widget-body">
+                    <!-- Track Panel -->
+                    <div class="widget-panel active" id="panelTrack">
+                        <input type="text" class="widget-input" placeholder="Enter tracking ID: SWF-2024-DHK-003847" id="trackInput" autocomplete="off">
+                        <button class="widget-btn" id="trackBtn">Track Parcel</button>
+                        <div class="track-result" id="trackResult">
+                            <div class="status"><i class="fas fa-location-dot"></i> In Transit - Departing Dhaka Hub</div>
+                            <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--text-light);">
+                                Last update: Today, 2:45 PM &bull; ETA: Tomorrow by 6 PM
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Book Panel -->
+                    <div class="widget-panel" id="panelBook">
+                        <div class="widget-row">
+                            <select class="widget-select">
+                                <option>From: Dhaka</option>
+                                <option>From: Chittagong</option>
+                                <option>From: Rajshahi</option>
+                                <option>From: Sylhet</option>
+                            </select>
+                            <select class="widget-select">
+                                <option>To: Chittagong</option>
+                                <option>To: Dhaka</option>
+                                <option>To: Rajshahi</option>
+                                <option>To: Sylhet</option>
+                                <option>To: Khulna</option>
+                                <option>To: Barisal</option>
+                            </select>
+                        </div>
+                        <input type="text" class="widget-input" placeholder="Weight (kg): e.g. 2" autocomplete="off">
+                        <div class="type-toggle">
+                            <button class="type-btn active">Standard<br><small>2-3 days</small></button>
+                            <button class="type-btn express" style="position:relative;">Express<br><small>Next day</small><span class="express-badge">FAST</span></button>
+                            <button class="type-btn">Same Day<br><small>6 hours*</small></button>
+                        </div>
+                        <button class="widget-btn">Get Quote →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY SWIFTPARCEL -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <div class="blue-line reveal"></div>
+                <h2 class="section-title reveal">Why SwiftParcel</h2>
+                <p class="section-subtitle reveal">Numbers that speak for themselves</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fas fa-map"></i></div>
+                    <div class="why-num" data-target="64">0</div>
+                    <h3>Districts Covered</h3>
+                    <p>Complete nationwide coverage across Bangladesh</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fas fa-stopwatch"></i></div>
+                    <div class="why-num">99.2%</div>
+                    <h3>On-Time Delivery</h3>
+                    <p>Industry-leading delivery reliability</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="why-num">COD</div>
+                    <h3>Cash on Delivery</h3>
+                    <p>Collect payment from your customers</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fas fa-location-dot"></i></div>
+                    <div class="why-num">LIVE</div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Track every parcel from pickup to delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE TIERS -->
+    <section class="section" id="services" style="background:#fff;">
+        <div class="container">
+            <div class="text-center">
+                <div class="blue-line reveal"></div>
+                <h2 class="section-title reveal">Delivery Options</h2>
+                <p class="section-subtitle reveal">Choose the speed that fits your needs</p>
+            </div>
+            <div class="tiers-grid">
+                <div class="tier-card reveal">
+                    <div class="tier-header standard">
+                        <h3>STANDARD</h3>
+                        <div class="tier-time">2-3 Business Days</div>
+                        <div class="tier-price">From ৳60</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul>
+                            <li>Up to 10 kg per parcel</li>
+                            <li>All 64 districts</li>
+                            <li>Real-time tracking</li>
+                            <li>COD available</li>
+                            <li>৳10,000 insurance included</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tier-card reveal">
+                    <div class="tier-header express">
+                        <h3>EXPRESS <span class="tier-express-badge">POPULAR</span></h3>
+                        <div class="tier-time">Next Business Day</div>
+                        <div class="tier-price">From ৳120</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul>
+                            <li>Up to 15 kg per parcel</li>
+                            <li>All divisional cities</li>
+                            <li>Priority handling</li>
+                            <li>SMS delivery confirmation</li>
+                            <li>৳25,000 insurance included</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tier-card reveal">
+                    <div class="tier-header sameday">
+                        <h3>SAME DAY</h3>
+                        <div class="tier-time">Within 6 Hours*</div>
+                        <div class="tier-price">From ৳150</div>
+                    </div>
+                    <div class="tier-body">
+                        <ul>
+                            <li>Up to 5 kg per parcel</li>
+                            <li>Dhaka metro only*</li>
+                            <li>Dedicated rider</li>
+                            <li>Live GPS tracking</li>
+                            <li>৳50,000 insurance included</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center" style="margin-top:1.5rem;font-size:0.8rem;color:var(--text-light);">
+                All prices include ৳10,000 base insurance. COD fee: 1% of collected amount.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOR BUSINESS -->
+    <section class="section" id="business">
+        <div class="container">
+            <div class="business-section reveal">
+                <div class="business-text">
+                    <h2>Send 100+ Parcels/Month? Get Business Rates.</h2>
+                    <p>Dedicated account manager, API integration, bulk pickup scheduling, and custom COD settlement cycles.</p>
+                    <div class="business-benefits">
+                        <div class="biz-benefit"><i class="fas fa-phone"></i> Dedicated Account Manager</div>
+                        <div class="biz-benefit"><i class="fas fa-link"></i> API Integration</div>
+                        <div class="biz-benefit"><i class="fas fa-box"></i> Bulk Pickup Scheduling</div>
+                        <div class="biz-benefit"><i class="fas fa-credit-card"></i> Custom COD Settlement</div>
+                    </div>
+                    <a href="#" class="btn-pink" style="display:inline-block;margin-top:1.5rem;padding:0.7rem 2rem;">Open Business Account</a>
+                    <div class="business-logos">
+                        <span class="biz-logo">StyleBD</span>
+                        <span class="biz-logo">GadgetHut</span>
+                        <span class="biz-logo">FreshMart</span>
+                        <span class="biz-logo">ShopBD</span>
+                        <span class="biz-logo">ArogyaBD</span>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:2rem;">
+                        <div style="font-family:var(--font-display);font-size:2.5rem;font-weight:900;">৳4.50</div>
+                        <div style="opacity:0.7;font-size:0.85rem;margin-top:0.3rem;">per parcel starting rate for Business</div>
+                        <div style="margin-top:1rem;font-size:0.8rem;opacity:0.6;">compared to ৳60/parcel standard rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="rates" style="background:#fff;">
+        <div class="container">
+            <div class="text-center">
+                <div class="blue-line reveal"></div>
+                <h2 class="section-title reveal">How It Works</h2>
+                <p class="section-subtitle reveal">From booking to doorstep in 4 simple steps</p>
+            </div>
+            <div class="how-steps">
+                <div class="how-step reveal">
+                    <div class="how-num">1</div>
+                    <h3>Book Online or Call</h3>
+                    <p>Use our app, website, or call 09666-SWIFT to book your parcel pickup</p>
+                </div>
+                <div class="how-step reveal">
+                    <div class="how-num">2</div>
+                    <h3>We Pickup</h3>
+                    <p>Our rider comes to your location. No drop-off needed.</p>
+                </div>
+                <div class="how-step reveal">
+                    <div class="how-num">3</div>
+                    <h3>Track in Real-Time</h3>
+                    <p>Watch your parcel move through our network via live GPS tracking.</p>
+                </div>
+                <div class="how-step reveal">
+                    <div class="how-num">4</div>
+                    <h3>Delivered + Confirmed</h3>
+                    <p>Recipient gets SMS confirmation. COD settled to your account.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COVERAGE -->
+    <section class="section" id="coverage">
+        <div class="container">
+            <div class="coverage-section reveal">
+                <h2>Nationwide Coverage - All 64 Districts</h2>
+                <p style="color:var(--text-light);max-width:500px;margin:0 auto;">Next-day service in all divisional cities. Standard coverage to every corner of Bangladesh.</p>
+                <div class="hub-cities">
+                    <span class="hub-city main">Dhaka</span>
+                    <span class="hub-city main">Chittagong</span>
+                    <span class="hub-city">Rajshahi</span>
+                    <span class="hub-city">Sylhet</span>
+                    <span class="hub-city">Khulna</span>
+                    <span class="hub-city">Barisal</span>
+                    <span class="hub-city">Rangpur</span>
+                    <span class="hub-city">Mymensingh</span>
+                </div>
+                <p class="coverage-note">Hub cities marked as primary. New pickup points launching monthly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="background:#fff;">
+        <div class="container">
+            <div class="text-center">
+                <div class="blue-line reveal"></div>
+                <h2 class="section-title reveal">Trusted by Thousands</h2>
+                <p class="section-subtitle reveal">What our customers say about SwiftParcel</p>
+            </div>
+            <div class="test-grid">
+                <div class="test-card reveal">
+                    <blockquote>"We ship 500+ orders daily through SwiftParcel. Their API integration with our Shopify store was seamless. The COD settlement is always on time."</blockquote>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=NadiaC" alt="Nadia" width="40" height="40">
+                        <div>
+                            <div class="test-author-name">Nadia Chowdhury</div>
+                            <div class="test-author-role">Founder, StyleBD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card reveal">
+                    <blockquote>"The COD settlement is always on time. That's rare in Bangladesh. SwiftParcel has been our exclusive delivery partner for 2 years now."</blockquote>
+                    <div class="test-author">
+                        <img src="https://api.dicebear.com/7.x/personas/svg?seed=TanvirA" alt="Tanvir" width="40" height="40">
+                        <div>
+                            <div class="test-author-name">Tanvir Ahmed</div>
+                            <div class="test-author-role">Owner, GadgetHut.com.bd</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section reveal">
+                <h2>Start Shipping Today</h2>
+                <p>Whether you're sending one parcel or one thousand - we've got you covered.</p>
+                <div class="cta-btns">
+                    <a href="#" class="btn-blue" style="padding:0.7rem 2rem;">For Personal → Book a Parcel</a>
+                    <a href="#" class="btn-pink" style="padding:0.7rem 2rem;">For Business → Open Free Account</a>
+                </div>
+                <div class="cta-contact">Questions? Call <strong>09666-SWIFT</strong> or WhatsApp us</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>SwiftParcel</h4>
+                <p>Bangladesh's most reliable delivery partner. 200,000+ parcels delivered monthly across 64 districts.</p>
+                <p style="margin-top:0.8rem;"><i class="fas fa-phone"></i> 09666-SWIFT</p>
+                <p><i class="fas fa-envelope"></i> support@swiftparcel.com.bd</p>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <a href="#">Standard Delivery</a>
+                <a href="#">Express Delivery</a>
+                <a href="#">Same Day (Dhaka)</a>
+                <a href="#">Business Solutions</a>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press Kit</a>
+                <a href="#">Contact</a>
+            </div>
+            <div>
+                <h4>Support</h4>
+                <a href="#">Track Parcel</a>
+                <a href="#">FAQ</a>
+                <a href="#">Rate Calculator</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 SwiftParcel - Bangladesh's Most Reliable Delivery Partner <i class="fas fa-box"></i>
+            <br><span class="license-badge">BTRC Licensed | Trade License #DSCC-2019-28374</span>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.05 }).observe(hero);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Widget tabs
+        document.querySelectorAll('.widget-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.widget-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.widget-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById('panel' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1)).classList.add('active');
+            });
+        });
+
+        // Type toggle
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Track button
+        const trackBtn = document.getElementById('trackBtn');
+        const trackResult = document.getElementById('trackResult');
+        trackBtn.addEventListener('click', () => {
+            trackBtn.textContent = 'Searching...';
+            setTimeout(() => {
+                trackResult.style.display = 'block';
+                trackBtn.textContent = 'Track Parcel';
+            }, 1000);
+        });
+
+        // Counter
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            if (isNaN(target)) return;
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(ease * target).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => animateCounter(c));
+                    if (entry.target.hasAttribute('data-target')) animateCounter(entry.target);
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        // Also animate hero stats (not inside .reveal)
+        document.querySelectorAll('.hero-stat [data-target]').forEach(el => animateCounter(el));
+    </script>
+</body>
+</html>

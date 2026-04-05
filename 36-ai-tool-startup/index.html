@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BanglaAI - Artificial Intelligence for Bangladesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0EF6CC;
+            --primary-dark: #0BC4A0;
+            --secondary: #0A0F1C;
+            --accent: #FF6B9D;
+            --bg: #050810;
+            --surface: #0D1224;
+            --surface-light: #141B32;
+            --text: #E0E6F0;
+            --text-light: #7A86A0;
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Space Grotesk', sans-serif;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s; background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(5,8,16,0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 1px 0 rgba(14,246,204,0.1);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.6rem;
+            text-decoration: none;
+        }
+        .nav-logo-glyph {
+            width: 36px; height: 36px;
+            position: relative;
+        }
+        .nav-logo-glyph svg { width: 100%; height: 100%; }
+        .nav-logo span {
+            font-family: var(--font-display);
+            font-size: 1.1rem; font-weight: 700; color: var(--primary);
+            letter-spacing: 2px;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none; color: var(--text-light);
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-neon {
+            background: transparent; color: var(--primary);
+            padding: 0.55rem 1.5rem; border-radius: 6px;
+            font-weight: 600; font-size: 0.85rem;
+            text-decoration: none; cursor: pointer;
+            border: 1px solid var(--primary);
+            transition: all 0.3s; display: inline-block;
+            box-shadow: 0 0 15px rgba(14,246,204,0.15);
+        }
+        .btn-neon:hover {
+            background: var(--primary); color: var(--bg);
+            box-shadow: 0 0 30px rgba(14,246,204,0.4);
+            transform: translateY(-2px);
+        }
+        .btn-neon-fill {
+            background: var(--primary); color: var(--bg);
+            padding: 0.6rem 1.5rem; border-radius: 6px;
+            font-weight: 700; font-size: 0.85rem;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; display: inline-block;
+            box-shadow: 0 0 20px rgba(14,246,204,0.3);
+        }
+        .btn-neon-fill:hover {
+            box-shadow: 0 0 40px rgba(14,246,204,0.5);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; z-index: 1100;
+        }
+        .hamburger span { width: 24px; height: 2px; background: var(--primary); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-overlay {
+            position: fixed; inset: 0; background: rgba(5,8,16,0.98);
+            z-index: 1050; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 2rem;
+            opacity: 0; pointer-events: none; transition: opacity 0.4s;
+        }
+        .mobile-overlay.active { opacity: 1; pointer-events: all; }
+        .mobile-overlay a { font-family: var(--font-display); font-size: 1rem; text-decoration: none; color: var(--primary); letter-spacing: 2px; }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            padding: 140px 2rem 80px; overflow: hidden;
+        }
+        #neuralCanvas {
+            position: absolute; inset: 0;
+            z-index: 0;
+        }
+        .hero-grid-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background-image:
+                linear-gradient(rgba(14,246,204,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14,246,204,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            max-width: 800px; text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(14,246,204,0.08); border: 1px solid rgba(14,246,204,0.2);
+            padding: 0.4rem 1rem; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600; color: var(--primary);
+            letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0; animation: fadeIn 0.8s 0.2s forwards;
+        }
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900; color: #fff;
+            line-height: 1.2; margin-bottom: 1rem;
+            letter-spacing: 2px;
+            opacity: 0; animation: fadeIn 0.8s 0.3s forwards;
+        }
+        .hero-content h1 .glow {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(14,246,204,0.5);
+        }
+        .hero-content .hero-desc {
+            color: var(--text-light); font-size: 1.1rem;
+            max-width: 600px; margin: 0 auto 2rem;
+            opacity: 0; animation: fadeIn 0.8s 0.5s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            margin-bottom: 3rem;
+            opacity: 0; animation: fadeIn 0.8s 0.7s forwards;
+        }
+
+        /* Terminal */
+        .terminal {
+            max-width: 650px; margin: 0 auto;
+            background: rgba(13,18,36,0.9);
+            border: 1px solid rgba(14,246,204,0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(14,246,204,0.08);
+            opacity: 0; animation: fadeIn 0.8s 0.9s forwards;
+        }
+        .terminal-header {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.7rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .term-dot.r { background: #FF5F56; }
+        .term-dot.y { background: #FFBD2E; }
+        .term-dot.g { background: #27C93F; }
+        .term-title {
+            margin-left: auto;
+            font-family: var(--font-display);
+            font-size: 0.6rem; color: var(--text-light);
+            letter-spacing: 1px;
+        }
+        .terminal-body {
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            min-height: 140px;
+        }
+        .term-prompt { color: var(--primary); }
+        .term-input { color: #fff; }
+        .term-output { color: var(--text-light); margin-top: 0.5rem; }
+        .term-cursor {
+            display: inline-block;
+            width: 8px; height: 16px;
+            background: var(--primary);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; }
+        .section-lg { padding: 8rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 700; color: #fff;
+            letter-spacing: 2px; margin-bottom: 0.5rem;
+        }
+        .section-subtitle { color: var(--text-light); font-size: 1rem; margin-bottom: 3rem; }
+        .text-center { text-align: center; }
+        .neon-line {
+            width: 60px; height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(14,246,204,0.5);
+            margin: 0 auto 1.5rem;
+        }
+
+        /* CAPABILITIES */
+        .cap-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .cap-card {
+            background: var(--surface);
+            border: 1px solid rgba(14,246,204,0.08);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .cap-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .cap-card:hover::before { opacity: 1; }
+        .cap-card:hover {
+            border-color: rgba(14,246,204,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(14,246,204,0.08);
+        }
+        .cap-icon {
+            width: 48px; height: 48px; border-radius: 8px;
+            background: rgba(14,246,204,0.08);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem; font-size: 1.3rem;
+        }
+        .cap-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.85rem; font-weight: 600; color: #fff;
+            letter-spacing: 1px; margin-bottom: 0.5rem;
+        }
+        .cap-card p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* USE CASES */
+        .use-cases-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .use-card {
+            display: flex; gap: 1.5rem;
+            background: var(--surface);
+            border: 1px solid rgba(14,246,204,0.06);
+            border-radius: 10px; padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        .use-card:hover {
+            border-color: rgba(14,246,204,0.15);
+            transform: translateY(-2px);
+        }
+        .use-card img {
+            width: 120px; height: 100px; object-fit: cover;
+            border-radius: 8px; flex-shrink: 0;
+        }
+        .use-card h3 {
+            font-family: var(--font-display);
+            font-size: 0.8rem; font-weight: 600; color: var(--primary);
+            letter-spacing: 1px; margin-bottom: 0.3rem;
+        }
+        .use-card p { color: var(--text-light); font-size: 0.85rem; }
+
+        /* STATS */
+        .stats-section {
+            border-top: 1px solid rgba(14,246,204,0.08);
+            border-bottom: 1px solid rgba(14,246,204,0.08);
+            padding: 3rem 2rem;
+        }
+        .stats-row {
+            max-width: 1000px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 2rem; text-align: center;
+        }
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800; color: var(--primary);
+            text-shadow: 0 0 15px rgba(14,246,204,0.3);
+        }
+        .stat-label { color: var(--text-light); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; margin-top: 0.3rem; }
+
+        /* API DEMO */
+        .api-section {
+            background: var(--surface);
+            border: 1px solid rgba(14,246,204,0.06);
+            border-radius: 12px;
+            padding: 3rem;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 3rem; align-items: center;
+        }
+        .api-text h2 {
+            font-family: var(--font-display);
+            font-size: 1.3rem; font-weight: 700; color: #fff;
+            letter-spacing: 1px; margin-bottom: 1rem;
+        }
+        .api-text p { color: var(--text-light); margin-bottom: 1.5rem; }
+        .api-code {
+            background: var(--bg); border: 1px solid rgba(14,246,204,0.1);
+            border-radius: 8px; padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem; color: var(--text-light);
+            overflow-x: auto;
+        }
+        .api-code .keyword { color: var(--accent); }
+        .api-code .string { color: var(--primary); }
+        .api-code .comment { color: #4A5568; }
+
+        /* TEAM */
+        .team-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        .team-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--surface);
+            border: 1px solid rgba(14,246,204,0.06);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .team-card:hover {
+            border-color: rgba(14,246,204,0.2);
+            transform: translateY(-4px);
+        }
+        .team-card img {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: var(--surface-light); margin-bottom: 1rem;
+            border: 2px solid rgba(14,246,204,0.15);
+        }
+        .team-card h3 {
+            font-family: var(--font-body);
+            font-size: 0.95rem; font-weight: 600; color: #fff;
+        }
+        .team-card span { color: var(--text-light); font-size: 0.8rem; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(14,246,204,0.08) 0%, rgba(255,107,157,0.05) 100%);
+            border: 1px solid rgba(14,246,204,0.12);
+            border-radius: 16px; padding: 4rem 2rem;
+            text-align: center; max-width: 1000px;
+            margin: 0 auto;
+        }
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700; color: #fff;
+            letter-spacing: 2px; margin-bottom: 1rem;
+        }
+        .cta-section p { color: var(--text-light); margin-bottom: 2rem; }
+
+        /* FOOTER */
+        .footer {
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(14,246,204,0.06);
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .footer h4 {
+            font-family: var(--font-display);
+            color: var(--primary); font-size: 0.7rem;
+            letter-spacing: 2px; margin-bottom: 1rem;
+        }
+        .footer p, .footer a {
+            color: var(--text-light); font-size: 0.85rem;
+            text-decoration: none; line-height: 2; display: block;
+        }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom {
+            max-width: 1200px; margin: 2rem auto 0;
+            padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center; color: var(--text-light); font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* REVEALS */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .cap-grid { grid-template-columns: repeat(2, 1fr); }
+            .use-cases-grid { grid-template-columns: 1fr; }
+            .api-section { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions { display: none; }
+            .hamburger { display: flex; }
+            .cap-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero { padding: 120px 1.5rem 60px; }
+            .cta-section { padding: 2.5rem 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            #neuralCanvas { display: none; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-glyph">
+                <svg viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="16" stroke="#0EF6CC" stroke-width="1.5" opacity="0.3"/>
+                    <circle cx="18" cy="10" r="3" fill="#0EF6CC"/>
+                    <circle cx="10" cy="24" r="3" fill="#0EF6CC" opacity="0.7"/>
+                    <circle cx="26" cy="24" r="3" fill="#0EF6CC" opacity="0.7"/>
+                    <line x1="18" y1="13" x2="12" y2="22" stroke="#0EF6CC" stroke-width="1" opacity="0.5"/>
+                    <line x1="18" y1="13" x2="24" y2="22" stroke="#0EF6CC" stroke-width="1" opacity="0.5"/>
+                    <line x1="13" y1="24" x2="23" y2="24" stroke="#0EF6CC" stroke-width="1" opacity="0.3"/>
+                </svg>
+            </div>
+            <span>BANGLA AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#usecases">Use Cases</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#team">Research Team</a></li>
+        </ul>
+        <div class="nav-actions" style="display:flex;gap:1rem;align-items:center;">
+            <a href="#" style="text-decoration:none;color:var(--text-light);font-size:0.85rem;">Docs</a>
+            <a href="#" class="btn-neon">Try API Free</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#usecases">Use Cases</a>
+        <a href="#api">API</a>
+        <a href="#team">Research Team</a>
+        <a href="#" class="btn-neon" style="margin-top:1rem;">Try API Free</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <canvas id="neuralCanvas"></canvas>
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-brain"></i> Pioneering AI Research in Bangladesh</div>
+            <h1>Building the Future with <span class="glow">Artificial Intelligence</span></h1>
+            <p class="hero-desc">BanglaAI develops state-of-the-art language models, computer vision, and NLP solutions - trained on Bengali data, built for the world.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-neon-fill">Explore Our Models</a>
+                <a href="#" class="btn-neon">Read Research</a>
+            </div>
+
+            <!-- Terminal -->
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span class="term-dot r"></span>
+                    <span class="term-dot y"></span>
+                    <span class="term-dot g"></span>
+                    <span class="term-title">BANGLA-AI TERMINAL</span>
+                </div>
+                <div class="terminal-body">
+                    <div><span class="term-prompt">bangla-ai $</span> <span class="term-input" id="termInput"></span><span class="term-cursor" id="termCursor"></span></div>
+                    <div class="term-output" id="termOutput"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section-lg" id="capabilities">
+        <div class="container">
+            <div class="text-center">
+                <div class="neon-line reveal"></div>
+                <h2 class="section-title reveal">CORE CAPABILITIES</h2>
+                <p class="section-subtitle reveal">State-of-the-art models pushing the boundaries of AI in South Asia</p>
+            </div>
+            <div class="cap-grid">
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>BANGLA NLP</h3>
+                    <p>Most accurate Bengali natural language processing. Sentiment analysis, named entity recognition, and text classification with 96.4% accuracy.</p>
+                </div>
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-font"></i></div>
+                    <h3>LANGUAGE MODELS</h3>
+                    <p>BanglaGPT - a 7B parameter model trained on 500GB of Bengali text. Generates human-quality Bengali content.</p>
+                </div>
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-eye"></i></div>
+                    <h3>COMPUTER VISION</h3>
+                    <p>Object detection, OCR for Bengali script, and image classification. Trained on 2M+ labeled images from Bangladesh.</p>
+                </div>
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-microphone"></i></div>
+                    <h3>SPEECH-TO-TEXT</h3>
+                    <p>Real-time Bengali speech recognition with 94% accuracy. Supports regional dialects from all 8 divisions.</p>
+                </div>
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-globe"></i></div>
+                    <h3>TRANSLATION</h3>
+                    <p>Bengali <i class="fas fa-arrows-left-right"></i> English neural machine translation. 40% more accurate than Google Translate for technical text.</p>
+                </div>
+                <div class="cap-card reveal">
+                    <div class="cap-icon"><i class="fas fa-robot"></i></div>
+                    <h3>CONVERSATIONAL AI</h3>
+                    <p>Deploy Bengali-speaking chatbots and virtual assistants for customer support, healthcare, and education.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-section">
+        <div class="stats-row">
+            <div class="reveal">
+                <div class="stat-num" data-target="500">0</div>
+                <div class="stat-label">GB Training Data</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="96">0</div>
+                <div class="stat-label">% NLP Accuracy</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="120">0</div>
+                <div class="stat-label">Enterprise Clients</div>
+            </div>
+            <div class="reveal">
+                <div class="stat-num" data-target="25">0</div>
+                <div class="stat-label">Research Papers</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USE CASES -->
+    <section class="section-lg" id="usecases">
+        <div class="container">
+            <div class="text-center">
+                <div class="neon-line reveal"></div>
+                <h2 class="section-title reveal">USE CASES</h2>
+                <p class="section-subtitle reveal">How organizations across Bangladesh are using BanglaAI</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-card reveal">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=200&h=160&fit=crop&auto=format&q=80" alt="Healthcare AI" loading="lazy" width="200" height="160">
+                    <div>
+                        <h3>HEALTHCARE</h3>
+                        <p>Medical report analysis in Bengali. Auto-summarize patient histories, flag anomalies, and assist rural diagnostics.</p>
+                    </div>
+                </div>
+                <div class="use-card reveal">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=200&h=160&fit=crop&auto=format&q=80" alt="Education AI" loading="lazy" width="200" height="160">
+                    <div>
+                        <h3>EDUCATION</h3>
+                        <p>AI tutoring in Bengali. Generate quizzes, provide personalized feedback, and assess essay writing automatically.</p>
+                    </div>
+                </div>
+                <div class="use-card reveal">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=160&fit=crop&auto=format&q=80" alt="E-commerce AI" loading="lazy" width="200" height="160">
+                    <div>
+                        <h3>E-COMMERCE</h3>
+                        <p>Bengali product description generation, review sentiment analysis, and chatbot-based customer support.</p>
+                    </div>
+                </div>
+                <div class="use-card reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=160&fit=crop&auto=format&q=80" alt="Finance AI" loading="lazy" width="200" height="160">
+                    <div>
+                        <h3>FINTECH</h3>
+                        <p>Document OCR for Bengali financial records. Credit scoring, fraud detection, and regulatory compliance analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API -->
+    <section class="section" id="api">
+        <div class="container">
+            <div class="api-section reveal">
+                <div class="api-text">
+                    <h2>SIMPLE, POWERFUL API</h2>
+                    <p>Integrate BanglaAI into your app with 3 lines of code. RESTful API with Python, JavaScript, and Go SDKs. Free tier includes 10K requests/month.</p>
+                    <a href="#" class="btn-neon-fill">Get API Key</a>
+                </div>
+                <div class="api-code">
+                    <span class="comment"># BanglaAI Python SDK</span><br>
+                    <span class="keyword">from</span> bangla_ai <span class="keyword">import</span> BanglaAI<br><br>
+                    client = BanglaAI(<span class="string">"your-api-key"</span>)<br><br>
+                    result = client.translate(<br>
+                    &nbsp;&nbsp;text=<span class="string">"Hello, how are you?"</span>,<br>
+                    &nbsp;&nbsp;target=<span class="string">"bn"</span><br>
+                    )<br><br>
+                    <span class="keyword">print</span>(result.text)<br>
+                    <span class="comment"># → "হ্যালো, আপনি কেমন আছেন?"</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section-lg" id="team">
+        <div class="container">
+            <div class="text-center">
+                <div class="neon-line reveal"></div>
+                <h2 class="section-title reveal">RESEARCH TEAM</h2>
+                <p class="section-subtitle reveal">PhDs, engineers, and linguists building AI for 170 million Bengali speakers</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card reveal">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=DrRahman" alt="Dr. Rahman" width="64" height="64">
+                    <h3>Dr. Fazlur Rahman</h3>
+                    <span>Chief Scientist · NLP</span>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Tasneem" alt="Tasneem" width="64" height="64">
+                    <h3>Tasneem Akter</h3>
+                    <span>Head of Engineering</span>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=DrKhalil" alt="Dr. Khalil" width="64" height="64">
+                    <h3>Dr. Khalil Ahmed</h3>
+                    <span>Computer Vision Lead</span>
+                </div>
+                <div class="team-card reveal">
+                    <img src="https://api.dicebear.com/7.x/personas/svg?seed=Nusaiba" alt="Nusaiba" width="64" height="64">
+                    <h3>Nusaiba Islam</h3>
+                    <span>ML Research Scientist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-lg">
+        <div class="cta-section reveal">
+            <h2>BUILD WITH BANGLA AI</h2>
+            <p>10K free API calls per month. No credit card required. Start building in minutes.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#" class="btn-neon-fill" style="padding: 0.8rem 2rem;">Get Free API Key</a>
+                <a href="#" class="btn-neon" style="padding: 0.75rem 2rem;">Read Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h4>BANGLA AI</h4>
+                <p>Pioneering artificial intelligence research and products for the Bengali-speaking world.</p>
+                <p style="margin-top: 1rem;"><i class="fas fa-location-dot"></i> Dhaka, Bangladesh</p>
+            </div>
+            <div>
+                <h4>PRODUCTS</h4>
+                <a href="#">BanglaGPT</a>
+                <a href="#">Vision API</a>
+                <a href="#">Speech-to-Text</a>
+                <a href="#">Translation</a>
+            </div>
+            <div>
+                <h4>RESEARCH</h4>
+                <a href="#">Papers</a>
+                <a href="#">Datasets</a>
+                <a href="#">Open Source</a>
+                <a href="#">Blog</a>
+            </div>
+            <div>
+                <h4>COMPANY</h4>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+                <a href="#">Ethics</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 BanglaAI Research Ltd. · Responsible AI for Bangladesh
+        </div>
+    </footer>
+
+    <script>
+        // Navbar
+        const navbar = document.getElementById('navbar');
+        const hero = document.getElementById('hero');
+        new IntersectionObserver(([e]) => {
+            navbar.classList.toggle('scrolled', !e.isIntersecting);
+        }, { threshold: 0.05 }).observe(hero);
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const overlay = document.getElementById('mobileOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = overlay.classList.contains('active') ? 'hidden' : '';
+        });
+        overlay.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Neural Network Canvas
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 80;
+        const CONNECTION_DIST = 150;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.r = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(14, 246, 204, 0.6)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < CONNECTION_DIST) {
+                        const alpha = (1 - dist / CONNECTION_DIST) * 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(14, 246, 204, ${alpha})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) animateParticles();
+
+        // Terminal typing animation
+        const commands = [
+            { cmd: 'translate --text "Hello world" --to bn', output: '→ "হ্যালো বিশ্ব"' },
+            { cmd: 'sentiment "এই রেস্টুরেন্টের খাবার অসাধারণ"', output: '→ Positive (0.97 confidence)' },
+            { cmd: 'ocr --image invoice.jpg --lang bn', output: '→ Extracted 47 fields, 99.2% accuracy' },
+            { cmd: 'speech-to-text --audio meeting.wav', output: '→ Transcribed 42 minutes, 8 speakers detected' },
+            { cmd: 'generate --prompt "বাংলাদেশের ইতিহাস" --tokens 200', output: '→ Generated 200 tokens in 0.8s' }
+        ];
+
+        const termInput = document.getElementById('termInput');
+        const termOutput = document.getElementById('termOutput');
+        const termCursor = document.getElementById('termCursor');
+        let cmdIndex = 0;
+
+        function typeCommand() {
+            const { cmd, output } = commands[cmdIndex % commands.length];
+            let charIndex = 0;
+            termInput.textContent = '';
+            termOutput.textContent = '';
+            termCursor.style.display = 'inline-block';
+
+            function typeChar() {
+                if (charIndex < cmd.length) {
+                    termInput.textContent += cmd[charIndex];
+                    charIndex++;
+                    setTimeout(typeChar, 40 + Math.random() * 40);
+                } else {
+                    termCursor.style.display = 'none';
+                    setTimeout(() => {
+                        termOutput.textContent = output;
+                        setTimeout(() => {
+                            cmdIndex++;
+                            typeCommand();
+                        }, 3000);
+                    }, 500);
+                }
+            }
+            setTimeout(typeChar, 800);
+        }
+        typeCommand();
+
+        // Counter
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const p = Math.min((now - start) / duration, 1);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.floor(ease * target).toLocaleString();
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Scroll reveal
+        const revealObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    entry.target.querySelectorAll('[data-target]').forEach(c => animateCounter(c));
+                    if (entry.target.hasAttribute('data-target')) animateCounter(entry.target);
+                    revealObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    </script>
+</body>
+</html>

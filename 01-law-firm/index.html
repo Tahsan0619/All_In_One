@@ -1,0 +1,1375 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahman & Associates | Trusted Legal Excellence in Dhaka</title>
+<meta name="description" content="Rahman & Associates - Over 25 years of legal excellence in corporate law, property disputes, and civil litigation across Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1B2A4A;
+  --primary-light: rgba(27,42,74,.5);
+  --secondary: #C5A47E;
+  --secondary-dark: #A88A62;
+  --accent: #8B6914;
+  --bg: #0D1117;
+  --bg-alt: #111820;
+  --surface: rgba(27,42,74,.3);
+  --text: #E8E6E1;
+  --text-dim: #9CA3AF;
+  --gold-glow: rgba(197,164,126,.25);
+  --card-bg: rgba(27,42,74,.3);
+  --card-border: rgba(197,164,126,.15);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.3);
+  --shadow-md: 0 8px 30px rgba(0,0,0,.4);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --nav-height: 80px;
+  --section-pad: clamp(60px, 10vw, 120px);
+  --container: min(1240px, 90vw);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== PREFERS REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== UTILITY ===== */
+.container { width: var(--container); margin: 0 auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+.navbar.scrolled {
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 40px rgba(0,0,0,0.4);
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1001;
+}
+.nav-logo svg { width: 44px; height: 44px; }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary);
+  letter-spacing: 0.5px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--secondary);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+.nav-links a:hover::after, .nav-links a:focus-visible::after { width: 100%; }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--secondary);
+  padding: 12px 28px;
+  border: none;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.nav-cta:hover, .nav-cta:focus-visible {
+  background: var(--accent);
+  transform: scale(1.02);
+}
+.nav-cta:focus-visible, .nav-links a:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  z-index: 1001;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--secondary);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(13, 17, 23, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text);
+  transition: color 0.3s ease;
+}
+.mobile-menu a:hover { color: var(--secondary); }
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 40px 0;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+.hero h1 span {
+  color: var(--secondary);
+  display: inline-block;
+  position: relative;
+}
+.hero h1 span::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--secondary);
+  opacity: 0.4;
+}
+.hero-subline {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--secondary);
+  padding: 16px 36px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease 1.2s forwards;
+}
+.hero-cta:hover, .hero-cta:focus-visible {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--gold-glow);
+}
+.hero-cta:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; }
+.hero-cta svg { width: 16px; height: 16px; }
+
+/* Hero Visual - Real Image */
+.hero-visual {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.4s forwards;
+}
+.hero-img-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+.hero-img-frame img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 8s ease;
+}
+.hero-img-frame:hover img { transform: scale(1.05); }
+.hero-img-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(13,17,23,.4), rgba(27,42,74,.3));
+  pointer-events: none;
+}
+.hero-img-badge {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background: rgba(13,17,23,.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  padding: 12px 20px;
+  font-size: .75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  z-index: 1;
+}
+.hero-geometric {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.hero-geometric::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(27,42,74,0.4) 0%, transparent 70%);
+  animation: float 20s ease-in-out infinite;
+}
+.hero-geometric::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(139,105,20,0.1) 0%, transparent 70%);
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+/* Gold shimmer on hero heading */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, var(--text) 30%, var(--secondary) 50%, var(--text) 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out 1.5s 1 forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -30px); }
+}
+
+/* Gold line decoration */
+.gold-line {
+  width: 60px;
+  height: 2px;
+  background: var(--secondary);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+@media (max-width: 1024px) {
+  .hero .container { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { height: 360px; }
+}
+@media (max-width: 768px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero-visual { height: 280px; order: -1; }
+  .hero { padding-top: calc(var(--nav-height) + 20px); }
+}
+
+/* ===== SECTION SHARED ===== */
+section { padding: var(--section-pad) 0; }
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-dim);
+  max-width: 560px;
+  line-height: 1.8;
+}
+
+/* ===== PRACTICE AREAS ===== */
+.practice-areas { position: relative; }
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.practice-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.practice-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--secondary);
+  transition: height 0.4s ease;
+}
+.practice-card:hover, .practice-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  border-color: rgba(197,164,126,0.3);
+}
+.practice-card:hover::before, .practice-card:focus-within::before { height: 100%; }
+.practice-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  color: var(--secondary);
+}
+.practice-icon svg { width: 100%; height: 100%; }
+.practice-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.practice-card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+@media (max-width: 1024px) {
+  .practice-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .practice-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== ABOUT ===== */
+.about { position: relative; }
+.about .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+  height: 420px;
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+.about-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(.3);
+  transition: filter .6s ease;
+}
+.about-visual:hover img { filter: grayscale(0); }
+.about-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,17,23,.6), transparent 50%);
+  pointer-events: none;
+}
+.about-visual-label {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  opacity: 0.7;
+}
+.about-content { }
+.about-content .section-title { margin-bottom: 24px; }
+.about-text {
+  color: var(--text-dim);
+  margin-bottom: 32px;
+  line-height: 1.9;
+}
+.about-stats {
+  display: flex;
+  gap: 40px;
+}
+.stat-item { text-align: left; }
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--secondary);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 1024px) {
+  .about .container { grid-template-columns: 1fr; gap: 40px; }
+  .about-visual { height: 320px; }
+}
+
+/* ===== CASE RESULTS ===== */
+.case-results { position: relative; }
+.case-scroller {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 24px 0 40px;
+  margin-top: 36px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--card-bg);
+  -webkit-overflow-scrolling: touch;
+}
+.case-scroller::-webkit-scrollbar { height: 4px; }
+.case-scroller::-webkit-scrollbar-track { background: var(--card-bg); }
+.case-scroller::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 2px; }
+.case-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.case-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.case-type {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 16px;
+}
+.case-result {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.case-desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.case-year {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+  position: relative;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+.testimonial-carousel {
+  position: relative;
+  margin-top: 48px;
+  overflow: hidden;
+}
+.testimonial-track {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+.testimonial-slide {
+  flex: 0 0 100%;
+  padding: 0 20px;
+}
+.testimonial-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px;
+}
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  position: relative;
+}
+.testimonial-quote::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 36px;
+  margin: 0 auto 24px;
+  background: var(--secondary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath d='M0 36V18.9C0 6.3 8.1 1.2 19.2 0l2.1 5.7C12.6 7.5 10.2 12 9.9 18H19.2V36H0zm28.8 0V18.9C28.8 6.3 36.9 1.2 48 0l2.1 5.7C41.4 7.5 39 12 38.7 18H48v18H28.8z'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36'%3E%3Cpath d='M0 36V18.9C0 6.3 8.1 1.2 19.2 0l2.1 5.7C12.6 7.5 10.2 12 9.9 18H19.2V36H0zm28.8 0V18.9C28.8 6.3 36.9 1.2 48 0l2.1 5.7C41.4 7.5 39 12 38.7 18H48v18H28.8z'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  opacity: 0.5;
+}
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.testimonial-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  border: 2px solid var(--secondary);
+}
+.testimonial-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+.testimonial-role {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  padding: 0;
+}
+.carousel-dot.active, .carousel-dot:hover {
+  background: var(--secondary);
+  transform: scale(1.2);
+}
+.carousel-dot:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; }
+
+/* ===== WHY CHOOSE US ===== */
+.why-us { position: relative; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+.why-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 40px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--secondary), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.why-card:hover { transform: translateY(-4px); border-color: rgba(197,164,126,0.3); }
+.why-card:hover::after { opacity: 1; }
+.why-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  color: var(--secondary);
+}
+.why-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.why-card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+@media (max-width: 768px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== STICKY CTA BAR ===== */
+.sticky-cta {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card-border);
+  padding: 14px 0;
+  z-index: 998;
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+.sticky-cta.visible { transform: translateY(0); }
+.sticky-cta .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sticky-cta-text {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text);
+}
+.sticky-cta-text span { color: var(--secondary); }
+.sticky-cta-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--secondary);
+  padding: 12px 28px;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+.sticky-cta-btn:hover { background: var(--accent); }
+@media (max-width: 480px) {
+  .sticky-cta-text { display: none; }
+  .sticky-cta-btn { width: 100%; text-align: center; }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #080B10;
+  border-top: 1px solid var(--card-border);
+  padding: 60px 0 0;
+}
+.footer .container {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 48px;
+}
+.footer-brand h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.footer-brand p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+.footer-brand a {
+  color: var(--secondary);
+  transition: opacity 0.3s ease;
+}
+.footer-brand a:hover { opacity: 0.7; }
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--secondary);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul a {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  transition: color 0.3s ease;
+}
+.footer-col ul a:hover { color: var(--secondary); }
+.footer-social {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+.footer-social a {
+  width: 40px; height: 40px;
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.footer-social a:hover {
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+.footer-social a:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+.footer-social svg { width: 18px; height: 18px; }
+.footer-bottom {
+  margin-top: 48px;
+  border-top: 1px solid rgba(197,164,126,0.1);
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+@media (max-width: 768px) {
+  .footer .container { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 80px; right: 24px;
+  width: 44px; height: 44px;
+  background: var(--secondary);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 997;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  pointer-events: none;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-to-top:hover { background: var(--accent); }
+.back-to-top:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; }
+.back-to-top svg { width: 20px; height: 20px; }
+
+/* ===== LOGO DRAW ANIMATION ===== */
+.logo-draw path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawLogo 2s ease 0.2s forwards;
+}
+@keyframes drawLogo {
+  to { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo" aria-label="Rahman & Associates - Home">
+      <svg class="logo-draw" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="42" height="42" stroke="#C5A47E" stroke-width="1.5" fill="none"/>
+        <path d="M12 32V14h6c3.5 0 5.5 2 5.5 5s-2 4.5-4 5l5 8" stroke="#C5A47E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 32l4-18 4 18" stroke="#C5A47E" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="28.5" y1="26" x2="33.5" y2="26" stroke="#C5A47E" stroke-width="1.2"/>
+      </svg>
+      <span class="nav-logo-text">Rahman &amp; Associates</span>
+    </a>
+    <div class="nav-links">
+      <a href="#practice-areas">Practice Areas</a>
+      <a href="#about">About</a>
+      <a href="#case-results">Case Results</a>
+      <a href="#testimonials">Testimonials</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="#practice-areas">Practice Areas</a>
+  <a href="#about">About</a>
+  <a href="#case-results">Case Results</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact" class="nav-cta" style="margin-top:12px;">Book Consultation</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-geometric"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="gold-line"></div>
+      <p class="hero-label">Established 1998 · Gulshan, Dhaka</p>
+      <h1 class="shimmer-text">Justice.<br>Precision.<br><span>Results.</span></h1>
+      <p class="hero-subline">For over 25 years, Rahman &amp; Associates has protected the interests of Bangladesh's leading corporations, families, and institutions with unyielding legal excellence.</p>
+      <a href="#contact" class="hero-cta">
+        Book Free Consultation
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-frame">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80" alt="Stately courthouse columns with dramatic lighting" width="800" height="520">
+        <div class="hero-img-badge">Est. 1998 · Gulshan, Dhaka</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave divider -->
+<div style="line-height:0"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="display:block;width:100%;height:40px" xmlns="http://www.w3.org/2000/svg"><path d="M0,30 C360,60 720,0 1440,30 L1440,60 L0,60 Z" fill="#111820"/></svg></div>
+
+<!-- ===== PRACTICE AREAS ===== -->
+<section class="practice-areas" id="practice-areas" style="background:var(--bg-alt);padding:6rem 0 5rem">
+  <div class="container">
+    <p class="section-label reveal">What We Do</p>
+    <h2 class="section-title reveal reveal-delay-1">Areas of Practice</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Our multidisciplinary team provides comprehensive legal counsel across Bangladesh's most critical legal domains.</p>
+    <div class="practice-grid">
+      <div class="practice-card reveal reveal-delay-1">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 16h36M16 8V4M32 8V4"/><path d="M18 26l4 4 8-8"/></svg>
+        </div>
+        <h3>Corporate Law</h3>
+        <p>Mergers, acquisitions, shareholder disputes, and corporate governance for Bangladesh's largest conglomerates.</p>
+      </div>
+      <div class="practice-card reveal reveal-delay-2">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 40V20l16-12 16 12v20H8z"/><rect x="18" y="28" width="12" height="12"/><path d="M24 8v4"/></svg>
+        </div>
+        <h3>Property &amp; Land Law</h3>
+        <p>Land title disputes, property transfers, mutation issues, and real estate due diligence across all districts.</p>
+      </div>
+      <div class="practice-card reveal reveal-delay-3">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="16" r="8"/><path d="M8 40c0-8.8 7.2-16 16-16s16 7.2 16 16"/><circle cx="36" cy="14" r="5"/></svg>
+        </div>
+        <h3>Family Law</h3>
+        <p>Divorce, custody, inheritance, and guardianship with sensitivity and discretion for leading families.</p>
+      </div>
+      <div class="practice-card reveal reveal-delay-1">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 4L4 14v4h40v-4L24 4z"/><rect x="8" y="18" width="6" height="18"/><rect x="21" y="18" width="6" height="18"/><rect x="34" y="18" width="6" height="18"/><rect x="4" y="36" width="40" height="4" rx="1"/></svg>
+        </div>
+        <h3>Criminal Defense</h3>
+        <p>White-collar crime, financial fraud, and criminal defense before the High Court and Supreme Court of Bangladesh.</p>
+      </div>
+      <div class="practice-card reveal reveal-delay-2">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="18"/><path d="M24 6v4M24 38v4M6 24h4M38 24h4"/><text x="24" y="28" text-anchor="middle" font-size="12" fill="currentColor" stroke="none">©</text></svg>
+        </div>
+        <h3>Intellectual Property</h3>
+        <p>Trademark registration, patent filing, copyright protection, and IP litigation for innovative businesses.</p>
+      </div>
+      <div class="practice-card reveal reveal-delay-3">
+        <div class="practice-icon">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="18"/><path d="M16 20c0-4.4 3.6-8 8-8s8 3.6 8 8c0 5-8 14-8 14S16 25 16 20z"/><circle cx="24" cy="20" r="3"/></svg>
+        </div>
+        <h3>Immigration Law</h3>
+        <p>Work permits, business visas, residency applications, and dual citizenship matters for global professionals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about" style="padding:7rem 0 5rem">
+  <div class="container">
+    <div class="about-visual reveal">
+      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80" alt="Professional legal team in a modern Dhaka law office" width="700" height="420" loading="lazy">
+    </div>
+    <div class="about-content">
+      <p class="section-label reveal">Our Legacy</p>
+      <h2 class="section-title reveal reveal-delay-1">25+ Years Defending Bangladesh's Interests</h2>
+      <p class="about-text reveal reveal-delay-2">Founded by Advocate Mahfuzur Rahman and Advocate Salma Akhtar in 1998, our firm has grown from a two-person chamber in Motijheel to one of Dhaka's most respected legal practices. We represent Fortune Bangladesh 100 corporations, government institutions, and high-net-worth families with equal dedication and discretion.</p>
+      <p class="about-text reveal reveal-delay-3">Our philosophy is simple: every case receives the strategic attention of a senior advocate. We don't delegate your future to junior staff.</p>
+      <div class="about-stats reveal reveal-delay-4">
+        <div class="stat-item">
+          <div class="stat-number" data-count="500">0</div>
+          <div class="stat-label">Cases Won</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="15">0</div>
+          <div class="stat-label">Senior Advocates</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="25">0</div>
+          <div class="stat-label">Years of Practice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASE RESULTS ===== -->
+<section class="case-results" id="case-results">
+  <div class="container">
+    <p class="section-label reveal">Track Record</p>
+    <h2 class="section-title reveal reveal-delay-1">Notable Case Outcomes</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Results speak louder than credentials. Here is a selection of our landmark outcomes.</p>
+    <div class="case-scroller">
+      <div class="case-card reveal">
+        <p class="case-type">Corporate Dispute</p>
+        <p class="case-result">৳120 Crore Settlement</p>
+        <p class="case-desc">Represented a leading garment conglomerate in a shareholder dispute. Secured full settlement without litigation proceeding to trial.</p>
+        <p class="case-year">2024</p>
+      </div>
+      <div class="case-card reveal reveal-delay-1">
+        <p class="case-type">Property Law</p>
+        <p class="case-result">14 Bigha Land Recovery</p>
+        <p class="case-desc">Successfully recovered disputed agricultural land in Gazipur for a family after 7 years of litigation in the High Court Division.</p>
+        <p class="case-year">2023</p>
+      </div>
+      <div class="case-card reveal reveal-delay-2">
+        <p class="case-type">Criminal Defense</p>
+        <p class="case-result">Full Acquittal</p>
+        <p class="case-desc">Defended a prominent business executive against financial fraud allegations. Achieved complete acquittal at the Supreme Court.</p>
+        <p class="case-year">2023</p>
+      </div>
+      <div class="case-card reveal reveal-delay-3">
+        <p class="case-type">Intellectual Property</p>
+        <p class="case-result">Trademark Restored</p>
+        <p class="case-desc">Reclaimed a stolen pharmaceutical trademark worth ৳45 Crore for Bengal Pharma Group through IP Court litigation.</p>
+        <p class="case-year">2024</p>
+      </div>
+      <div class="case-card reveal reveal-delay-4">
+        <p class="case-type">Immigration</p>
+        <p class="case-result">78 Work Permits Secured</p>
+        <p class="case-desc">Processed and secured work permits for an international tech company's entire Bangladesh operations team within 60 days.</p>
+        <p class="case-year">2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <p class="section-label reveal" style="text-align:center;">Client Testimonials</p>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Trusted by Bangladesh's Leaders</h2>
+    <div class="testimonial-carousel" aria-label="Client testimonials">
+      <div class="testimonial-track">
+        <div class="testimonial-slide">
+          <div class="testimonial-inner">
+            <blockquote class="testimonial-quote">
+              Rahman &amp; Associates handled our ৳120 crore shareholder dispute with strategic brilliance. Their senior team was personally involved at every stage. We never felt like just another case file.
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Rafiq" alt="Rafiq Uddin Ahmed" width="56" height="56" style="width:100%;height:100%;border-radius:50%"></div>
+              <span class="testimonial-name">Rafiq Uddin Ahmed</span>
+              <span class="testimonial-role">Managing Director, Greenfield Textiles Ltd.</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-inner">
+            <blockquote class="testimonial-quote">
+              After three other firms failed to resolve our land dispute in Gazipur, Rahman &amp; Associates took over and won the case at the High Court in under eight months. Exceptional legal minds.
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Nasreen" alt="Nasreen Jahan" width="56" height="56" style="width:100%;height:100%;border-radius:50%"></div>
+              <span class="testimonial-name">Nasreen Jahan</span>
+              <span class="testimonial-role">CEO, CleanTech Bangladesh</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-inner">
+            <blockquote class="testimonial-quote">
+              For our company's IPO structuring and regulatory compliance, we trusted no one but Rahman &amp; Associates. Their corporate law team is genuinely world-class by any international standard.
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img src="https://api.dicebear.com/7.x/personas/svg?seed=Tanvir" alt="Tanvir Karim" width="56" height="56" style="width:100%;height:100%;border-radius:50%"></div>
+              <span class="testimonial-name">Tanvir Karim</span>
+              <span class="testimonial-role">Chairman, Bengal Capital Holdings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls" role="tablist" aria-label="Testimonial navigation">
+        <button class="carousel-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+        <button class="carousel-dot" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+        <button class="carousel-dot" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="why-us" id="why-us" style="background:var(--bg-alt);padding:6rem 0">
+  <div class="container">
+    <p class="section-label reveal" style="text-align:center;">Our Promise</p>
+    <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Why Choose Rahman &amp; Associates</h2>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="30" cy="30" r="24"/><path d="M30 14v16l10 10"/><circle cx="30" cy="30" r="4"/>
+          </svg>
+        </div>
+        <h3>Decades of Experience</h3>
+        <p>With 25+ years in practice, we bring institutional knowledge and deep courtroom experience that younger firms simply cannot match.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M30 6L10 18v24l20 12 20-12V18L30 6z"/><path d="M30 30V6M30 30l20-12M30 30L10 18"/>
+          </svg>
+        </div>
+        <h3>Personalized Strategy</h3>
+        <p>Every case is assigned to a senior advocate who builds a custom legal strategy. We reject one-size-fits-all approaches to complex legal matters.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">
+          <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M30 6l8 16 18 3-13 12 3 18-16-8-16 8 3-18L4 25l18-3z"/>
+          </svg>
+        </div>
+        <h3>Relentless Advocacy</h3>
+        <p>When we take your case, we fight with everything we have - in the courtroom, at the negotiation table, and through every legal avenue available.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer-brand">
+      <h3>Rahman &amp; Associates</h3>
+      <p>House 45, Road 12, Gulshan-2<br>Dhaka 1212, Bangladesh</p>
+      <p>Phone: <a href="tel:+8801711234567">+880-1711-234567</a></p>
+      <p>Email: <a href="mailto:info@rahmanlaw.com.bd">info@rahmanlaw.com.bd</a></p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Practice Areas</h4>
+      <ul>
+        <li><a href="#practice-areas">Corporate Law</a></li>
+        <li><a href="#practice-areas">Property &amp; Land</a></li>
+        <li><a href="#practice-areas">Family Law</a></li>
+        <li><a href="#practice-areas">Criminal Defense</a></li>
+        <li><a href="#practice-areas">Intellectual Property</a></li>
+        <li><a href="#practice-areas">Immigration</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About the Firm</a></li>
+        <li><a href="#case-results">Case Results</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Rahman &amp; Associates. All rights reserved.</span>
+      <span>Bangladesh Bar Council Reg. No. 4521</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky CTA Bar -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="container">
+    <span class="sticky-cta-text">Need legal counsel? <span>Free 30-minute consultation.</span></span>
+    <a href="#contact" class="sticky-cta-btn">Book Now</a>
+  </div>
+</div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ===== NAVBAR SCROLL ===== */
+  const navbar = document.querySelector('.navbar');
+  const hero = document.getElementById('hero');
+  const stickyCta = document.getElementById('stickyCta');
+  const backToTop = document.getElementById('backToTop');
+
+  const navObserver = new IntersectionObserver(([entry]) => {
+    navbar.classList.toggle('scrolled', !entry.isIntersecting);
+    stickyCta.classList.toggle('visible', !entry.isIntersecting);
+    backToTop.classList.toggle('visible', !entry.isIntersecting);
+  }, { threshold: 0.1 });
+  navObserver.observe(hero);
+
+  /* ===== REVEAL ON SCROLL ===== */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ===== COUNTER ANIMATION ===== */
+  const counters = document.querySelectorAll('.stat-number[data-count]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = target >= 100 ? '+' : '+';
+        let current = 0;
+        const step = Math.max(1, Math.floor(target / 60));
+        const counter = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(counter);
+          }
+          el.textContent = current + suffix;
+        }, 30);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  /* ===== TESTIMONIAL CAROUSEL ===== */
+  const track = document.querySelector('.testimonial-track');
+  const dots = document.querySelectorAll('.carousel-dot');
+  let currentSlide = 0;
+  const totalSlides = dots.length;
+
+  function goToSlide(index) {
+    currentSlide = index;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+    });
+  }
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => goToSlide(i));
+  });
+  setInterval(() => {
+    goToSlide((currentSlide + 1) % totalSlides);
+  }, 6000);
+
+  /* ===== HAMBURGER MENU ===== */
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ===== BACK TO TOP ===== */
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ===== SMOOTH SCROLL FOR ANCHORS ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministry of Digital Services | ডিজিটাল সেবা মন্ত্রণালয়</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003366;
+            --primary-light: #004080;
+            --green: #006B3F;
+            --red: #C62828;
+            --bg: #F5F5F5;
+            --surface: #FFFFFF;
+            --text: #212121;
+            --text-light: #555;
+            --font-display: 'IBM Plex Serif', serif;
+            --font-body: 'Hind Siliguri', sans-serif;
+            --font-scale: 1;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
+        body { font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.7; overflow-x: hidden; }
+
+        /* HIGH CONTRAST MODE */
+        body.high-contrast { --bg: #000; --surface: #111; --text: #FFD700; --text-light: #FFD700; --primary: #FFD700; --green: #00FF00; --red: #FF4444; }
+        body.high-contrast .gov-top-bar { background: #000; border-bottom: 2px solid #FFD700; }
+        body.high-contrast .dept-bar { background: #111; border-bottom: 2px solid #FFD700; }
+        body.high-contrast .navbar { background: #000; border-bottom: 2px solid #FFD700; }
+        body.high-contrast .service-card { background: #111; border: 2px solid #FFD700; }
+        body.high-contrast .footer { background: #000; border-top: 2px solid #FFD700; }
+
+        /* TOP GOVERNMENT BAR */
+        .gov-top-bar {
+            background: var(--primary); color: rgba(255,255,255,0.9);
+            padding: 0.4rem 2rem; font-size: 0.75rem;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.5rem;
+        }
+        .gov-top-bar .flag-text { display: flex; align-items: center; gap: 0.5rem; }
+        .gov-top-bar .flag-icon { width: 20px; height: 12px; border-radius: 2px; background: #006A4E; display: inline-flex; align-items: center; justify-content: center; }
+        .gov-top-bar .flag-circle { width: 6px; height: 6px; border-radius: 50%; background: #F42A41; }
+        .a11y-toolbar { display: flex; gap: 0.5rem; align-items: center; }
+        .a11y-btn {
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+            color: #fff; padding: 0.15rem 0.5rem; border-radius: 4px;
+            font-size: 0.72rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-body);
+        }
+        .a11y-btn:hover { background: rgba(255,255,255,0.3); }
+        .lang-toggle { display: flex; gap: 0; }
+        .lang-btn {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.7); padding: 0.15rem 0.6rem;
+            font-size: 0.72rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-body);
+        }
+        .lang-btn:first-child { border-radius: 4px 0 0 4px; }
+        .lang-btn:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+        .lang-btn.active { background: rgba(255,255,255,0.3); color: #fff; font-weight: 600; }
+
+        /* DEPARTMENT BAR */
+        .dept-bar {
+            background: var(--surface); padding: 1.2rem 2rem;
+            text-align: center; border-bottom: 3px solid var(--primary);
+        }
+        .shapla-svg { width: 50px; height: 50px; margin-bottom: 0.5rem; }
+        .dept-name-bn { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; color: var(--text); }
+        .dept-name-en { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--text-light); }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--primary); padding: 0;
+            display: flex; align-items: center; justify-content: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-links { display: flex; list-style: none; gap: 0; }
+        .nav-links a {
+            display: block; color: rgba(255,255,255,0.85);
+            padding: 0.7rem 1.3rem; font-size: 0.85rem; font-weight: 600;
+            text-decoration: none; transition: background 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.15); color: #fff; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 0.7rem 1rem; }
+        .hamburger span { width: 24px; height: 2.5px; background: #fff; border-radius: 3px; transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+        .mobile-nav {
+            display: none; background: var(--primary);
+            position: absolute; top: 100%; left: 0; right: 0; z-index: 99;
+        }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; color: #fff; padding: 0.7rem 2rem; text-decoration: none; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.1); }
+
+        /* ALERT */
+        .alert-bar {
+            background: #FFF3F3; border: 2px solid var(--red);
+            padding: 0.8rem 2rem; display: flex; align-items: flex-start; gap: 0.8rem;
+            max-width: 1100px; margin: 1rem auto; border-radius: 8px;
+        }
+        .alert-bar.hidden { display: none; }
+        .alert-icon { font-size: 1.2rem; flex-shrink: 0; }
+        .alert-bar p { font-size: 0.88rem; flex: 1; }
+        .alert-bar a { color: var(--red); font-weight: 700; }
+        .alert-close {
+            background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-light); padding: 0; flex-shrink: 0;
+        }
+
+        /* SERVICE GRID */
+        .services-section { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+        .services-section h2 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem; }
+        .service-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+        }
+        .service-card {
+            background: var(--surface); border-radius: 10px; padding: 1.3rem;
+            border-left: 4px solid transparent;
+            transition: all 0.3s; cursor: pointer;
+            text-decoration: none; color: var(--text);
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+            min-height: 120px; justify-content: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .service-card:hover { border-left-color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .service-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .service-card .bn { font-weight: 700; font-size: 0.95rem; }
+        .service-card .en { font-size: 0.78rem; color: var(--text-light); }
+
+        /* ANNOUNCEMENTS */
+        .section { padding: 2.5rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); display: inline-block; }
+        .announce-list { list-style: none; }
+        .announce-item { padding: 0.8rem 0; border-bottom: 1px solid #e0e0e0; display: flex; gap: 1rem; align-items: flex-start; }
+        .announce-date { flex-shrink: 0; background: var(--primary); color: #fff; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.72rem; font-weight: 700; min-width: 90px; text-align: center; }
+        .announce-text { flex: 1; }
+        .announce-text .title-bn { font-weight: 600; font-size: 0.92rem; }
+        .announce-text .title-en { font-size: 0.82rem; color: var(--text-light); }
+        .announce-text a { color: var(--primary); font-weight: 600; font-size: 0.82rem; text-decoration: none; }
+        .view-all { display: inline-block; margin-top: 1rem; color: var(--primary); font-weight: 700; font-size: 0.9rem; text-decoration: none; }
+
+        /* QUICK LINKS */
+        .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .quick-col h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--primary); }
+        .quick-col ul { list-style: none; }
+        .quick-col li { padding: 0.4rem 0; border-bottom: 1px solid #eee; }
+        .quick-col a { color: var(--text); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; display: flex; justify-content: space-between; }
+        .quick-col a:hover { color: var(--primary); }
+        .file-size { font-size: 0.72rem; color: var(--text-light); }
+
+        /* OFFICER */
+        .officer-section { background: var(--surface); }
+        .officer-grid { display: flex; gap: 2rem; align-items: center; }
+        .officer-img { width: 120px; height: 120px; border-radius: 8px; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
+        .officer-info h3 { font-family: var(--font-display); font-size: 1.1rem; }
+        .officer-info .designation { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .officer-info blockquote { font-style: italic; font-size: 0.9rem; color: var(--text); border-left: 3px solid var(--primary); padding-left: 1rem; }
+
+        /* OFFICE INFO */
+        .office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .office-card { background: var(--surface); padding: 1.5rem; border-radius: 10px; }
+        .office-card h3 { font-family: var(--font-display); font-size: 1rem; margin-bottom: 0.8rem; }
+        .office-card p { font-size: 0.88rem; color: var(--text-light); margin-bottom: 0.3rem; }
+        .office-card a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+        /* FOOTER */
+        .footer { background: var(--primary); color: rgba(255,255,255,0.7); padding: 3rem 2rem 1.5rem; }
+        .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 0 auto; }
+        .footer h4 { color: #fff; font-family: var(--font-display); font-size: 0.9rem; margin-bottom: 0.6rem; }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 0.3rem; }
+        .footer ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+        .footer ul a:hover { color: #fff; }
+        .footer-bottom { max-width: 1100px; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.75rem; text-align: center; }
+
+        .reveal { opacity: 0; transform: translateY(25px); transition: all 0.5s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .navbar { justify-content: flex-end; }
+            .service-grid { grid-template-columns: 1fr 1fr; }
+            .quick-grid { grid-template-columns: 1fr; }
+            .office-grid { grid-template-columns: 1fr; }
+            .officer-grid { flex-direction: column; text-align: center; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .gov-top-bar { font-size: 0.65rem; padding: 0.3rem 1rem; }
+            .a11y-toolbar { flex-wrap: wrap; }
+        }
+        @media (max-width: 480px) {
+            .service-grid { grid-template-columns: 1fr; }
+            .announce-item { flex-direction: column; gap: 0.3rem; }
+        }
+    </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<!-- GOVERNMENT TOP BAR -->
+<div class="gov-top-bar">
+    <div class="flag-text">
+        <span class="flag-icon"><span class="flag-circle"></span></span>
+        <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার | Government of the People's Republic of Bangladesh</span>
+    </div>
+    <div class="a11y-toolbar">
+        <button class="a11y-btn" id="fontPlus" title="Increase font size">A+</button>
+        <button class="a11y-btn" id="fontMinus" title="Decrease font size">A−</button>
+        <button class="a11y-btn" id="contrastToggle" title="High contrast mode">◐ Contrast</button>
+        <div class="lang-toggle">
+            <button class="lang-btn active" id="langBn">বাংলা</button>
+            <button class="lang-btn" id="langEn">English</button>
+        </div>
+    </div>
+</div>
+
+<!-- DEPARTMENT BAR -->
+<div class="dept-bar">
+    <svg class="shapla-svg" viewBox="0 0 50 50" fill="none">
+        <circle cx="25" cy="25" r="8" fill="#003366"/>
+        <ellipse cx="25" cy="10" rx="5" ry="9" fill="#003366" opacity="0.85"/>
+        <ellipse cx="25" cy="40" rx="5" ry="9" fill="#003366" opacity="0.85"/>
+        <ellipse cx="10.5" cy="19.5" rx="5" ry="9" fill="#003366" opacity="0.85" transform="rotate(-72 10.5 19.5)"/>
+        <ellipse cx="39.5" cy="19.5" rx="5" ry="9" fill="#003366" opacity="0.85" transform="rotate(72 39.5 19.5)"/>
+        <ellipse cx="15.5" cy="36" rx="5" ry="9" fill="#003366" opacity="0.85" transform="rotate(-36 15.5 36)"/>
+        <ellipse cx="34.5" cy="36" rx="5" ry="9" fill="#003366" opacity="0.85" transform="rotate(36 34.5 36)"/>
+    </svg>
+    <div class="dept-name-bn">ডিজিটাল সেবা মন্ত্রণালয়</div>
+    <div class="dept-name-en">Ministry of Digital Services</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#announcements">Notices</a></li>
+        <li><a href="#quicklinks">Quick Links</a></li>
+        <li><a href="#officer">About</a></li>
+        <li><a href="#office">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#announcements" onclick="closeMenu()">Notices</a>
+        <a href="#quicklinks" onclick="closeMenu()">Quick Links</a>
+        <a href="#officer" onclick="closeMenu()">About</a>
+        <a href="#office" onclick="closeMenu()">Contact</a>
+    </div>
+</nav>
+
+<!-- ALERT -->
+<div class="alert-bar" id="alertBar">
+    <span class="alert-icon"><i class="fas fa-triangle-exclamation"></i></span>
+    <p><strong>গুরুত্বপূর্ণ বিজ্ঞপ্তি:</strong> Digital Service Registration deadline extended to 15 March 2025. <a href="#">Download revised guidelines → (PDF, 2.3MB)</a></p>
+    <button class="alert-close" id="alertClose" aria-label="Dismiss">&times;</button>
+</div>
+
+<!-- SERVICE PORTAL GRID -->
+<section class="services-section" id="services">
+    <h2>নাগরিক সেবা | Citizen Services</h2>
+    <div class="service-grid">
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+            <div class="bn">জন্ম নিবন্ধন</div>
+            <div class="en">Birth Registration</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-leaf"></i></div>
+            <div class="bn">ডিজিটাল সেবা আবেদন</div>
+            <div class="en">Digital Service Application</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-pen-to-square"></i></div>
+            <div class="bn">লাইসেন্স নবায়ন</div>
+            <div class="en">License Renewal</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-comment"></i></div>
+            <div class="bn">অভিযোগ দাখিল</div>
+            <div class="en">Complaint Filing</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-download"></i></div>
+            <div class="bn">ডাউনলোড ও ফরম</div>
+            <div class="en">Downloads & Forms</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-magnifying-glass"></i></div>
+            <div class="bn">আবেদন ট্র্যাকিং</div>
+            <div class="en">Track Application</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon">ℹ</div>
+            <div class="bn">তথ্য অধিকার</div>
+            <div class="en">RTI Request</div>
+        </a>
+        <a href="#" class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-phone"></i></div>
+            <div class="bn">যোগাযোগ</div>
+            <div class="en">Contact Directory</div>
+        </a>
+    </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="section" id="announcements" style="background:var(--surface);">
+    <div class="container">
+        <h2 class="section-title">সাম্প্রতিক বিজ্ঞপ্তি | Recent Announcements</h2>
+        <ul class="announce-list">
+            <li class="announce-item reveal">
+                <span class="announce-date">02 Feb 2025</span>
+                <div class="announce-text">
+                    <div class="title-bn">নতুন ডিজিটাল সেবা নীতিমালা ২০২৫ ঘোষিত</div>
+                    <div class="title-en">New Digital Service Policy 2025 Announced</div>
+                    <a href="#">Read More →</a>
+                </div>
+            </li>
+            <li class="announce-item reveal">
+                <span class="announce-date">28 Jan 2025</span>
+                <div class="announce-text">
+                    <div class="title-bn">অনলাইন সেবা কেন্দ্র ১০০টি উপজেলায় সম্প্রসারিত</div>
+                    <div class="title-en">Online Service Centers Expanded to 100 Upazilas</div>
+                    <a href="#">Read More →</a>
+                </div>
+            </li>
+            <li class="announce-item reveal">
+                <span class="announce-date">20 Jan 2025</span>
+                <div class="announce-text">
+                    <div class="title-bn">ডিজিটাল নিরাপত্তা প্রশিক্ষণ কর্মশালা - আবেদনের শেষ তারিখ ১৫ ফেব্রুয়ারি</div>
+                    <div class="title-en">Digital Security Training Workshop - Application Deadline 15 February</div>
+                    <a href="#">Read More →</a>
+                </div>
+            </li>
+            <li class="announce-item reveal">
+                <span class="announce-date">12 Jan 2025</span>
+                <div class="announce-text">
+                    <div class="title-bn">জাতীয় ডাটা সেন্টার নির্মাণ কাজের অগ্রগতি প্রতিবেদন প্রকাশিত</div>
+                    <div class="title-en">National Data Center Construction Progress Report Published</div>
+                    <a href="#">Read More →</a>
+                </div>
+            </li>
+            <li class="announce-item reveal">
+                <span class="announce-date">05 Jan 2025</span>
+                <div class="announce-text">
+                    <div class="title-bn">সরকারি কর্মচারীদের জন্য ই-ফাইলিং সিস্টেম বাধ্যতামূলক</div>
+                    <div class="title-en">E-Filing System Mandatory for Government Employees</div>
+                    <a href="#">Read More →</a>
+                </div>
+            </li>
+        </ul>
+        <a href="#" class="view-all">View All Announcements →</a>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section" id="quicklinks">
+    <div class="container">
+        <h2 class="section-title">দ্রুত লিংক | Quick Links</h2>
+        <div class="quick-grid">
+            <div class="quick-col reveal">
+                <h3><i class="fas fa-download"></i> Download Forms</h3>
+                <ul>
+                    <li><a href="#">Digital Service Application Form <span class="file-size">PDF, 1.2MB</span></a></li>
+                    <li><a href="#">License Renewal Form <span class="file-size">PDF, 0.8MB</span></a></li>
+                    <li><a href="#">RTI Request Form <span class="file-size">PDF, 0.5MB</span></a></li>
+                    <li><a href="#">Complaint Filing Form <span class="file-size">PDF, 0.6MB</span></a></li>
+                    <li><a href="#">NOC Application Form <span class="file-size">PDF, 0.9MB</span></a></li>
+                </ul>
+            </div>
+            <div class="quick-col reveal">
+                <h3><i class="fas fa-link"></i> Important Links</h3>
+                <ul>
+                    <li><a href="#">a2i - Access to Information</a></li>
+                    <li><a href="#">Prime Minister's Office</a></li>
+                    <li><a href="#">Cabinet Division</a></li>
+                    <li><a href="#">Bangladesh Parliament</a></li>
+                    <li><a href="#">National Portal - bangladesh.gov.bd</a></li>
+                </ul>
+            </div>
+            <div class="quick-col reveal">
+                <h3><i class="fas fa-thumbtack"></i> Useful Information</h3>
+                <ul>
+                    <li><a href="#">Office Hours: Sun-Thu, 9AM-5PM</a></li>
+                    <li><a href="#">2025 Holiday Calendar</a></li>
+                    <li><a href="#">Annual Report 2023-24 <span class="file-size">PDF, 4.5MB</span></a></li>
+                    <li><a href="#">Citizen's Charter</a></li>
+                    <li><a href="#">Organogram</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFICER -->
+<section class="section officer-section" id="officer">
+    <div class="container">
+        <h2 class="section-title">সচিবের বাণী | Secretary's Message</h2>
+        <div class="officer-grid reveal">
+            <img src="https://api.dicebear.com/7.x/personas/svg?seed=Officer Aminul" alt="Aminul Haque" class="officer-img">
+            <div class="officer-info">
+                <h3>জনাব আমিনুল হক | Mr. Aminul Haque</h3>
+                <p class="designation">সচিব, ডিজিটাল সেবা মন্ত্রণালয় | Secretary, Ministry of Digital Services</p>
+                <blockquote>"Our ministry is committed to transparent, efficient, and citizen-centric digital service delivery for all people of Bangladesh. Every citizen deserves seamless access to government services regardless of their location or digital literacy."</blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFICE INFO -->
+<section class="section" id="office">
+    <div class="container">
+        <h2 class="section-title">কার্যালয় | Office Information</h2>
+        <div class="office-grid">
+            <div class="office-card reveal">
+                <h3><i class="fas fa-location-dot"></i> Main Office</h3>
+                <p><strong>Building 6, Bangladesh Secretariat</strong></p>
+                <p>Abdul Gani Road, Dhaka 1000</p>
+                <p>Office Hours: Sunday - Thursday, 9:00AM - 5:00PM</p>
+                <p style="margin-top:0.5rem;"><i class="fas fa-phone"></i> 02-9540123</p>
+                <p><i class="fas fa-envelope"></i> info@mods.gov.bd</p>
+            </div>
+            <div class="office-card reveal">
+                <h3><i class="fas fa-building"></i> District Offices</h3>
+                <p>We operate in all 64 districts through Digital Service Centers at the Upazila level.</p>
+                <p style="margin-top:0.5rem;"><a href="#">View District Office Directory →</a></p>
+                <p style="margin-top:0.8rem;"><strong>Helpline:</strong> 333 (toll-free)</p>
+                <p><strong>Emergency:</strong> 999</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div><h4>Services</h4><ul><li><a href="#">Birth Registration</a></li><li><a href="#">License Renewal</a></li><li><a href="#">Digital Service Application</a></li><li><a href="#">RTI Request</a></li></ul></div>
+        <div><h4>Information</h4><ul><li><a href="#">About the Ministry</a></li><li><a href="#">Organogram</a></li><li><a href="#">Annual Reports</a></li><li><a href="#">Procurement Notices</a></li></ul></div>
+        <div><h4>Policies</h4><ul><li><a href="#">ওয়েবসাইট নীতিমালা | Website Policy</a></li><li><a href="#">গোপনীয়তা নীতি | Privacy Policy</a></li><li><a href="#">তথ্য অধিকার | RTI</a></li><li><a href="#">Accessibility Statement</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 ডিজিটাল সেবা মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার | Ministry of Digital Services, Government of Bangladesh. All rights reserved.</p>
+        <p style="margin-top:0.3rem;">Developed under a2i Programme | জাতীয় তথ্য বাতায়ন: bangladesh.gov.bd</p>
+    </div>
+</footer>
+
+<script>
+    /* Hamburger */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileNav.classList.toggle('active');
+    });
+    function closeMenu() { hamburger.classList.remove('active'); mobileNav.classList.remove('active'); }
+
+    /* Alert dismiss */
+    document.getElementById('alertClose').addEventListener('click', () => {
+        document.getElementById('alertBar').classList.add('hidden');
+    });
+
+    /* Font size */
+    let fontScale = 1;
+    document.getElementById('fontPlus').addEventListener('click', () => {
+        fontScale = Math.min(1.4, fontScale + 0.1);
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+    });
+    document.getElementById('fontMinus').addEventListener('click', () => {
+        fontScale = Math.max(0.8, fontScale - 0.1);
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+    });
+
+    /* High contrast */
+    document.getElementById('contrastToggle').addEventListener('click', () => {
+        document.body.classList.toggle('high-contrast');
+    });
+
+    /* Language toggle (visual only for demo) */
+    document.getElementById('langBn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('langEn').classList.remove('active');
+    });
+    document.getElementById('langEn').addEventListener('click', function() {
+        this.classList.add('active');
+        document.getElementById('langBn').classList.remove('active');
+    });
+
+    /* Reveal */
+    const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+</body>
+</html>
